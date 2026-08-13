@@ -1,0 +1,34 @@
+name: Controle (lint, typecheck, tests)
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  check:
+    name: Controleren
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc -b
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build (controle op het GitHub Pages-subpad)
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
