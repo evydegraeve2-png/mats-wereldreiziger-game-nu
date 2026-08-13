@@ -1,0 +1,91 @@
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.topLeft {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  left: max(0.8rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(360px, 60vw);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  background: rgba(9, 32, 53, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mission {
+  background: rgba(9, 32, 53, 0.78);
+  border: 2px solid rgba(255, 209, 102, 0.55);
+  border-radius: 16px;
+  padding: 0.6rem 0.8rem;
+  color: #fff;
+}
+
+.missionTitle {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.missionText {
+  font-size: 0.85rem;
+  color: #cfe0ee;
+  line-height: 1.35;
+}
+
+.missionProgress {
+  margin-top: 0.25rem;
+  font-weight: 800;
+  color: #ffd166;
+}
+
+.prompt {
+  position: absolute;
+  bottom: max(9rem, calc(env(safe-area-inset-bottom) + 9rem));
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 32, 53, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  max-width: 88vw;
+  text-align: center;
+}
+
+.promptKey {
+  background: #ffd166;
+  color: #26200a;
+  border-radius: 8px;
+  padding: 0.1rem 0.5rem;
+  font-weight: 900;
+}
+
+@media (pointer: coarse) {
+  /* Op tablet staat de actieknop rechtsonder; de "E" is dan niet relevant. */
+  .promptKey {
+    display: none;
+  }
+}
