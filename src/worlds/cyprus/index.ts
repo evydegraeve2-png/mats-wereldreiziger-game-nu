@@ -1,4 +1,4 @@
-import type { CollectibleDef, PlatformDef, PropDef, WorldDefinition } from '@/data/types';
+import type { CollectibleDef, PlatformDef, PropDef, Vec3, WorldDefinition } from '@/data/types';
 import {
   bouncyPad,
   bridge,
@@ -19,14 +19,13 @@ import {
  * ===================================
  * De langste obby van het spel, in drie hoofdstukken:
  *
- *  1. z =  21 ..  61   Larnaca: strand, pier en de smalle steiger
- *  2. z =  64 ..  97   Nicosia: over de Groene Lijn met de VN-blauwhelmen
- *  3. z = 102 .. 120   Paphos: omhoog naar de Rots van Aphrodite
+ *  1. Larnaca: strand, pier en een lange steigerroute over zee
+ *  2. Nicosia: over de Groene Lijn met de VN-blauwhelmen en de muren
+ *  3. Paphos: omhoog langs de kliffen naar de Rots van Aphrodite
  *
- * Moeilijkheidsgraad is bewust opgeschroefd (Mats is 10):
- * smallere platformen, grotere gaten, meer bewegende delen en
- * wegvallende tegels die sneller verdwijnen. Alle sprongen blijven
- * binnen wat de speler haalt - de leveltest bewaakt dat.
+ * Wil je de wereld langer of korter? Pas alleen STAGES hieronder aan.
+ * Alles wat na een obby-stuk komt (platformen, vlaggen, poorten, decor)
+ * wordt uit de vorige positie berekend en schuift dus vanzelf mee.
  */
 
 const SAND = '#e9d5a5';
@@ -38,37 +37,77 @@ const WHITE = '#f6f2e7';
 const UN_BLUE = '#5b92e5';
 const STONE = '#d8c9a8';
 
-/** Lange obby-stukken; de generator staat in worlds/builders.ts. */
+/** Aantal obby-stages per lang stuk. Eén getal bepaalt de lengte. */
+const STAGES = 20;
+
+/** Laatste platform van een reeks, om het vervolg erop te laten aansluiten. */
+function endOf(stretch: readonly PlatformDef[]): Vec3 {
+  return stretch[stretch.length - 1].position;
+}
+
+/** Positie van stage `i` binnen een reeks (voor sterren en decor). */
+function atStage(stretch: readonly PlatformDef[], i: number): Vec3 {
+  return stretch[Math.min(Math.max(i, 0), stretch.length - 1)].position;
+}
+
+/* ------------------- 1. Larnaca: de pier over zee ------------------- */
+
 const stretchLarnaca = obbyStretch({
   prefix: 'cy-a',
   from: [0, 3.8, 60],
-  stages: 8,
+  stages: STAGES,
   base: DECK,
   accent: DECK_ACCENT,
   hazard: '#dcb887',
   moving: SEA_BLUE,
 });
 
+const [, larnacaEndY, larnacaEndZ] = endOf(stretchLarnaca);
+
+/* --------------- 2. Nicosia: de Groene Lijn en de muren -------------- */
+
+const p6 = { y: larnacaEndY + 0.26, z: larnacaEndZ + 6 };
+const p7 = { y: p6.y + 0.4, z: p6.z + 5 };
+const p8 = { y: p7.y + 2.6, z: p7.z + 5 };
+
+/** De vijf tegels van de bufferzone. */
+const TILE_COUNT = 5;
+const tileY = p8.y + 0.2;
+const tileZ = (i: number) => p8.z + 6 + i * 3.5;
+
 const stretchNicosia = obbyStretch({
   prefix: 'cy-b',
-  from: [0, 9.2, 137],
-  stages: 8,
+  from: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 6],
+  stages: STAGES,
   base: STONE,
   accent: DECK_ACCENT,
   hazard: '#cfc0a0',
   moving: UN_BLUE,
 });
 
+const [, nicosiaEndY, nicosiaEndZ] = endOf(stretchNicosia);
+
+/* ------------- 3. Paphos: naar de Rots van Aphrodite ---------------- */
+
+const p13 = { y: nicosiaEndY + 0.26, z: nicosiaEndZ + 6 };
+const p14 = { y: p13.y + 0.6, z: p13.z + 7 };
+const p14b = { y: p14.y + 4.0, z: p14.z + 6 };
+
 const stretchPaphos = obbyStretch({
   prefix: 'cy-c',
-  from: [0, 16.2, 200],
-  stages: 6,
+  from: [0, p14b.y + 0.6, p14b.z + 9],
+  stages: STAGES,
   rise: 0.2,
   base: STONE,
   accent: SUN,
   hazard: '#e0cba8',
   moving: SEA_BLUE,
 });
+
+const [, paphosStartY, paphosStartZ] = atStage(stretchPaphos, 0);
+const [, paphosEndY, paphosEndZ] = endOf(stretchPaphos);
+
+const finish = { y: paphosEndY + 0.4, z: paphosEndZ + 6 };
 
 const platforms: PlatformDef[] = [
   /* ---------------- 1. Larnaca: het strand en de pier ---------------- */
@@ -87,47 +126,54 @@ const platforms: PlatformDef[] = [
   // Hele smalle steiger: recht lopen of je valt in zee.
   bridge('cy-p5', [0, 3.4, 51], [1.6, 0.4, 8], DECK_ACCENT),
 
-  // Lange pier over zee (8 stages).
+  // De lange pier over zee.
   ...stretchLarnaca,
 
-  staticPlatform('cy-p6', [0, 5.6, 101], [5, 1, 5], DECK, DECK_ACCENT),
+  staticPlatform('cy-p6', [0, p6.y, p6.z], [5, 1, 5], DECK, DECK_ACCENT),
 
   /* ------------- 2. Nicosia: de Groene Lijn en de muren -------------- */
-  bouncyPad('cy-p7', [0, 6.0, 106], [2.6, 0.6, 3], SUN, 15),
+  bouncyPad('cy-p7', [0, p7.y, p7.z], [2.6, 0.6, 3], SUN, 15),
 
-  staticPlatform('cy-p8', [0, 8.6, 111], [5, 1, 5], STONE, DECK_ACCENT),
+  staticPlatform('cy-p8', [0, p8.y, p8.z], [5, 1, 5], STONE, DECK_ACCENT),
 
   // Slagboom bij de grensovergang.
-  rotatingBar('cy-obst-1', [0, 9.7, 111], [9, 0.6, 0.8], '#8f5c34', 1.3),
+  rotatingBar('cy-obst-1', [0, p8.y + 1.1, p8.z], [9, 0.6, 0.8], '#8f5c34', 1.3),
 
   // De Groene Lijn: vijf smalle tegels die snel wegvallen.
-  vanishingTile('cy-p9', [0, 8.8, 117], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
-  vanishingTile('cy-p10', [0, 8.8, 120.5], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
-  vanishingTile('cy-p11', [0, 8.8, 124], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
-  vanishingTile('cy-p12', [0, 8.8, 127.5], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
-  vanishingTile('cy-p12b', [0, 8.8, 131], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p9', [0, tileY, tileZ(0)], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p10', [0, tileY, tileZ(1)], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p11', [0, tileY, tileZ(2)], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p12', [0, tileY, tileZ(3)], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p12b', [0, tileY, tileZ(4)], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
 
-  // Over de Venetiaanse muren (8 stages).
+  // Over de Venetiaanse muren.
   ...stretchNicosia,
 
   // Quizplein voor de muren.
-  staticPlatform('cy-p13', [0, 11.0, 178], [6, 1, 5], STONE, DECK_ACCENT),
+  staticPlatform('cy-p13', [0, p13.y, p13.z], [6, 1, 5], STONE, DECK_ACCENT),
 
   /* --------------- 3. Paphos: naar de Rots van Aphrodite ------------- */
-  lift('cy-p14', [0, 11.6, 185], 3.5, [4, 0.8, 4], '#7fb2c9', 8),
+  lift('cy-p14', [0, p14.y, p14.z], 3.5, [4, 0.8, 4], '#7fb2c9', 8),
 
   // Vlot dat naar de rots toe vaart. Het beweegt in de lengte (niet
   // zijwaarts), zodat het altijd in de looplijn blijft liggen.
-  movingPlatform('cy-p14b', [0, 15.6, 191], [0, 15.6, 194.5], [3.5, 0.8, 3.5], SEA_BLUE, 4.5),
+  movingPlatform(
+    'cy-p14b',
+    [0, p14b.y, p14b.z],
+    [0, p14b.y, p14b.z + 3.5],
+    [3.5, 0.8, 3.5],
+    SEA_BLUE,
+    4.5,
+  ),
 
-  // Laatste klim over de kliffen (6 stages).
+  // Laatste klim over de kliffen.
   ...stretchPaphos,
 
   // Rotsplateau (finish).
-  staticPlatform('cy-p15', [0, 17.6, 231], [12, 1, 9], STONE, SUN),
+  staticPlatform('cy-p15', [0, finish.y, finish.z], [12, 1, 9], STONE, SUN),
 
-  staticPlatform('cy-rail-l', [-6.2, 18.5, 231], [0.4, 0.8, 9], WHITE),
-  staticPlatform('cy-rail-r', [6.2, 18.5, 231], [0.4, 0.8, 9], WHITE),
+  staticPlatform('cy-rail-l', [-6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
+  staticPlatform('cy-rail-r', [6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -155,27 +201,47 @@ const route = [
   'cy-p15',
 ];
 
+/** Ster boven het platform van een bepaalde stage. */
+function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
+  const [, y, z] = atStage(stretch, stage);
+  return collectible(id, 'star', [0, y + 1.5, z]);
+}
+
+const quarter = Math.floor(STAGES / 4);
+const half = Math.floor(STAGES / 2);
+const threeQuarter = Math.floor((STAGES * 3) / 4);
+
 const collectibles: CollectibleDef[] = [
   // Tien wereldsterren, verspreid over alle drie de hoofdstukken.
   collectible('cy-star-1', 'star', [0, 2.2, 26]),
-  collectible('cy-star-2', 'star', [0, 3.0, 33.5]),
-  collectible('cy-star-3', 'star', [0, 4.6, 45]),
-  collectible('cy-star-4', 'star', [0, 5.4, 60]),
-  collectible('cy-star-5', 'star', [0, 6.3, 80]),
-  collectible('cy-star-6', 'star', [0, 10.2, 111]),
-  collectible('cy-star-7', 'star', [0, 10.2, 124]),
-  collectible('cy-star-8', 'star', [0, 11.1, 147]),
-  collectible('cy-star-9', 'star', [0, 12.1, 167]),
-  collectible('cy-star-10', 'star', [0, 18.1, 210]),
+  collectible('cy-star-2', 'star', [0, 4.6, 45]),
+  starAt('cy-star-3', stretchLarnaca, quarter),
+  starAt('cy-star-4', stretchLarnaca, half),
+  starAt('cy-star-5', stretchLarnaca, threeQuarter),
+  collectible('cy-star-6', 'star', [0, p8.y + 1.5, p8.z]),
+  collectible('cy-star-7', 'star', [0, tileY + 1.3, tileZ(2)]),
+  starAt('cy-star-8', stretchNicosia, quarter),
+  starAt('cy-star-9', stretchNicosia, threeQuarter),
+  starAt('cy-star-10', stretchPaphos, half),
 
   // Munten als broodkruimelspoor.
   ...coinLine('cy-coin-a', [-6, 1.6, -14], [6, 1.6, -14], 5),
   ...coinLine('cy-coin-b', [0, 2.4, 27], [0, 3.0, 34], 4),
   ...coinLine('cy-coin-c', [0, 4.4, 48], [0, 4.4, 55], 4),
-  ...coinLine('cy-coin-d', [0, 5.6, 65], [0, 6.6, 95], 6),
-  ...coinLine('cy-coin-e', [0, 10.0, 117], [0, 10.0, 131], 5),
-  ...coinLine('cy-coin-f', [0, 10.6, 142], [0, 11.6, 172], 6),
-  ...coinLine('cy-coin-g', [-4, 19.1, 229], [4, 19.1, 229], 4, 2),
+  ...coinLine(
+    'cy-coin-d',
+    [0, 5.6, 65],
+    [0, larnacaEndY + 1.3, larnacaEndZ - 5],
+    Math.max(4, half),
+  ),
+  ...coinLine('cy-coin-e', [0, tileY + 1.2, tileZ(0)], [0, tileY + 1.2, tileZ(4)], 5),
+  ...coinLine(
+    'cy-coin-f',
+    [0, tileY + 1.8, tileZ(4) + 11],
+    [0, nicosiaEndY + 1.3, nicosiaEndZ - 5],
+    Math.max(4, half),
+  ),
+  ...coinLine('cy-coin-g', [-4, finish.y + 1.5, finish.z - 2], [4, finish.y + 1.5, finish.z - 2], 4, 2),
 ];
 
 const props: PropDef[] = [
@@ -187,17 +253,30 @@ const props: PropDef[] = [
   prop('cy-flag', 'flag', [7, 0, -20], { color: SUN }),
 
   // Nicosia: de bufferzone met VN-blauwhelmen en Ledra Street.
-  prop('cy-sign-nicosia', 'sign', [-5.5, 9.1, 114], { label: 'Nicosia', color: '#2f6f8f' }),
-  prop('cy-sign-ledra', 'sign', [5.5, 9.1, 129], { label: 'Ledra Street', color: '#4a7a4a' }),
-  prop('cy-un-flag-1', 'flag', [-6.5, 9.1, 117], { color: UN_BLUE }),
-  prop('cy-un-flag-2', 'flag', [6.5, 9.1, 124], { color: UN_BLUE }),
-  prop('cy-un-flag-3', 'flag', [-6.5, 9.1, 131], { color: UN_BLUE }),
-  prop('cy-lamp-nic-1', 'lamp', [-5, 11.5, 178], { color: WHITE }),
-  prop('cy-lamp-nic-2', 'lamp', [5, 11.5, 178], { color: WHITE }),
+  prop('cy-sign-nicosia', 'sign', [-5.5, p8.y + 0.5, p8.z + 3], {
+    label: 'Nicosia',
+    color: '#2f6f8f',
+  }),
+  prop('cy-sign-ledra', 'sign', [5.5, tileY + 0.3, tileZ(3)], {
+    label: 'Ledra Street',
+    color: '#4a7a4a',
+  }),
+  prop('cy-un-flag-1', 'flag', [-6.5, tileY + 0.3, tileZ(0)], { color: UN_BLUE }),
+  prop('cy-un-flag-2', 'flag', [6.5, tileY + 0.3, tileZ(2)], { color: UN_BLUE }),
+  prop('cy-un-flag-3', 'flag', [-6.5, tileY + 0.3, tileZ(4)], { color: UN_BLUE }),
+  prop('cy-lamp-nic-1', 'lamp', [-5, p13.y + 0.5, p13.z], { color: WHITE }),
+  prop('cy-lamp-nic-2', 'lamp', [5, p13.y + 0.5, p13.z], { color: WHITE }),
 
   // Paphos: de rots en het zeezicht.
-  prop('cy-sign-paphos', 'sign', [-5.5, 16.7, 197], { label: 'Paphos', color: '#8f6f2f' }),
-  prop('cy-obelisk-aphrodite', 'obelisk', [0, 18.1, 238], { scale: 1.8, color: STONE, accent: SUN }),
+  prop('cy-sign-paphos', 'sign', [-5.5, paphosStartY + 0.5, paphosStartZ - 3], {
+    label: 'Paphos',
+    color: '#8f6f2f',
+  }),
+  prop('cy-obelisk-aphrodite', 'obelisk', [0, finish.y + 0.5, finish.z + 7], {
+    scale: 1.8,
+    color: STONE,
+    accent: SUN,
+  }),
 
   // Decor blijft bewust buiten de loopcorridor (x tussen -8 en 8).
   ...scatterProps('cy-palm-l', 'palm', 7, { x: [-30, -9], z: [-26, 20], y: 0 }, { color: '#3f7d54' }),
@@ -206,8 +285,8 @@ const props: PropDef[] = [
   ...scatterProps('cy-parasol-r', 'parasol', 4, { x: [9, 22], z: [2, 22], y: 0 }, { color: '#f2c14e' }),
   prop('cy-boat-1', 'boat', [-16, -1, 34], { scale: 1.4, color: '#f2f2f2', accent: '#2f6f8f' }),
   prop('cy-boat-2', 'boat', [18, -1, 52], { scale: 1.2, color: '#f7d08a', accent: '#c05746' }),
-  prop('cy-boat-3', 'boat', [-20, -1, 190], { scale: 1.6, color: '#eaeaea', accent: '#c8102e' }),
-  prop('cy-boat-4', 'boat', [-12, -1, 226], { scale: 2, color: '#ffffff', accent: SEA_BLUE }),
+  prop('cy-boat-3', 'boat', [-20, -1, p14.z], { scale: 1.6, color: '#eaeaea', accent: '#c8102e' }),
+  prop('cy-boat-4', 'boat', [-12, -1, finish.z - 6], { scale: 2, color: '#ffffff', accent: SEA_BLUE }),
 ];
 
 export const CYPRUS_WORLD: WorldDefinition = {
@@ -237,8 +316,8 @@ export const CYPRUS_WORLD: WorldDefinition = {
   quizIds: ['quiz-cyprus-1', 'quiz-vlog-cyprus', 'quiz-cyprus-2'],
   npcs: [
     { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },
-    // Peter staat bij het quizplein in Nicosia, vlak voor de zwaarste quiz.
-    { npcId: 'npc-peter', position: [2.5, 11.5, 178], rotationY: Math.PI },
+    // Peter staat bij het quizplein, vlak voor de zwaarste quiz.
+    { npcId: 'npc-peter', position: [2.5, p13.y + 0.5, p13.z], rotationY: Math.PI },
   ],
   spawn: [0, 1.2, -18],
   killY: -8,
@@ -267,21 +346,25 @@ export const CYPRUS_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-cyprus-1', position: [0, 3.5, 45], label: 'Strandvlag' },
-    { id: 'cp-cyprus-2', position: [0, 6.1, 101], label: 'Piervlag' },
-    { id: 'cp-cyprus-3', position: [0, 11.5, 178], label: 'Muurvlag Nicosia' },
-    { id: 'cp-cyprus-4', position: [0, 16.7, 200], label: 'Klifvlag Paphos' },
+    { id: 'cp-cyprus-2', position: [0, p6.y + 0.5, p6.z], label: 'Piervlag' },
+    { id: 'cp-cyprus-3', position: [0, p13.y + 0.5, p13.z], label: 'Muurvlag Nicosia' },
+    {
+      id: 'cp-cyprus-4',
+      position: [0, paphosStartY + 0.5, paphosStartZ],
+      label: 'Klifvlag Paphos',
+    },
   ],
   gates: [
     {
       id: 'gate-cyprus-quiz',
-      position: [0, 11.5, 181],
+      position: [0, p13.y + 0.5, p13.z + 3],
       label: 'Quizpoort',
       requirement: { type: 'quiz', quizId: 'quiz-cyprus-1' },
       color: '#2f6f8f',
     },
     {
       id: 'gate-cyprus-finish',
-      position: [0, 18.1, 236],
+      position: [0, finish.y + 0.5, finish.z + 5],
       label: 'Rotspoort',
       requirement: { type: 'collect', kind: 'star', amount: 10 },
       isFinish: true,

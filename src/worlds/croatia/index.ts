@@ -1,4 +1,4 @@
-import type { CollectibleDef, PlatformDef, PropDef, WorldDefinition } from '@/data/types';
+import type { CollectibleDef, PlatformDef, PropDef, Vec3, WorldDefinition } from '@/data/types';
 import {
   bouncyPad,
   bridge,
@@ -19,13 +19,12 @@ import {
  * ======================================
  * De reis die Mats samen met mama Evy maakte.
  *
- * De route loopt in drie stukken:
- *  1. z = 21 .. 43   Dubrovnik: over de rode daken en de stadsmuur
- *  2. z = 49 .. 79   Plitvice: houten vlonderpaden langs de watervallen
- *  3. z = 84 .. 98   Split: omhoog naar het paleis van Diocletianus
+ *  1. Dubrovnik: over de rode daken en de stadsmuur
+ *  2. Plitvice: houten vlonderpaden langs de zestien meren
+ *  3. Split: over de daken naar het paleis van Diocletianus
  *
- * Sprongen blijven bewust ruim: gaten van maximaal ~3 eenheden,
- * hoogteverschillen van maximaal ~1,5.
+ * Wil je de wereld langer of korter? Pas alleen STAGES aan; alles wat
+ * erna komt wordt uit de vorige positie berekend en schuift mee.
  */
 
 const STONE = '#e6dac2';
@@ -37,26 +36,58 @@ const LAKE = '#3fbfae';
 const GOLD = '#e6b455';
 const WHITE = '#f6f2e7';
 
-/** Lange obby-stukken; de generator staat in worlds/builders.ts. */
+/** Aantal obby-stages per lang stuk. */
+const STAGES = 20;
+
+function endOf(stretch: readonly PlatformDef[]): Vec3 {
+  return stretch[stretch.length - 1].position;
+}
+
+function atStage(stretch: readonly PlatformDef[], i: number): Vec3 {
+  return stretch[Math.min(Math.max(i, 0), stretch.length - 1)].position;
+}
+
+/* ------------------ Plitvice: het lange vlonderpad ------------------ */
+
 const stretchPlitvice = obbyStretch({
   prefix: 'hr-a',
   from: [0, 3.2, 58],
-  stages: 8,
+  stages: STAGES,
   base: WOOD,
   accent: STONE_ACCENT,
   hazard: '#c99c68',
   moving: LAKE,
 });
 
+const [, plitviceEndY, plitviceEndZ] = endOf(stretchPlitvice);
+
+const p6 = { y: plitviceEndY + 0.26, z: plitviceEndZ + 6 };
+const p6b = { y: p6.y + 0.4, z: p6.z + 5 };
+const p6c = { y: p6b.y + 0.4, z: p6b.z + 5 };
+const p7 = { y: p6c.y + 0.4, z: p6c.z + 4.5 };
+const p8 = { y: p7.y + 2.6, z: p7.z + 4.5 };
+
+const TILE_COUNT = 4;
+const tileY = p8.y + 0.2;
+const tileZ = (i: number) => p8.z + 6 + i * 3;
+
+/* --------------------- Split: over de daken ------------------------- */
+
 const stretchSplit = obbyStretch({
   prefix: 'hr-b',
-  from: [0, 9.4, 139],
-  stages: 8,
+  from: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 6],
+  stages: STAGES,
   base: STONE,
   accent: ROOF_ACCENT,
   hazard: '#d8c4a0',
   moving: ROOF,
 });
+
+const [, splitEndY, splitEndZ] = endOf(stretchSplit);
+
+const p13 = { y: splitEndY + 0.46, z: splitEndZ + 6 };
+const p14 = { y: p13.y + 0.6, z: p13.z + 7 };
+const finish = { y: p14.y + 3.6, z: p14.z + 7 };
 
 const platforms: PlatformDef[] = [
   // --- Dubrovnik: van de kade de stadsmuur op ------------------------
@@ -70,46 +101,53 @@ const platforms: PlatformDef[] = [
   // --- Checkpoint op de stadsmuur -----------------------------------
   staticPlatform('hr-p4', [0, 2.3, 43], [4.5, 1, 4], STONE, STONE_ACCENT),
 
-  // --- Plitvice: houten vlonderpad over het meer --------------------
+  // --- Plitvice: smalle vlonder over het meer -----------------------
   bridge('hr-p5', [0, 2.8, 49], [1.6, 0.4, 8], WOOD),
 
-  // Lang vlonderpad langs de zestien meren (8 stages).
+  // Lang vlonderpad langs de zestien meren.
   ...stretchPlitvice,
 
-  staticPlatform('hr-p6', [0, 5.0, 99], [5, 1, 5], WOOD, STONE_ACCENT),
+  staticPlatform('hr-p6', [0, p6.y, p6.z], [5, 1, 5], WOOD, STONE_ACCENT),
 
   // Vlot op het turquoise meer.
-  movingPlatform('hr-p6b', [-3.5, 5.4, 104], [3.5, 5.4, 104], [3.5, 0.8, 3.5], LAKE, 4.2),
-  staticPlatform('hr-p6c', [0, 5.8, 109], [4.5, 1, 4], WOOD, STONE_ACCENT),
+  movingPlatform(
+    'hr-p6b',
+    [-3.5, p6b.y, p6b.z],
+    [3.5, p6b.y, p6b.z],
+    [3.5, 0.8, 3.5],
+    LAKE,
+    4.2,
+  ),
+  staticPlatform('hr-p6c', [0, p6c.y, p6c.z], [4.5, 1, 4], WOOD, STONE_ACCENT),
 
   // --- Springpad naar het bovenste watervalterras -------------------
-  bouncyPad('hr-p7', [0, 6.2, 113.5], [2.6, 0.6, 3], GOLD, 15),
-  staticPlatform('hr-p8', [0, 8.8, 118], [5, 1, 5], WOOD, STONE_ACCENT),
+  bouncyPad('hr-p7', [0, p7.y, p7.z], [2.6, 0.6, 3], GOLD, 15),
+  staticPlatform('hr-p8', [0, p8.y, p8.z], [5, 1, 5], WOOD, STONE_ACCENT),
 
   // Boomstam die over het pad draait: eroverheen springen.
-  rotatingBar('hr-obst-1', [0, 9.9, 118], [9, 0.6, 0.8], '#6f4a2a', 1.25),
+  rotatingBar('hr-obst-1', [0, p8.y + 1.1, p8.z], [9, 0.6, 0.8], '#6f4a2a', 1.25),
 
   // --- Vlonderplanken die snel wegvallen ----------------------------
-  vanishingTile('hr-p9', [0, 9.0, 124], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
-  vanishingTile('hr-p10', [0, 9.0, 127], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
-  vanishingTile('hr-p11', [0, 9.0, 130], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
-  vanishingTile('hr-p12', [0, 9.0, 133], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
+  vanishingTile('hr-p9', [0, tileY, tileZ(0)], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
+  vanishingTile('hr-p10', [0, tileY, tileZ(1)], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
+  vanishingTile('hr-p11', [0, tileY, tileZ(2)], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
+  vanishingTile('hr-p12', [0, tileY, tileZ(3)], [2.4, 0.6, 2.4], '#c99c68', 0.55, 2.5),
 
-  // Over de daken van Split (8 stages).
+  // Over de daken van Split.
   ...stretchSplit,
 
   // --- Split: quizplein voor het paleis -----------------------------
-  staticPlatform('hr-p13', [0, 11.2, 180], [6, 1, 5], STONE, STONE_ACCENT),
+  staticPlatform('hr-p13', [0, p13.y, p13.z], [6, 1, 5], STONE, STONE_ACCENT),
 
   // --- Lift langs de klokkentoren -----------------------------------
-  lift('hr-p14', [0, 11.8, 187], 3.5, [4, 0.8, 4], STONE_ACCENT, 8),
+  lift('hr-p14', [0, p14.y, p14.z], 3.5, [4, 0.8, 4], STONE_ACCENT, 8),
 
   // --- Paleisdak (finish) -------------------------------------------
-  staticPlatform('hr-p15', [0, 15.4, 194], [12, 1, 9], STONE, GOLD),
+  staticPlatform('hr-p15', [0, finish.y, finish.z], [12, 1, 9], STONE, GOLD),
 
   // Reling zodat je er niet zomaar afvalt.
-  staticPlatform('hr-rail-l', [-6.2, 16.3, 194], [0.4, 0.8, 9], WHITE),
-  staticPlatform('hr-rail-r', [6.2, 16.3, 194], [0.4, 0.8, 9], WHITE),
+  staticPlatform('hr-rail-l', [-6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
+  staticPlatform('hr-rail-r', [6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -136,25 +174,50 @@ const route = [
   'hr-p15',
 ];
 
+function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
+  const [, y, z] = atStage(stretch, stage);
+  return collectible(id, 'star', [0, y + 1.5, z]);
+}
+
+const quarter = Math.floor(STAGES / 4);
+const half = Math.floor(STAGES / 2);
+const threeQuarter = Math.floor((STAGES * 3) / 4);
+
 const collectibles: CollectibleDef[] = [
   // Acht wereldsterren: de hoofdmissie.
   collectible('hr-star-1', 'star', [0, 2.1, 26]),
-  collectible('hr-star-2', 'star', [0, 2.7, 33]),
-  collectible('hr-star-3', 'star', [0, 4.0, 43]),
-  collectible('hr-star-4', 'star', [0, 4.7, 58]),
-  collectible('hr-star-5', 'star', [0, 5.6, 78]),
-  collectible('hr-star-6', 'star', [0, 10.3, 118]),
-  collectible('hr-star-7', 'star', [0, 11.2, 149]),
-  collectible('hr-star-8', 'star', [0, 12.2, 169]),
+  collectible('hr-star-2', 'star', [0, 4.0, 43]),
+  starAt('hr-star-3', stretchPlitvice, quarter),
+  starAt('hr-star-4', stretchPlitvice, half),
+  starAt('hr-star-5', stretchPlitvice, threeQuarter),
+  collectible('hr-star-6', 'star', [0, p8.y + 1.5, p8.z]),
+  starAt('hr-star-7', stretchSplit, quarter),
+  starAt('hr-star-8', stretchSplit, threeQuarter),
 
   // Munten als broodkruimelspoor.
   ...coinLine('hr-coin-a', [-6, 1.6, -14], [6, 1.6, -14], 5),
   ...coinLine('hr-coin-b', [0, 2.0, 27], [0, 2.6, 34], 4),
   ...coinLine('hr-coin-c', [0, 3.8, 46], [0, 3.8, 52], 4),
-  ...coinLine('hr-coin-d', [0, 5.0, 63], [0, 6.0, 93], 6),
-  ...coinLine('hr-coin-e', [0, 10.2, 124], [0, 10.2, 133], 4),
-  ...coinLine('hr-coin-f', [0, 10.8, 144], [0, 11.8, 174], 6),
-  ...coinLine('hr-coin-g', [-4, 16.9, 192], [4, 16.9, 192], 4, 2),
+  ...coinLine(
+    'hr-coin-d',
+    [0, 4.4, 63],
+    [0, plitviceEndY + 1.3, plitviceEndZ - 5],
+    Math.max(4, half),
+  ),
+  ...coinLine('hr-coin-e', [0, tileY + 1.2, tileZ(0)], [0, tileY + 1.2, tileZ(3)], 4),
+  ...coinLine(
+    'hr-coin-f',
+    [0, tileY + 1.8, tileZ(3) + 11],
+    [0, splitEndY + 1.3, splitEndZ - 5],
+    Math.max(4, half),
+  ),
+  ...coinLine(
+    'hr-coin-g',
+    [-4, finish.y + 1.5, finish.z - 2],
+    [4, finish.y + 1.5, finish.z - 2],
+    4,
+    2,
+  ),
 ];
 
 const props: PropDef[] = [
@@ -166,7 +229,7 @@ const props: PropDef[] = [
   prop('hr-sign-start', 'sign', [-5, 0, -14], { label: 'Dubrovnik', color: '#2f6f8f' }),
   prop('hr-flag', 'flag', [7, 0, -20], { color: '#c8102e' }),
   prop('hr-sign-plitvice', 'sign', [-6, 3.7, 52], { label: 'Plitvice', color: '#2f8f6f' }),
-  prop('hr-sign-split', 'sign', [-6, 11.7, 177], { label: 'Split', color: '#8f6f2f' }),
+  prop('hr-sign-split', 'sign', [-6, p13.y + 0.5, p13.z - 3], { label: 'Split', color: '#8f6f2f' }),
 
   // Decor blijft buiten de loopcorridor (x tussen -8 en 8).
   ...scatterProps('hr-pine-l', 'palm', 8, { x: [-30, -9], z: [40, 90], y: 0 }, { color: '#2f6f4a' }),
@@ -177,12 +240,16 @@ const props: PropDef[] = [
   // Bootjes in de Adriatische Zee en op de meren.
   prop('hr-boat-1', 'boat', [-16, -1, 30], { scale: 1.4, color: '#f2f2f2', accent: '#c8102e' }),
   prop('hr-boat-2', 'boat', [18, -1, 58], { scale: 1.2, color: '#f7f2e0', accent: '#2f6f8f' }),
-  prop('hr-boat-3', 'boat', [-20, -1, 84], { scale: 1.6, color: '#eaeaea', accent: '#1b5fa8' }),
+  prop('hr-boat-3', 'boat', [-20, -1, p14.z], { scale: 1.6, color: '#eaeaea', accent: '#1b5fa8' }),
 
   // Paleisplein.
-  prop('hr-lamp-1', 'lamp', [-5, 15.9, 190], { color: WHITE }),
-  prop('hr-lamp-2', 'lamp', [5, 15.9, 190], { color: WHITE }),
-  prop('hr-obelisk', 'obelisk', [0, 15.9, 199], { scale: 1.6, color: STONE, accent: GOLD }),
+  prop('hr-lamp-1', 'lamp', [-5, finish.y + 0.5, finish.z - 4], { color: WHITE }),
+  prop('hr-lamp-2', 'lamp', [5, finish.y + 0.5, finish.z - 4], { color: WHITE }),
+  prop('hr-obelisk', 'obelisk', [0, finish.y + 0.5, finish.z + 6], {
+    scale: 1.6,
+    color: STONE,
+    accent: GOLD,
+  }),
 ];
 
 export const CROATIA_WORLD: WorldDefinition = {
@@ -235,20 +302,20 @@ export const CROATIA_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-croatia-1', position: [0, 2.8, 43], label: 'Stadsmuurvlag' },
-    { id: 'cp-croatia-2', position: [0, 9.3, 118], label: 'Watervalvlag' },
-    { id: 'cp-croatia-3', position: [0, 11.7, 180], label: 'Paleisplein' },
+    { id: 'cp-croatia-2', position: [0, p8.y + 0.5, p8.z], label: 'Watervalvlag' },
+    { id: 'cp-croatia-3', position: [0, p13.y + 0.5, p13.z], label: 'Paleisplein' },
   ],
   gates: [
     {
       id: 'gate-croatia-quiz',
-      position: [0, 11.7, 183],
+      position: [0, p13.y + 0.5, p13.z + 3],
       label: 'Quizpoort',
       requirement: { type: 'quiz', quizId: 'quiz-croatia-1' },
       color: '#2f6f8f',
     },
     {
       id: 'gate-croatia-finish',
-      position: [0, 15.9, 197],
+      position: [0, finish.y + 0.5, finish.z + 5],
       label: 'Paleispoort',
       requirement: { type: 'collect', kind: 'star', amount: 8 },
       isFinish: true,
