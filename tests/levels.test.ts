@@ -125,10 +125,18 @@ describe('werelddefinities', () => {
   );
 
   it.each(WORLDS.map((w) => [w.id, w] as const))(
-    '%s: de hoofdmissie heeft precies vijf verzamelobjecten',
+    '%s: er liggen precies genoeg verzamelobjecten voor de eindpoort',
     (_id, world) => {
-      const kind = world.id === 'belgium' ? 'waffle' : world.id === 'egypt' ? 'scarab' : 'star';
-      expect(world.collectibles.filter((c) => c.kind === kind)).toHaveLength(5);
+      const finish = world.gates.find((g) => g.isFinish);
+      expect(finish, 'elke wereld heeft een eindpoort').toBeDefined();
+      const requirement = finish!.requirement;
+      expect(requirement.type, 'de eindpoort vraagt om verzamelobjecten').toBe('collect');
+      if (requirement.type !== 'collect') return;
+
+      // Precies genoeg: eentje minder en de wereld is onuitspeelbaar,
+      // eentje meer en de speler kan de moeilijkste er gewoon overslaan.
+      const found = world.collectibles.filter((c) => c.kind === requirement.kind);
+      expect(found).toHaveLength(requirement.amount);
     },
   );
 

@@ -90,6 +90,67 @@ export function bouncyPad(
   return { id, kind: 'bouncy', position, size, color, bouncy: { power } };
 }
 
+/**
+ * Bouwt een lange obby-reeks in Roblox-stijl: een rij platformen die
+ * afwisselt tussen vast, wegvallend, bewegend en smal.
+ *
+ * Bedoeld om een wereld flink langer te maken zonder tientallen regels
+ * handwerk. De afstanden zijn zo gekozen dat elke sprong haalbaar blijft:
+ * `step` is de hart-op-hart afstand, en het grootste gat dat ontstaat is
+ * ongeveer `step - 3`. Houd `step` dus op 5 of minder.
+ *
+ * Het bewegende platform schuift maar 1,2 opzij, zodat het altijd over de
+ * looplijn (x = 0) heen blijft liggen en je nooit hoeft te wachten.
+ */
+export function obbyStretch(opts: {
+  readonly prefix: string;
+  /** Middelpunt van het eerste platform. */
+  readonly from: Vec3;
+  readonly stages: number;
+  /** Hart-op-hart afstand in z. Maximaal 5. */
+  readonly step?: number;
+  /** Hoogtewinst per stage. */
+  readonly rise?: number;
+  readonly base: string;
+  readonly accent: string;
+  readonly hazard: string;
+  readonly moving: string;
+}): PlatformDef[] {
+  const { prefix, from, stages, step = 5, rise = 0.22, base, accent, hazard, moving } = opts;
+  const out: PlatformDef[] = [];
+  for (let i = 0; i < stages; i += 1) {
+    const z = from[2] + i * step;
+    const y = from[1] + i * rise;
+    const id = `${prefix}-${i + 1}`;
+    switch (i % 4) {
+      case 1:
+        // Wegvallende tegel: smal en verdwijnt snel.
+        out.push(vanishingTile(id, [from[0], y, z], [2.4, 0.6, 2.4], hazard, 0.55, 2.5));
+        break;
+      case 2:
+        // Bewegend blok, klein genoeg om altijd de looplijn te raken.
+        out.push(
+          movingPlatform(
+            id,
+            [from[0] - 1.2, y, z],
+            [from[0] + 1.2, y, z],
+            [3.5, 0.8, 3.5],
+            moving,
+            4 + (i % 3),
+          ),
+        );
+        break;
+      case 3:
+        // Smal richeltje.
+        out.push(staticPlatform(id, [from[0], y, z], [2.8, 1, 3.4], base, accent));
+        break;
+      default:
+        out.push(staticPlatform(id, [from[0], y, z], [4.5, 1, 4], base, accent));
+    }
+  }
+  return out;
+}
+
 export function collectible(
   id: string,
   kind: CollectibleKind,

@@ -18,10 +18,11 @@ export const MISSIONS: readonly MissionDef[] = [
     id: 'cyprus-stars',
     world: 'cyprus',
     order: 1,
-    title: 'Vijf wereldsterren',
-    description: 'Verzamel vijf wereldsterren op de boulevard en het strand van Larnaca.',
-    objective: { type: 'collect', target: 'star', amount: 5 },
-    reward: { xp: 100, coins: 30 },
+    title: 'Tien wereldsterren',
+    description:
+      'Verzamel tien wereldsterren: op de pier van Larnaca, over de Groene Lijn in Nicosia en op de kliffen van Paphos.',
+    objective: { type: 'collect', target: 'star', amount: 10 },
+    reward: { xp: 180, coins: 60 },
   },
   {
     id: 'cyprus-checkpoint',
@@ -191,10 +192,11 @@ export const MISSIONS: readonly MissionDef[] = [
     id: 'croatia-stars',
     world: 'croatia',
     order: 1,
-    title: 'Vijf sterren in Kroatië',
-    description: 'Verzamel vijf wereldsterren op de daken van Dubrovnik en langs de watervallen.',
-    objective: { type: 'collect', target: 'star', amount: 5 },
-    reward: { xp: 110, coins: 35 },
+    title: 'Acht sterren in Kroatië',
+    description:
+      'Verzamel acht wereldsterren op de daken van Dubrovnik, langs de meren van Plitvice en boven Split.',
+    objective: { type: 'collect', target: 'star', amount: 8 },
+    reward: { xp: 150, coins: 50 },
   },
   {
     id: 'croatia-checkpoint',
@@ -255,10 +257,11 @@ export const MISSIONS: readonly MissionDef[] = [
     id: 'turkey-stars',
     world: 'turkey',
     order: 1,
-    title: 'Vijf sterren in Turkije',
-    description: 'Verzamel vijf wereldsterren langs de waterval en de kalkterrassen.',
-    objective: { type: 'collect', target: 'star', amount: 5 },
-    reward: { xp: 120, coins: 40 },
+    title: 'Acht sterren in Turkije',
+    description:
+      'Verzamel acht wereldsterren langs de Düden-waterval, de kalkterrassen en de rotsen van Cappadocië.',
+    objective: { type: 'collect', target: 'star', amount: 8 },
+    reward: { xp: 160, coins: 55 },
   },
   {
     id: 'turkey-checkpoint',

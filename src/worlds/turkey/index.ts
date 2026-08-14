@@ -6,6 +6,7 @@ import {
   collectible,
   lift,
   movingPlatform,
+  obbyStretch,
   prop,
   rotatingBar,
   scatterProps,
@@ -36,6 +37,27 @@ const RED = '#e30a17';
 const GOLD = '#e6b455';
 const WHITE = '#f6f2e7';
 
+/** Lange obby-stukken; de generator staat in worlds/builders.ts. */
+const stretchPamukkale = obbyStretch({
+  prefix: 'tr-a',
+  from: [0, 3.2, 58],
+  stages: 8,
+  base: CHALK,
+  accent: CHALK_ACCENT,
+  hazard: '#e8dcc8',
+  moving: POOL,
+});
+
+const stretchCappadocie = obbyStretch({
+  prefix: 'tr-b',
+  from: [0, 9.4, 139],
+  stages: 8,
+  base: ROCK,
+  accent: ROCK_ACCENT,
+  hazard: '#d8b48c',
+  moving: '#8f5c34',
+});
+
 const platforms: PlatformDef[] = [
   // --- Antalya: van het strand de rotsen op -------------------------
   staticPlatform('tr-step', [0, 0.2, 21], [8, 0.4, 3], ROCK, ROCK_ACCENT),
@@ -51,36 +73,42 @@ const platforms: PlatformDef[] = [
   // --- Pamukkale: smalle rand langs het thermaalbad -----------------
   bridge('tr-p5', [0, 2.8, 49], [1.6, 0.4, 8], CHALK_ACCENT),
 
-  staticPlatform('tr-p6', [0, 3.2, 55.5], [5, 1, 5], CHALK, CHALK_ACCENT),
+  // De lange klim over de witte kalkterrassen (8 stages).
+  ...stretchPamukkale,
+
+  staticPlatform('tr-p6', [0, 5.0, 99], [5, 1, 5], CHALK, CHALK_ACCENT),
 
   // Kalkterras dat op het warme water deint.
-  movingPlatform('tr-p6b', [-3.5, 3.6, 61], [3.5, 3.6, 61], [3.5, 0.8, 3.5], POOL, 4.2),
-  staticPlatform('tr-p6c', [0, 4.0, 66], [4.5, 1, 4], CHALK, CHALK_ACCENT),
+  movingPlatform('tr-p6b', [-3.5, 5.4, 104], [3.5, 5.4, 104], [3.5, 0.8, 3.5], POOL, 4.2),
+  staticPlatform('tr-p6c', [0, 5.8, 109], [4.5, 1, 4], CHALK, CHALK_ACCENT),
 
   // --- Warmwaterbron schiet je omhoog -------------------------------
-  bouncyPad('tr-p7', [0, 4.4, 70.5], [2.6, 0.6, 3], POOL, 15),
-  staticPlatform('tr-p8', [0, 7.0, 75], [5, 1, 5], CHALK, CHALK_ACCENT),
+  bouncyPad('tr-p7', [0, 6.2, 113.5], [2.6, 0.6, 3], POOL, 15),
+  staticPlatform('tr-p8', [0, 8.8, 118], [5, 1, 5], CHALK, CHALK_ACCENT),
 
   // Draaiende molenwiek boven het terras.
-  rotatingBar('tr-obst-1', [0, 8.1, 75], [9, 0.6, 0.8], ROCK_ACCENT, 1.3),
+  rotatingBar('tr-obst-1', [0, 9.9, 118], [9, 0.6, 0.8], ROCK_ACCENT, 1.3),
 
   // --- Kalkranden die snel afbrokkelen ------------------------------
-  vanishingTile('tr-p9', [0, 7.2, 80], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
-  vanishingTile('tr-p10', [0, 7.2, 83], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
-  vanishingTile('tr-p11', [0, 7.2, 86], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
-  vanishingTile('tr-p12', [0, 7.2, 89], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
+  vanishingTile('tr-p9', [0, 9.0, 124], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
+  vanishingTile('tr-p10', [0, 9.0, 127], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
+  vanishingTile('tr-p11', [0, 9.0, 130], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
+  vanishingTile('tr-p12', [0, 9.0, 133], [2.4, 0.6, 2.4], CHALK_ACCENT, 0.55, 2.5),
+
+  // Door het rotslandschap van Cappadocie (8 stages).
+  ...stretchCappadocie,
 
   // --- Cappadocie: quizplein tussen de rotswoningen -----------------
-  staticPlatform('tr-p13', [0, 7.2, 94], [6, 1, 5], ROCK, ROCK_ACCENT),
+  staticPlatform('tr-p13', [0, 11.2, 180], [6, 1, 5], ROCK, ROCK_ACCENT),
 
   // --- Ballonmand brengt je naar boven ------------------------------
-  lift('tr-p14', [0, 7.8, 101], 3.5, [4, 0.8, 4], '#8f5c34', 8),
+  lift('tr-p14', [0, 11.8, 187], 3.5, [4, 0.8, 4], '#8f5c34', 8),
 
   // --- Uitkijkpunt bij zonsopgang (finish) --------------------------
-  staticPlatform('tr-p15', [0, 11.2, 108], [12, 1, 9], ROCK, GOLD),
+  staticPlatform('tr-p15', [0, 15.4, 194], [12, 1, 9], ROCK, GOLD),
 
-  staticPlatform('tr-rail-l', [-6.2, 12.1, 108], [0.4, 0.8, 9], WHITE),
-  staticPlatform('tr-rail-r', [6.2, 12.1, 108], [0.4, 0.8, 9], WHITE),
+  staticPlatform('tr-rail-l', [-6.2, 16.3, 194], [0.4, 0.8, 9], WHITE),
+  staticPlatform('tr-rail-r', [6.2, 16.3, 194], [0.4, 0.8, 9], WHITE),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -91,6 +119,7 @@ const route = [
   'tr-p3',
   'tr-p4',
   'tr-p5',
+  ...stretchPamukkale.map((p) => p.id),
   'tr-p6',
   'tr-p6b',
   'tr-p6c',
@@ -100,23 +129,30 @@ const route = [
   'tr-p10',
   'tr-p11',
   'tr-p12',
+  ...stretchCappadocie.map((p) => p.id),
   'tr-p13',
   'tr-p14',
   'tr-p15',
 ];
 
 const collectibles: CollectibleDef[] = [
+  // Acht wereldsterren: de hoofdmissie.
   collectible('tr-star-1', 'star', [0, 2.1, 26]),
   collectible('tr-star-2', 'star', [0, 2.7, 33]),
   collectible('tr-star-3', 'star', [0, 4.0, 43]),
-  collectible('tr-star-4', 'star', [0, 5.7, 66]),
-  collectible('tr-star-5', 'star', [0, 8.4, 86]),
+  collectible('tr-star-4', 'star', [0, 4.7, 58]),
+  collectible('tr-star-5', 'star', [0, 5.6, 78]),
+  collectible('tr-star-6', 'star', [0, 10.3, 118]),
+  collectible('tr-star-7', 'star', [0, 11.2, 149]),
+  collectible('tr-star-8', 'star', [0, 12.2, 169]),
 
   ...coinLine('tr-coin-a', [-6, 1.6, -14], [6, 1.6, -14], 5),
   ...coinLine('tr-coin-b', [0, 2.0, 27], [0, 2.6, 34], 4),
   ...coinLine('tr-coin-c', [0, 3.8, 46], [0, 3.8, 52], 4),
-  ...coinLine('tr-coin-d', [0, 8.2, 80], [0, 8.2, 89], 4),
-  ...coinLine('tr-coin-e', [-4, 12.7, 106], [4, 12.7, 106], 4, 2),
+  ...coinLine('tr-coin-d', [0, 5.0, 63], [0, 6.0, 93], 6),
+  ...coinLine('tr-coin-e', [0, 10.2, 124], [0, 10.2, 133], 4),
+  ...coinLine('tr-coin-f', [0, 10.8, 144], [0, 11.8, 174], 6),
+  ...coinLine('tr-coin-g', [-4, 16.9, 192], [4, 16.9, 192], 4, 2),
 ];
 
 const props: PropDef[] = [
@@ -127,7 +163,7 @@ const props: PropDef[] = [
   prop('tr-sign-start', 'sign', [-5, 0, -14], { label: 'Antalya', color: RED }),
   prop('tr-flag', 'flag', [7, 0, -20], { color: RED }),
   prop('tr-sign-pamukkale', 'sign', [-6, 3.7, 52], { label: 'Pamukkale', color: '#4f9fb0' }),
-  prop('tr-sign-cappadocie', 'sign', [-6, 7.7, 92], { label: 'Cappadocië', color: ROCK_ACCENT }),
+  prop('tr-sign-cappadocie', 'sign', [-6, 11.7, 177], { label: 'Cappadocië', color: ROCK_ACCENT }),
 
   // Cappadocie: rotskegels (obelisken) en fakkels bij zonsopgang.
   ...scatterProps('tr-cone-l', 'obelisk', 6, { x: [-30, -10], z: [90, 118], y: 0 }, { color: ROCK }),
@@ -145,8 +181,8 @@ const props: PropDef[] = [
   prop('tr-boat-1', 'boat', [-16, -1, 30], { scale: 1.4, color: '#f2f2f2', accent: RED }),
   prop('tr-boat-2', 'boat', [18, -1, 58], { scale: 1.2, color: '#f7f2e0', accent: '#2f6f8f' }),
 
-  prop('tr-torch-1', 'torch', [-5, 11.7, 104], { color: GOLD }),
-  prop('tr-torch-2', 'torch', [5, 11.7, 104], { color: GOLD }),
+  prop('tr-torch-1', 'torch', [-5, 15.9, 190], { color: GOLD }),
+  prop('tr-torch-2', 'torch', [5, 15.9, 190], { color: GOLD }),
 ];
 
 export const TURKEY_WORLD: WorldDefinition = {
@@ -200,21 +236,22 @@ export const TURKEY_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-turkey-1', position: [0, 2.8, 43], label: 'Rotsvlag' },
-    { id: 'cp-turkey-2', position: [0, 7.5, 75], label: 'Terrasvlag' },
+    { id: 'cp-turkey-2', position: [0, 9.3, 118], label: 'Terrasvlag' },
+    { id: 'cp-turkey-3', position: [0, 11.7, 180], label: 'Ballonplein' },
   ],
   gates: [
     {
       id: 'gate-turkey-quiz',
-      position: [0, 7.7, 97],
+      position: [0, 11.7, 183],
       label: 'Quizpoort',
       requirement: { type: 'quiz', quizId: 'quiz-turkey-1' },
       color: '#2f6f8f',
     },
     {
       id: 'gate-turkey-finish',
-      position: [0, 11.7, 111],
+      position: [0, 15.9, 197],
       label: 'Ballonpoort',
-      requirement: { type: 'collect', kind: 'star', amount: 5 },
+      requirement: { type: 'collect', kind: 'star', amount: 8 },
       isFinish: true,
       color: RED,
     },
