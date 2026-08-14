@@ -74,6 +74,14 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-sleutelsteen',
+    world: 'cyprus',
+    title: 'Sleutelsteen',
+    description:
+      'Het steentje bovenin een boog. Haal je hem weg, dan valt alles om — nu weet je waarom.',
+    color: '#c9b48c',
+  },
+  {
     id: 'souvenir-cyprus-kakkerlak',
     world: 'cyprus',
     title: 'Kakkerlakkenbadge',

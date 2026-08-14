@@ -937,6 +937,98 @@ export const QUIZZES: readonly QuizDef[] = [
     ],
   },
 
+  /* --------- Cyprus: gebouwen, koepels en hoe stenen blijven staan --- */
+  {
+    id: 'quiz-cyprus-gebouwen',
+    world: 'cyprus',
+    title: 'Kerken, moskeeën en luchtbogen',
+    intro: 'Nikos neemt je mee langs de gebouwen van Larnaca en Nicosia.',
+    reward: { xp: 130, coins: 55 },
+    questions: [
+      {
+        id: 'cy-geb-q1',
+        type: 'answer-door',
+        prompt: 'De Agios Lazaroskerk in Larnaca is genoemd naar Lazarus. Waarom ligt hij juist hier?',
+        answers: [
+          { id: 'a', label: 'Volgens het verhaal woonde hij hier en ligt hij hier begraven', correct: true },
+          { id: 'b', label: 'Hij heeft de kerk zelf gebouwd vorig jaar', correct: false },
+          { id: 'c', label: 'Hij was de eerste burgemeester van Larnaca', correct: false },
+        ],
+        hint: 'Onder de kerk is een graf te zien.',
+        explanation:
+          'Volgens de overlevering ging Lazarus na zijn verhaal in de bijbel in Larnaca wonen. Zijn graf ligt onder de kerk.',
+      },
+      {
+        id: 'cy-geb-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat is de Djami Kebir in Larnaca?',
+        answers: [
+          { id: 'a', label: 'De grote moskee, vlak bij het fort', correct: true },
+          { id: 'b', label: 'Een ijssalon', correct: false },
+          { id: 'c', label: 'Een voetbalstadion', correct: false },
+        ],
+        hint: '"Djami" betekent moskee.',
+        explanation:
+          'De Djami Kebir is de grote moskee van Larnaca. Kerk en moskee staan er vlak bij elkaar.',
+      },
+      {
+        id: 'cy-geb-q3',
+        type: 'multiple-choice',
+        prompt: 'De moskee van Dr. Suat Günsel heeft opvallend veel gouden koepels. Hoeveel?',
+        answers: [
+          { id: 'a', label: '62', correct: true },
+          { id: 'b', label: '4', correct: false },
+          { id: 'c', label: '200', correct: false },
+        ],
+        hint: 'Meer dan zestig!',
+        explanation:
+          '62 gouden koepels en 6 minaretten. Een van de opvallendste gebouwen van het eiland.',
+      },
+      {
+        id: 'cy-geb-q4',
+        type: 'multiple-choice',
+        prompt: 'Een zwaar stenen dak duwt naar beneden. Hoe blijft zo’n oude kerk toch overeind?',
+        answers: [
+          {
+            id: 'a',
+            label: 'Bogen en steunberen leiden de kracht opzij naar steunpilaren',
+            correct: true,
+          },
+          { id: 'b', label: 'Het dak is eigenlijk van piepschuim', correct: false },
+          { id: 'c', label: 'Er staan palen middenin de kerk', correct: false },
+        ],
+        hint: 'De kracht wordt niet tegengehouden maar doorgestuurd.',
+        explanation:
+          'Bogen zetten de neerwaartse druk om in een zijwaartse duw. Luchtbogen en steunberen vangen die op en brengen hem naar de grond.',
+      },
+      {
+        id: 'cy-geb-q5',
+        type: 'true-false',
+        prompt: 'Een muur die iets tegenhoudt, duwt zelf even hard terug.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Duw eens tegen een muur en voel wat er gebeurt.',
+        explanation:
+          'Dat is de truc van bouwen: elke kracht krijgt een even grote tegenkracht. Anders zou alles instorten.',
+      },
+      {
+        id: 'cy-geb-q6',
+        type: 'multiple-choice',
+        prompt: 'Welk gebergte zie je vanuit Nicosia liggen, aan de noordkant?',
+        answers: [
+          { id: 'a', label: 'De Pentadaktylos', correct: true },
+          { id: 'b', label: 'De Alpen', correct: false },
+          { id: 'c', label: 'Het Troodosgebergte', correct: false },
+        ],
+        hint: 'De naam betekent "vijf vingers".',
+        explanation:
+          'De Pentadaktylos betekent vijf vingers, naar de vorm van de bergtoppen. Het Troodosgebergte ligt juist in het zuidwesten.',
+      },
+    ],
+  },
+
   /* -------- Cyprus: sterrenkunde en licht, uitgelegd door Peter ------ */
   {
     id: 'quiz-peter-wetenschap',

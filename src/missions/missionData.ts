@@ -209,6 +209,17 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 130, coins: 55 },
   },
 
+  {
+    id: 'cyprus-quiz-gebouwen',
+    world: 'cyprus',
+    order: 22,
+    title: 'Bouwmeester',
+    description:
+      'De Agios Lazaroskerk, de Djami Kebir, 62 gouden koepels en hoe luchtbogen een dak dragen.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-gebouwen', amount: 1 },
+    reward: { xp: 130, coins: 55, souvenir: 'souvenir-cyprus-sleutelsteen' },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',

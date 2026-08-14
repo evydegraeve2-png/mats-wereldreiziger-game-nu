@@ -44,6 +44,10 @@ export const NPCS: readonly NpcDef[] = [
             label: 'Het zoutmeer en de flamingo’s',
             action: { type: 'start-quiz', quizId: 'quiz-cyprus-zoutmeer' },
           },
+          {
+            label: 'Kerken, moskeeën en luchtbogen',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-gebouwen' },
+          },
           { label: 'Terug', action: { type: 'goto', node: 'start' } },
         ],
       },
