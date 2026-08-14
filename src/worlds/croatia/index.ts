@@ -4,6 +4,7 @@ import {
   bridge,
   coinLine,
   collectible,
+  lasersFor,
   lift,
   movingPlatform,
   obbyStretch,
@@ -152,6 +153,10 @@ const platforms: PlatformDef[] = [
   // Reling zodat je er niet zomaar afvalt.
   staticPlatform('hr-rail-l', [-6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
   staticPlatform('hr-rail-r', [6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 9], WHITE),
+
+  // Laserstralen in de gaten.
+  ...lasersFor(stretchPlitvice, { color: '#4fd1ff' }),
+  ...lasersFor(stretchSplit, { color: '#ff2d55' }),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */

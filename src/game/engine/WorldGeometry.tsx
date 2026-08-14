@@ -29,12 +29,18 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
     [collision],
   );
 
-  useFrame(() => {
+  const warnRefs = useRef<Map<string, THREE.Mesh>>(new Map());
+
+  useFrame(({ clock }) => {
+    // Knipperritme voor lasers en waarschuwingsranden.
+    const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 8);
+
     for (const body of bodies) {
       const mesh = meshRefs.current.get(body.id);
       if (!mesh) continue;
       mesh.position.set(body.cx, body.cy, body.cz);
       mesh.rotation.y = body.yaw;
+
       if (body.kind === 'vanishing') {
         mesh.visible = body.vanishState !== 'gone';
         const material = mesh.material as THREE.MeshLambertMaterial;
@@ -42,6 +48,20 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
           material.opacity = body.vanishState === 'fading' ? 0.5 : 1;
           material.transparent = body.vanishState === 'fading';
         }
+        // De rode rand staat er altijd (zo zie je vooraf welke tegels
+        // wegvallen) en gaat knipperen zodra de tegel begint te verdwijnen.
+        const warn = warnRefs.current.get(body.id);
+        if (warn) {
+          warn.visible = body.vanishState !== 'gone';
+          warn.position.set(body.cx, body.cy, body.cz);
+          const wm = warn.material as THREE.MeshBasicMaterial;
+          if (wm) wm.opacity = body.vanishState === 'fading' ? 0.35 + 0.65 * pulse : 0.55;
+        }
+      }
+
+      if (body.kind === 'hazard') {
+        const material = mesh.material as THREE.MeshBasicMaterial;
+        if (material) material.opacity = 0.65 + 0.35 * pulse;
       }
     }
   });
@@ -83,9 +103,34 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
           receiveShadow={shadows}
         >
           <boxGeometry args={[body.def.size[0], body.def.size[1], body.def.size[2]]} />
-          <meshLambertMaterial color={body.def.color} />
+          {body.kind === 'hazard' ? (
+            // Lasers gloeien en negeren licht, zodat ze ook in de schaduw
+            // fel opvallen. Ze horen eng te zijn.
+            <meshBasicMaterial color={body.def.color} transparent opacity={0.9} />
+          ) : (
+            <meshLambertMaterial color={body.def.color} />
+          )}
         </mesh>
       ))}
+
+      {/* Rode waarschuwingsrand rond elke tegel die kan wegvallen. */}
+      {bodies
+        .filter((b) => b.kind === 'vanishing')
+        .map((body) => (
+          <mesh
+            key={`${body.id}-warn`}
+            ref={(mesh) => {
+              if (mesh) warnRefs.current.set(body.id, mesh);
+              else warnRefs.current.delete(body.id);
+            }}
+            position={[body.cx, body.cy, body.cz]}
+          >
+            <boxGeometry
+              args={[body.def.size[0] * 1.12, body.def.size[1] * 1.12, body.def.size[2] * 1.12]}
+            />
+            <meshBasicMaterial color="#ff3b30" wireframe transparent opacity={0.55} />
+          </mesh>
+        ))}
 
       {/* Accentranden bovenop stilstaande platformen: puur visueel, geen botsing. */}
       {bodies

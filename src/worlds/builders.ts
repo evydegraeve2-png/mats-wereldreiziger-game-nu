@@ -192,6 +192,51 @@ export function obbyStretch(opts: {
   return out;
 }
 
+/**
+ * Laserstraal. Raak je hem, dan ga je terug naar je laatste checkpoint.
+ *
+ * Lasers worden bewust ónder de looplijn gespannen, in de gaten tussen de
+ * platformen. Wie netjes springt heeft er geen last van; wie te kort
+ * springt valt niet gewoon naar beneden maar wordt door de laser geraakt.
+ * Dat maakt missen spannender zonder de route onmogelijk te maken.
+ */
+export function laser(
+  id: string,
+  position: Vec3,
+  size: Size3,
+  color = '#ff2d55',
+): PlatformDef {
+  return { id, kind: 'hazard', position, size, color };
+}
+
+/**
+ * Spant laserstralen in de gaten van een obby-reeks.
+ *
+ * Let op: deze blokken horen NIET in de route. De route is de bedoelde
+ * looplijn; lasers zijn juist wat er onder hangt als je die lijn mist.
+ */
+export function lasersFor(
+  stretch: readonly PlatformDef[],
+  opts: { readonly every?: number; readonly drop?: number; readonly color?: string } = {},
+): PlatformDef[] {
+  const { every = 3, drop = 2.2, color = '#ff2d55' } = opts;
+  const out: PlatformDef[] = [];
+  for (let i = 0; i < stretch.length - 1; i += 1) {
+    if (i % every !== every - 1) continue;
+    const a = stretch[i].position;
+    const b = stretch[i + 1].position;
+    out.push(
+      laser(
+        `${stretch[i].id}-laser`,
+        [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - drop, (a[2] + b[2]) / 2],
+        [9, 0.22, 0.22],
+        color,
+      ),
+    );
+  }
+  return out;
+}
+
 export function collectible(
   id: string,
   kind: CollectibleKind,

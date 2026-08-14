@@ -125,6 +125,37 @@ describe('werelddefinities', () => {
   );
 
   it.each(WORLDS.map((w) => [w.id, w] as const))(
+    '%s: er liggen geen lasers op de bedoelde looplijn',
+    (_id, world) => {
+      // Lasers hangen in de gaten ónder de route. Belandt er ooit een in de
+      // route zelf, dan stuur je de speler regelrecht zijn dood in.
+      const hazardIds = new Set(
+        world.platforms.filter((p) => p.kind === 'hazard').map((p) => p.id),
+      );
+      const opDeRoute = world.route.filter((id) => hazardIds.has(id));
+      expect(opDeRoute).toEqual([]);
+    },
+  );
+
+  it.each(WORLDS.map((w) => [w.id, w] as const))(
+    '%s: elke laser hangt onder de platformen ernaast',
+    (_id, world) => {
+      const byId = new Map(world.platforms.map((p) => [p.id, p]));
+      const routeTops = world.route
+        .map((id) => byId.get(id))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+        .map((p) => p.position[1] + p.size[1] / 2);
+
+      for (const laser of world.platforms.filter((p) => p.kind === 'hazard')) {
+        const top = laser.position[1] + laser.size[1] / 2;
+        // Er moet minstens één routeplatform boven de laser liggen, anders
+        // hangt hij ergens in het luchtledige.
+        expect(routeTops.some((t) => t > top + 0.5), laser.id).toBe(true);
+      }
+    },
+  );
+
+  it.each(WORLDS.map((w) => [w.id, w] as const))(
     '%s: er liggen precies genoeg verzamelobjecten voor de eindpoort',
     (_id, world) => {
       const finish = world.gates.find((g) => g.isFinish);
