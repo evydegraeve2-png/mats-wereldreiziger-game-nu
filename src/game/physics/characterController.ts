@@ -212,7 +212,7 @@ export function stepPlayer(
   resolveHorizontal(state, world);
 
   /* --- 6. Grondcontrole met kleine voeler --------------------------- */
-  if (!state.grounded) {
+  if (!state.grounded && state.vy <= 0) {
     const probe = groundProbe(state, world);
     if (probe) {
       // Dezelfde afhandeling als bij een "echte" landing, zodat een
