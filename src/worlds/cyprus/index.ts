@@ -231,6 +231,8 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-talk-peter',
     'cyprus-expert-quiz',
     'cyprus-green-line',
+    'cyprus-pier',
+    'cyprus-cliffs',
   ],
   quizIds: ['quiz-cyprus-1', 'quiz-vlog-cyprus', 'quiz-cyprus-2'],
   npcs: [

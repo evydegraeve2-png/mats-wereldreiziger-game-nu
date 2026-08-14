@@ -97,6 +97,25 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 160, coins: 70, souvenir: 'souvenir-cyprus-ai-chip' },
   },
 
+  {
+    id: 'cyprus-pier',
+    world: 'cyprus',
+    order: 10,
+    title: 'Tot het einde van de pier',
+    description: 'Loop de hele lange pier van Larnaca af en bereik de piervlag.',
+    objective: { type: 'reach', target: 'cp-cyprus-2', amount: 1 },
+    reward: { xp: 90, coins: 30 },
+  },
+  {
+    id: 'cyprus-cliffs',
+    world: 'cyprus',
+    order: 11,
+    title: 'De kliffen van Paphos',
+    description: 'Klim over de laatste kliffen en bereik de klifvlag bij de Rots van Aphrodite.',
+    objective: { type: 'reach', target: 'cp-cyprus-4', amount: 1 },
+    reward: { xp: 140, coins: 55, souvenir: 'souvenir-cyprus-aphrodite' },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',

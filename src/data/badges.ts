@@ -74,6 +74,13 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-aphrodite',
+    world: 'cyprus',
+    title: 'Kiezel van Aphrodite',
+    description: 'Opgeraapt bij Petra tou Romiou, waar volgens de mythe de godin uit zee kwam.',
+    color: '#f4a259',
+  },
+  {
     id: 'souvenir-cyprus-blue-helmet',
     world: 'cyprus',
     title: 'Blauwe VN-helm',
