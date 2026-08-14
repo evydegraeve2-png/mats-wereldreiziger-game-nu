@@ -26,6 +26,22 @@ export const BADGES: readonly BadgeDef[] = [
     icon: 'pyramid',
   },
   {
+    id: 'badge-croatia',
+    world: 'croatia',
+    title: 'Muurwandelaar',
+    description: 'Je liep met mama Evy over de muren van Dubrovnik tot aan het paleis van Split.',
+    color: '#c8102e',
+    icon: 'star',
+  },
+  {
+    id: 'badge-turkey',
+    world: 'turkey',
+    title: 'Ballonvaarder',
+    description: 'Je klom met papa Bruno naar de luchtballonnen van Cappadocië.',
+    color: '#e30a17',
+    icon: 'sun',
+  },
+  {
     id: 'badge-world-traveller',
     world: 'global',
     title: 'Wereldreiziger',
@@ -58,6 +74,20 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-blue-helmet',
+    world: 'cyprus',
+    title: 'Blauwe VN-helm',
+    description: 'Je stak de Groene Lijn over zonder te vallen. De blauwhelmen waren onder de indruk.',
+    color: '#5b92e5',
+  },
+  {
+    id: 'souvenir-cyprus-ai-chip',
+    world: 'cyprus',
+    title: 'Peters chip',
+    description: 'Een echte computerchip, cadeau van Snottertje omdat je zijn expertquiz aankon.',
+    color: '#8c8c96',
+  },
+  {
     id: 'souvenir-belgium-waffle',
     world: 'belgium',
     title: 'Warme wafel',
@@ -70,6 +100,34 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     title: 'Gouden scarabee',
     description: 'Een glanzende kever uit de schatkamer.',
     color: '#e0b83c',
+  },
+  {
+    id: 'souvenir-croatia-stone',
+    world: 'croatia',
+    title: 'Steentje van Plitvice',
+    description: 'Glad geslepen door het watervalwater. Mama Evy vond hem het mooist.',
+    color: '#8fd6c9',
+  },
+  {
+    id: 'souvenir-croatia-waterfall',
+    world: 'croatia',
+    title: 'Foto bij de waterval',
+    description: 'Genomen op de vlonder in Plitvice, vlak voordat de planken wegvielen.',
+    color: '#3fbfae',
+  },
+  {
+    id: 'souvenir-turkey-balloon',
+    world: 'turkey',
+    title: 'Klein ballonnetje',
+    description: 'Een aandenken aan de kalkterrassen van Pamukkale.',
+    color: '#e30a17',
+  },
+  {
+    id: 'souvenir-turkey-lamp',
+    world: 'turkey',
+    title: 'Gekleurd lampje',
+    description: 'Uit de bazaar, samen met papa Bruno uitgekozen.',
+    color: '#e6b455',
   },
 ];
 

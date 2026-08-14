@@ -14,13 +14,18 @@ import {
 } from '@/worlds/builders';
 
 /**
- * CYPRUS - Larnaca
- * ================
- * Strand, zee, palmbomen, boulevard en haven. Warme kleuren.
+ * CYPRUS - Larnaca, Nicosia en Paphos
+ * ===================================
+ * De langste obby van het spel, in drie hoofdstukken:
  *
- * De route loopt van het strand (z = -18) via een pier de zee op
- * naar de havenpoort (z = 101). Elke sprong is bewust ruim:
- * gaten van maximaal ~3 eenheden, hoogteverschillen van maximaal ~1,5.
+ *  1. z =  21 ..  61   Larnaca: strand, pier en de smalle steiger
+ *  2. z =  64 ..  97   Nicosia: over de Groene Lijn met de VN-blauwhelmen
+ *  3. z = 102 .. 120   Paphos: omhoog naar de Rots van Aphrodite
+ *
+ * Moeilijkheidsgraad is bewust opgeschroefd (Mats is 10):
+ * smallere platformen, grotere gaten, meer bewegende delen en
+ * wegvallende tegels die sneller verdwijnen. Alle sprongen blijven
+ * binnen wat de speler haalt - de leveltest bewaakt dat.
  */
 
 const SAND = '#e9d5a5';
@@ -29,50 +34,58 @@ const DECK_ACCENT = '#a86c3a';
 const SEA_BLUE = '#2fa8cc';
 const SUN = '#f4a259';
 const WHITE = '#f6f2e7';
+const UN_BLUE = '#5b92e5';
+const STONE = '#d8c9a8';
 
 const platforms: PlatformDef[] = [
-  // --- Pier: van het strand de zee op -------------------------------
-  // Lage opstap, zodat je zo het houten dek op wandelt.
-  staticPlatform('cy-step', [0, 0.2, 21], [10, 0.4, 3], DECK, DECK_ACCENT),
-  staticPlatform('cy-p1', [0, 0.5, 26], [10, 1, 8], DECK, DECK_ACCENT),
-  staticPlatform('cy-p2', [0, 1.1, 33], [6, 1, 4], DECK, DECK_ACCENT),
+  /* ---------------- 1. Larnaca: het strand en de pier ---------------- */
+  staticPlatform('cy-step', [0, 0.2, 21], [8, 0.4, 3], DECK, DECK_ACCENT),
+  staticPlatform('cy-p1', [0, 0.6, 26], [8, 1, 7], DECK, DECK_ACCENT),
 
-  // --- Bewegend vlot ------------------------------------------------
-  movingPlatform('cy-p3', [-3, 1.7, 38], [3, 1.7, 38], [4, 0.8, 4], SEA_BLUE, 6),
+  // Smaller dek, en het gat wordt groter dan in het begin.
+  staticPlatform('cy-p2', [0, 1.4, 33.5], [5, 1, 4], DECK, DECK_ACCENT),
 
-  // --- Checkpointeiland --------------------------------------------
-  staticPlatform('cy-p4', [0, 2.3, 43], [6, 1, 4], DECK, DECK_ACCENT),
+  // Vlot dat over de volle breedte heen en weer vaart.
+  movingPlatform('cy-p3', [-4, 2.2, 39.5], [4, 2.2, 39.5], [3.5, 0.8, 3.5], SEA_BLUE, 5),
 
-  // --- Smalle loopbrug ---------------------------------------------
-  bridge('cy-p5', [0, 2.8, 49], [2, 0.4, 8], DECK_ACCENT),
+  // Checkpointeiland (smal).
+  staticPlatform('cy-p4', [0, 3.0, 45], [4.5, 1, 4], DECK, DECK_ACCENT),
 
-  staticPlatform('cy-p6', [0, 3.2, 55.5], [7, 1, 5], DECK, DECK_ACCENT),
+  // Hele smalle steiger: recht lopen of je valt in zee.
+  bridge('cy-p5', [0, 3.4, 51], [1.6, 0.4, 8], DECK_ACCENT),
 
-  // --- Springpad omhoog naar het bovendek --------------------------
-  bouncyPad('cy-p7', [0, 3.6, 60], [3, 0.6, 3], SUN, 15),
-  staticPlatform('cy-p8', [0, 6.2, 65], [7, 1, 5], DECK, DECK_ACCENT),
+  staticPlatform('cy-p6', [0, 3.8, 59], [5, 1, 4.5], DECK, DECK_ACCENT),
 
-  // Draaiende scheepsmast over het dek: eroverheen springen.
-  rotatingBar('cy-obst-1', [0, 7.3, 65], [9, 0.6, 0.8], '#8f5c34', 0.9),
+  /* ------------- 2. Nicosia: de Groene Lijn en de muren -------------- */
+  bouncyPad('cy-p7', [0, 4.2, 64.5], [2.6, 0.6, 3], SUN, 15),
 
-  // --- Verdwijnende steigerplanken ---------------------------------
-  vanishingTile('cy-p9', [0, 6.4, 70], [3, 0.6, 3], '#dcb887'),
-  vanishingTile('cy-p10', [0, 6.4, 73], [3, 0.6, 3], '#dcb887'),
-  vanishingTile('cy-p11', [0, 6.4, 76], [3, 0.6, 3], '#dcb887'),
-  vanishingTile('cy-p12', [0, 6.4, 79], [3, 0.6, 3], '#dcb887'),
+  staticPlatform('cy-p8', [0, 6.8, 70], [5, 1, 5], STONE, DECK_ACCENT),
 
-  // --- Quizplein ----------------------------------------------------
-  staticPlatform('cy-p13', [0, 6.4, 84], [8, 1, 6], DECK, DECK_ACCENT),
+  // Slagboom bij de grensovergang: draait sneller dan voorheen.
+  rotatingBar('cy-obst-1', [0, 7.9, 70], [9, 0.6, 0.8], '#8f5c34', 1.3),
 
-  // --- Lift naar de haven ------------------------------------------
-  lift('cy-p14', [0, 7.0, 91], 3.5, [5, 0.8, 5], '#7fb2c9', 8),
+  // De Groene Lijn: vijf smalle tegels die snel wegvallen.
+  vanishingTile('cy-p9', [0, 7.0, 76], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p10', [0, 7.0, 79.5], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p11', [0, 7.0, 83], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p12', [0, 7.0, 86.5], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
+  vanishingTile('cy-p12b', [0, 7.0, 90], [2.4, 0.6, 2.4], '#dcb887', 0.55, 2.5),
 
-  // --- Havendek (finish) -------------------------------------------
-  staticPlatform('cy-p15', [0, 10.4, 98], [14, 1, 10], DECK, DECK_ACCENT),
+  // Quizplein voor de Venetiaanse muren.
+  staticPlatform('cy-p13', [0, 7.0, 95], [6, 1, 5], STONE, DECK_ACCENT),
 
-  // Reling rond het havendek zodat je er niet zomaar afvalt.
-  staticPlatform('cy-rail-l', [-7.2, 11.3, 98], [0.4, 0.8, 10], WHITE),
-  staticPlatform('cy-rail-r', [7.2, 11.3, 98], [0.4, 0.8, 10], WHITE),
+  /* --------------- 3. Paphos: naar de Rots van Aphrodite ------------- */
+  lift('cy-p14', [0, 7.6, 102], 3.5, [4, 0.8, 4], '#7fb2c9', 8),
+
+  // Laatste sprong: een vlot dat naar de rots toe vaart. Het beweegt in de
+  // lengte (niet zijwaarts), zodat het altijd in de looplijn blijft liggen.
+  movingPlatform('cy-p14b', [0, 11.6, 108], [0, 11.6, 111.5], [3.5, 0.8, 3.5], SEA_BLUE, 4.5),
+
+  // Rotsplateau (finish).
+  staticPlatform('cy-p15', [0, 11.9, 116], [12, 1, 9], STONE, SUN),
+
+  staticPlatform('cy-rail-l', [-6.2, 12.8, 116], [0.4, 0.8, 9], WHITE),
+  staticPlatform('cy-rail-r', [6.2, 12.8, 116], [0.4, 0.8, 9], WHITE),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -90,59 +103,69 @@ const route = [
   'cy-p10',
   'cy-p11',
   'cy-p12',
+  'cy-p12b',
   'cy-p13',
   'cy-p14',
+  'cy-p14b',
   'cy-p15',
 ];
 
 const collectibles: CollectibleDef[] = [
-  // Vijf wereldsterren: de hoofdmissie.
-  collectible('cy-star-1', 'star', [0, 2.1, 26]),
-  collectible('cy-star-2', 'star', [0, 2.7, 33]),
-  collectible('cy-star-3', 'star', [0, 4.0, 43]),
-  collectible('cy-star-4', 'star', [3, 7.9, 65]),
-  collectible('cy-star-5', 'star', [0, 7.6, 76]),
+  // Vijf wereldsterren, nu verder uit elkaar en lastiger te pakken.
+  collectible('cy-star-1', 'star', [0, 2.2, 26]),
+  collectible('cy-star-2', 'star', [0, 3.0, 33.5]),
+  collectible('cy-star-3', 'star', [0, 4.6, 45]),
+  collectible('cy-star-4', 'star', [0, 8.4, 70]),
+  collectible('cy-star-5', 'star', [0, 8.2, 83]),
 
   // Munten als broodkruimelspoor.
   ...coinLine('cy-coin-a', [-6, 1.6, -14], [6, 1.6, -14], 5),
-  ...coinLine('cy-coin-b', [0, 2.0, 27], [0, 2.6, 34], 4),
-  ...coinLine('cy-coin-c', [0, 3.8, 46], [0, 3.8, 52], 4),
-  ...coinLine('cy-coin-d', [0, 7.4, 70], [0, 7.4, 79], 4),
-  ...coinLine('cy-coin-e', [-4, 11.9, 96], [4, 11.9, 96], 4, 2),
+  ...coinLine('cy-coin-b', [0, 2.4, 27], [0, 3.0, 34], 4),
+  ...coinLine('cy-coin-c', [0, 4.4, 48], [0, 4.4, 55], 4),
+  ...coinLine('cy-coin-d', [0, 8.0, 76], [0, 8.0, 90], 5),
+  ...coinLine('cy-coin-e', [-4, 13.4, 114], [4, 13.4, 114], 4, 2),
 ];
 
 const props: PropDef[] = [
-  // Hotel en boulevard achter de startplek.
+  // Larnaca: hotels en boulevard achter de startplek.
   prop('cy-hotel-1', 'housing', [-14, 0, -26], { scale: 2.2, color: '#f3e2c7', accent: '#d98f5a' }),
   prop('cy-hotel-2', 'housing', [14, 0, -26], { scale: 2.4, color: '#f7ead2', accent: '#c96f4a' }),
   prop('cy-hotel-3', 'housing', [-24, 0, -14], { scale: 1.8, color: '#efe0c4', accent: '#e0a458' }),
   prop('cy-sign-start', 'sign', [-5, 0, -14], { label: 'Larnaca', color: '#2f6f8f' }),
-  prop('cy-flag', 'flag', [7, 0, -20], { color: '#f4a259' }),
+  prop('cy-flag', 'flag', [7, 0, -20], { color: SUN }),
 
-  // Decor blijft bewust buiten de loopcorridor (x tussen -8 en 8), anders
-  // kijkt de camera door palmbladeren heen.
+  // Nicosia: de bufferzone met VN-blauwhelmen en Ledra Street.
+  prop('cy-sign-nicosia', 'sign', [-5.5, 7.5, 73], { label: 'Nicosia', color: '#2f6f8f' }),
+  prop('cy-sign-ledra', 'sign', [5.5, 7.5, 88], { label: 'Ledra Street', color: '#4a7a4a' }),
+  prop('cy-un-flag-1', 'flag', [-6.5, 7.5, 76], { color: UN_BLUE }),
+  prop('cy-un-flag-2', 'flag', [6.5, 7.5, 82], { color: UN_BLUE }),
+  prop('cy-un-flag-3', 'flag', [-6.5, 7.5, 90], { color: UN_BLUE }),
+  prop('cy-lamp-nic-1', 'lamp', [-5, 7.5, 95], { color: WHITE }),
+  prop('cy-lamp-nic-2', 'lamp', [5, 7.5, 95], { color: WHITE }),
+
+  // Paphos: de rots en het zeezicht.
+  prop('cy-sign-paphos', 'sign', [-5.5, 12.4, 112], { label: 'Paphos', color: '#8f6f2f' }),
+  prop('cy-obelisk-aphrodite', 'obelisk', [0, 12.4, 121], { scale: 1.8, color: STONE, accent: SUN }),
+
+  // Decor blijft bewust buiten de loopcorridor (x tussen -8 en 8).
   ...scatterProps('cy-palm-l', 'palm', 7, { x: [-30, -9], z: [-26, 20], y: 0 }, { color: '#3f7d54' }),
   ...scatterProps('cy-palm-r', 'palm', 7, { x: [9, 30], z: [-26, 20], y: 0 }, { color: '#3f7d54' }),
   ...scatterProps('cy-parasol-l', 'parasol', 4, { x: [-22, -9], z: [2, 22], y: 0 }, { color: '#e4572e' }),
   ...scatterProps('cy-parasol-r', 'parasol', 4, { x: [9, 22], z: [2, 22], y: 0 }, { color: '#f2c14e' }),
   prop('cy-boat-1', 'boat', [-16, -1, 34], { scale: 1.4, color: '#f2f2f2', accent: '#2f6f8f' }),
   prop('cy-boat-2', 'boat', [18, -1, 52], { scale: 1.2, color: '#f7d08a', accent: '#c05746' }),
-  prop('cy-boat-3', 'boat', [-20, -1, 74], { scale: 1.6, color: '#eaeaea', accent: '#c8102e' }),
-
-  // Haven.
-  prop('cy-lamp-1', 'lamp', [-5, 10.9, 94], { color: '#f6f2e7' }),
-  prop('cy-lamp-2', 'lamp', [5, 10.9, 94], { color: '#f6f2e7' }),
-  prop('cy-boat-4', 'boat', [-12, -1, 98], { scale: 2, color: '#ffffff', accent: '#2fa8cc' }),
+  prop('cy-boat-3', 'boat', [-20, -1, 108], { scale: 1.6, color: '#eaeaea', accent: '#c8102e' }),
+  prop('cy-boat-4', 'boat', [-12, -1, 116], { scale: 2, color: '#ffffff', accent: SEA_BLUE }),
 ];
 
 export const CYPRUS_WORLD: WorldDefinition = {
   id: 'cyprus',
   name: 'Cyprus',
-  subtitle: 'Larnaca aan zee',
+  subtitle: 'Larnaca, Nicosia en Paphos',
   order: 1,
   unlockedBy: null,
   description:
-    'Zon, zee en palmbomen. Spring over de pier, verzamel vijf wereldsterren en bereik de havenpoort.',
+    'Van het strand van Larnaca, over de Groene Lijn in Nicosia met de VN-blauwhelmen, naar de Rots van Aphrodite bij Paphos.',
   flag: { direction: 'horizontal', bands: ['#ffffff', '#ffffff'], emblem: { color: '#d47600', shape: 'leaf' } },
   badgeId: 'badge-cyprus',
   stampLabel: 'LARNACA · CYPRUS',
@@ -153,9 +176,16 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-harbour',
     'cyprus-talk-nikos',
     'cyprus-watch-vlog',
+    'cyprus-talk-peter',
+    'cyprus-expert-quiz',
+    'cyprus-green-line',
   ],
-  quizIds: ['quiz-cyprus-1', 'quiz-vlog-cyprus'],
-  npcs: [{ npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI }],
+  quizIds: ['quiz-cyprus-1', 'quiz-vlog-cyprus', 'quiz-cyprus-2'],
+  npcs: [
+    { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },
+    // Peter staat bij het quizplein in Nicosia, vlak voor de zwaarste quiz.
+    { npcId: 'npc-peter', position: [3, 7.5, 95], rotationY: Math.PI },
+  ],
   spawn: [0, 1.2, -18],
   killY: -8,
   ambience: 'sea',
@@ -181,22 +211,26 @@ export const CYPRUS_WORLD: WorldDefinition = {
   route,
   props,
   collectibles,
-  checkpoints: [{ id: 'cp-cyprus-1', position: [0, 2.8, 43], label: 'Strandvlag' }],
+  checkpoints: [
+    { id: 'cp-cyprus-1', position: [0, 3.5, 45], label: 'Strandvlag' },
+    { id: 'cp-cyprus-2', position: [0, 7.3, 70], label: 'Grensvlag Nicosia' },
+    { id: 'cp-cyprus-3', position: [0, 7.5, 95], label: 'Muurvlag' },
+  ],
   gates: [
     {
       id: 'gate-cyprus-quiz',
-      position: [0, 6.9, 87],
+      position: [0, 7.5, 98],
       label: 'Quizpoort',
       requirement: { type: 'quiz', quizId: 'quiz-cyprus-1' },
       color: '#2f6f8f',
     },
     {
       id: 'gate-cyprus-finish',
-      position: [0, 10.9, 101],
-      label: 'Havenpoort',
+      position: [0, 12.4, 119],
+      label: 'Rotspoort',
       requirement: { type: 'collect', kind: 'star', amount: 5 },
       isFinish: true,
-      color: '#f4a259',
+      color: SUN,
     },
   ],
   screens: [

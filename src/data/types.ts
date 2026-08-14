@@ -16,7 +16,7 @@ export type Vec3 = readonly [number, number, number];
 /** Afmeting van een blok: [breedte, hoogte, diepte]. */
 export type Size3 = readonly [number, number, number];
 
-export type CountryId = 'cyprus' | 'belgium' | 'egypt';
+export type CountryId = 'cyprus' | 'belgium' | 'egypt' | 'croatia' | 'turkey';
 
 /* ------------------------------------------------------------------ *
  * Wereld / level geometrie

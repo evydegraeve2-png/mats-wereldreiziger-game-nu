@@ -12,7 +12,7 @@ import { useProgressStore } from '@/state/useProgressStore';
 import { useUiStore } from '@/state/useUiStore';
 import { useSettingsStore } from '@/state/useSettingsStore';
 import { useNoticeStore, pushNotice } from '@/state/useNoticeStore';
-import { CYPRUS_WORLD } from '@/worlds';
+import { CYPRUS_WORLD, WORLDS } from '@/worlds';
 
 const progress = () => useProgressStore.getState();
 const ui = () => useUiStore.getState();
@@ -139,7 +139,8 @@ describe('paspoort', () => {
   it('toont de naam en nog geen stempels', () => {
     render(<PassportScreen />);
     expect(screen.getByRole('heading', { name: 'Mats' })).toBeInTheDocument();
-    expect(screen.getAllByText('NOG GEEN STEMPEL').length).toBe(3);
+    // Eén leeg stempelvak per land, dus dit groeit mee als er een land bijkomt.
+    expect(screen.getAllByText('NOG GEEN STEMPEL').length).toBe(WORLDS.length);
   });
 
   it('toont de stempel na het uitspelen van Cyprus', () => {

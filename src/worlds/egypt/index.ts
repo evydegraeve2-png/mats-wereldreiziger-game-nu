@@ -222,6 +222,7 @@ export const EGYPT_WORLD: WorldDefinition = {
     coins: 60,
     badge: 'badge-egypt',
     stamp: 'egypt',
+    unlockCountry: 'croatia',
     souvenir: 'souvenir-egypt-scarab',
   },
 };

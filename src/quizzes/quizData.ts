@@ -169,6 +169,215 @@ export const QUIZZES: readonly QuizDef[] = [
       },
     ],
   },
+
+  /* ------------------- Cyprus: de expertquiz van Peter --------------- */
+  {
+    id: 'quiz-cyprus-2',
+    world: 'cyprus',
+    title: 'Peters expertquiz',
+    intro: 'Peter "Snottertje" heeft de moeilijkste vragen bewaard. Durf je?',
+    reward: { xp: 140, coins: 60 },
+    questions: [
+      {
+        id: 'cy2-q1',
+        type: 'multiple-choice',
+        prompt: 'Nicosia is de enige hoofdstad ter wereld met iets bijzonders. Wat?',
+        answers: [
+          { id: 'a', label: 'Hij is in tweeën gedeeld door een bufferzone', correct: true },
+          { id: 'b', label: 'Hij ligt helemaal onder de grond', correct: false },
+          { id: 'c', label: 'Hij drijft op het water', correct: false },
+          { id: 'd', label: 'Er wonen geen kinderen', correct: false },
+        ],
+        hint: 'Denk aan de groene streep die dwars door de stad loopt.',
+        explanation:
+          'Nicosia is de laatste verdeelde hoofdstad van Europa. De Groene Lijn splitst de stad in een Grieks-Cypriotisch en een Turks-Cypriotisch deel.',
+      },
+      {
+        id: 'cy2-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarom dragen de VN-soldaten in de bufferzone blauwe helmen?',
+        answers: [
+          { id: 'a', label: 'Zodat iedereen ziet dat ze vredessoldaten zijn', correct: true },
+          { id: 'b', label: 'Omdat blauw hun lievelingskleur is', correct: false },
+          { id: 'c', label: 'Om zich te verstoppen tegen de lucht', correct: false },
+          { id: 'd', label: 'Omdat ze bij de brandweer horen', correct: false },
+        ],
+        hint: 'Ze komen niet om te vechten, maar om ervoor te zorgen dat er niet gevochten wordt.',
+        explanation:
+          'De blauwe helm is het herkenningsteken van de Verenigde Naties. Je moet van ver kunnen zien dat het vredessoldaten zijn.',
+      },
+      {
+        id: 'cy2-q3',
+        type: 'multiple-choice',
+        prompt: 'Het zoutmeer van Larnaca zit in de zomer vaak vol… niets. Hoe kan dat?',
+        answers: [
+          { id: 'a', label: 'Het water verdampt door de hitte en laat zout achter', correct: true },
+          { id: 'b', label: 'Iemand trekt er een stop uit', correct: false },
+          { id: 'c', label: 'De flamingo’s drinken het leeg', correct: false },
+        ],
+        hint: 'Wat gebeurt er met een plas water als de zon er lang op schijnt?',
+        explanation:
+          'In de zomer verdampt het water en blijft er een witte zoutkorst achter. In de winter vult het meer zich weer en komen de flamingo’s terug.',
+      },
+      {
+        id: 'cy2-q4',
+        type: 'multiple-choice',
+        prompt: 'Volgens de Griekse mythe werd Aphrodite geboren bij Petra tou Romiou. Waaruit?',
+        answers: [
+          { id: 'a', label: 'Uit het schuim van de zee', correct: true },
+          { id: 'b', label: 'Uit een vulkaan', correct: false },
+          { id: 'c', label: 'Uit een ei van een adelaar', correct: false },
+          { id: 'd', label: 'Uit een olijfboom', correct: false },
+        ],
+        hint: 'Kijk naar de golven die op de rots stukslaan.',
+        explanation:
+          'Aphrodite, de godin van de schoonheid, zou uit het zeeschuim bij die rots zijn opgestegen. Vandaar de naam Rots van Aphrodite.',
+      },
+      {
+        id: 'cy2-q5',
+        type: 'multiple-choice',
+        prompt: 'Peter maakt AI. Hoe leert een AI iets nieuws?',
+        answers: [
+          { id: 'a', label: 'Door patronen te zoeken in heel veel voorbeelden', correct: true },
+          { id: 'b', label: 'Door het gewoon te weten vanaf het begin', correct: false },
+          { id: 'c', label: 'Door het aan een andere computer te vragen', correct: false },
+          { id: 'd', label: 'Door boeken uit het hoofd te leren', correct: false },
+        ],
+        hint: 'Denk aan hoe jij leert wat een hond is: door er heel veel te zien.',
+        explanation:
+          'Een AI krijgt enorme hoeveelheden voorbeelden en zoekt daar patronen in. Hij begrijpt het niet echt — daarom kan hij zich ook vergissen.',
+      },
+      {
+        id: 'cy2-q6',
+        type: 'true-false',
+        prompt: 'Halloumi is een kaas die je kunt bakken zonder dat hij helemaal wegsmelt.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Op Cyprus leggen ze hem gewoon op de barbecue.',
+        explanation:
+          'Klopt! Halloumi heeft een hoog smeltpunt, dus hij wordt bruin en krokant in plaats van vloeibaar.',
+      },
+    ],
+  },
+
+  /* ---------------------------- Kroatië ----------------------------- */
+  {
+    id: 'quiz-croatia-1',
+    world: 'croatia',
+    title: 'Kroatië-quiz',
+    intro: 'Mama Evy wil weten wat je nog weet van onze reis!',
+    reward: { xp: 70, coins: 30 },
+    questions: [
+      {
+        id: 'hr-q1',
+        type: 'multiple-choice',
+        prompt: 'Waar staat Dubrovnik bekend om?',
+        answers: [
+          { id: 'a', label: 'De hoge stadsmuren en rode daken', correct: true },
+          { id: 'b', label: 'De hoogste berg van Europa', correct: false },
+          { id: 'c', label: 'Een grote ijsvlakte', correct: false },
+        ],
+        hint: 'Denk aan wat je in het spel onder je voeten hebt gezien.',
+        explanation:
+          'Dubrovnik heeft een complete oude stadsmuur waar je omheen kunt lopen, met overal rode daken.',
+      },
+      {
+        id: 'hr-q2',
+        type: 'true-false',
+        prompt: 'De meren van Plitvice liggen als een trap achter elkaar, met watervallen ertussen.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Het water stroomt van het ene meer naar het volgende, steeds een stukje lager.',
+        explanation: 'Klopt! Zestien meren lopen in elkaar over met meer dan negentig watervallen.',
+      },
+      {
+        id: 'hr-q3',
+        type: 'answer-door',
+        prompt: 'Aan welke zee ligt Kroatië?',
+        answers: [
+          { id: 'a', label: 'De Adriatische Zee', correct: true },
+          { id: 'b', label: 'De Noordzee', correct: false },
+        ],
+        hint: 'Die zee ligt tussen Kroatië en Italië.',
+        explanation: 'Kroatië ligt aan de Adriatische Zee, met meer dan duizend eilanden.',
+      },
+      {
+        id: 'hr-q4',
+        type: 'multiple-choice',
+        prompt: 'In Split staat een heel oud gebouw. Van wie was dat paleis?',
+        answers: [
+          { id: 'a', label: 'Van de Romeinse keizer Diocletianus', correct: true },
+          { id: 'b', label: 'Van een piraat', correct: false },
+          { id: 'c', label: 'Van een voetballer', correct: false },
+        ],
+        hint: 'Het is ongeveer 1700 jaar oud en komt uit de Romeinse tijd.',
+        explanation:
+          'Keizer Diocletianus liet het paleis bouwen. Er wonen nu nog steeds mensen in!',
+      },
+    ],
+  },
+
+  /* ---------------------------- Turkije ----------------------------- */
+  {
+    id: 'quiz-turkey-1',
+    world: 'turkey',
+    title: 'Turkije-quiz',
+    intro: 'Papa Bruno heeft een paar vragen over onze reis!',
+    reward: { xp: 70, coins: 30 },
+    questions: [
+      {
+        id: 'tr-q1',
+        type: 'multiple-choice',
+        prompt: 'Waarom zijn de terrassen van Pamukkale spierwit?',
+        answers: [
+          { id: 'a', label: 'Door kalk uit het warme bronwater', correct: true },
+          { id: 'b', label: 'Door sneeuw die nooit smelt', correct: false },
+          { id: 'c', label: 'Iemand heeft ze geverfd', correct: false },
+        ],
+        hint: 'Er stroomt al duizenden jaren warm water overheen dat iets achterlaat.',
+        explanation:
+          'Het warme bronwater laat kalk achter. Daardoor werd de berg wit, als een katoenkasteel.',
+      },
+      {
+        id: 'tr-q2',
+        type: 'true-false',
+        prompt: 'In Cappadocië stijgen bij zonsopgang veel luchtballonnen op.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Kijk maar eens omhoog in dit level.',
+        explanation: 'Elke ochtend gaan er honderden ballonnen de lucht in boven de rotsen.',
+      },
+      {
+        id: 'tr-q3',
+        type: 'answer-door',
+        prompt: 'Wat is bijzonder aan de Düden-waterval bij Antalya?',
+        answers: [
+          { id: 'a', label: 'Hij stort recht in de zee', correct: true },
+          { id: 'b', label: 'Hij stroomt omhoog', correct: false },
+        ],
+        hint: 'Het water komt niet in een meer of rivier terecht.',
+        explanation: 'De Düden-waterval valt van ongeveer 40 meter hoogte rechtstreeks in zee.',
+      },
+      {
+        id: 'tr-q4',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "hallo" in het Turks?',
+        answers: [
+          { id: 'a', label: 'Merhaba', correct: true },
+          { id: 'b', label: 'Kalimera', correct: false },
+          { id: 'c', label: 'Bonjour', correct: false },
+        ],
+        hint: 'Papa Bruno zei het toen je hem tegenkwam.',
+        explanation: 'Merhaba betekent hallo in het Turks.',
+      },
+    ],
+  },
 ];
 
 const QUIZ_BY_ID = new Map(QUIZZES.map((q) => [q.id, q]));

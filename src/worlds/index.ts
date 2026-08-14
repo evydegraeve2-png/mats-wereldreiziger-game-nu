@@ -2,6 +2,8 @@ import type { CountryId, WorldDefinition } from '@/data/types';
 import { CYPRUS_WORLD } from '@/worlds/cyprus';
 import { BELGIUM_WORLD } from '@/worlds/belgium';
 import { EGYPT_WORLD } from '@/worlds/egypt';
+import { CROATIA_WORLD } from '@/worlds/croatia';
+import { TURKEY_WORLD } from '@/worlds/turkey';
 
 /**
  * Register van alle speelbare werelden.
@@ -13,9 +15,13 @@ import { EGYPT_WORLD } from '@/worlds/egypt';
  *  4. Zet `unlockedBy` op het vorige land
  * Zie CONTENT-GUIDE.md.
  */
-export const WORLDS: readonly WorldDefinition[] = [CYPRUS_WORLD, BELGIUM_WORLD, EGYPT_WORLD].sort(
-  (a, b) => a.order - b.order,
-);
+export const WORLDS: readonly WorldDefinition[] = [
+  CYPRUS_WORLD,
+  BELGIUM_WORLD,
+  EGYPT_WORLD,
+  CROATIA_WORLD,
+  TURKEY_WORLD,
+].sort((a, b) => a.order - b.order);
 
 export const WORLD_IDS: readonly CountryId[] = WORLDS.map((w) => w.id);
 
@@ -28,4 +34,4 @@ export function getWorld(id: CountryId): WorldDefinition | undefined {
 /** Het eerste land is altijd direct beschikbaar. */
 export const FIRST_WORLD_ID: CountryId = WORLDS[0]?.id ?? 'cyprus';
 
-export { CYPRUS_WORLD, BELGIUM_WORLD, EGYPT_WORLD };
+export { CYPRUS_WORLD, BELGIUM_WORLD, EGYPT_WORLD, CROATIA_WORLD, TURKEY_WORLD };

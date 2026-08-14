@@ -37,11 +37,27 @@ function reachablePositions(platform: PlatformDef): PlatformDef[] {
 }
 
 describe('werelddefinities', () => {
-  it('heeft drie landen in de juiste volgorde', () => {
-    expect(WORLDS.map((w) => w.id)).toEqual(['cyprus', 'belgium', 'egypt']);
+  it('heeft vijf landen in de juiste volgorde', () => {
+    expect(WORLDS.map((w) => w.id)).toEqual([
+      'cyprus',
+      'belgium',
+      'egypt',
+      'croatia',
+      'turkey',
+    ]);
     expect(WORLDS[0].unlockedBy).toBeNull();
     expect(WORLDS[1].unlockedBy).toBe('cyprus');
     expect(WORLDS[2].unlockedBy).toBe('belgium');
+    expect(WORLDS[3].unlockedBy).toBe('egypt');
+    expect(WORLDS[4].unlockedBy).toBe('croatia');
+  });
+
+  it('elk land wordt vrijgespeeld door het vorige land', () => {
+    // Voorkomt een doodlopende keten: land N moet land N+1 vrijspelen.
+    for (let i = 0; i < WORLDS.length - 1; i += 1) {
+      expect(WORLDS[i].completionReward.unlockCountry).toBe(WORLDS[i + 1].id);
+    }
+    expect(WORLDS[WORLDS.length - 1].completionReward.unlockCountry).toBeUndefined();
   });
 
   it.each(WORLDS.map((w) => [w.id, w] as const))('%s: id\'s zijn uniek', (_id, world) => {

@@ -118,6 +118,144 @@ export const NPCS: readonly NpcDef[] = [
       },
     ],
   },
+  {
+    id: 'npc-peter',
+    world: 'cyprus',
+    name: 'Peter "Snottertje"',
+    role: 'AI-nerd en bouwer van de allereerste app',
+    // Grote man van vijftig met grijs haar en een grijze trui.
+    colors: { skin: '#e8c4a4', shirt: '#8c8c96', pants: '#3f4450', hat: '#c4c4cc' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Ha, Mats! Peter hier — of Snottertje, zoals je me noemt. Ik heb de allereerste versie van deze app gebouwd. Wat wil je weten?',
+        choices: [
+          { label: 'Hoe heb je dat gemaakt?', action: { type: 'goto', node: 'app' } },
+          { label: 'Wat is AI eigenlijk?', action: { type: 'goto', node: 'ai' } },
+          { label: 'Waarom heet je Snottertje?', action: { type: 'goto', node: 'naam' } },
+          { label: 'Geef me je moeilijkste quiz!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-2' } },
+          { label: 'Tot later!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'app',
+        text: 'Met code, en heel veel opnieuw proberen. Weet je wat het geheim is? Je eerste versie mág lelijk zijn. Je maakt hem daarna gewoon beter. Zo is deze game ook ontstaan.',
+        choices: [
+          { label: 'Slim!', action: { type: 'reward', reward: { xp: 25, coins: 10 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'ai',
+        text: 'AI is een computer die patronen leert uit heel veel voorbeelden. Hij begrijpt niets écht — hij is alleen razendsnel in gokken wat er meestal klopt. Daarom moet jij altijd zelf blijven nadenken!',
+        choices: [
+          { label: 'Dat wist ik niet', action: { type: 'reward', reward: { xp: 30, coins: 10 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'naam',
+        text: 'Haha! Die bijnaam heb ik aan jou te danken, en ik ga hem nooit meer kwijtraken. Een grote grijze man van vijftig die Snottertje heet — daar moet ik zelf ook elke keer om lachen.',
+        choices: [
+          { label: 'Hihi!', action: { type: 'reward', reward: { xp: 15, coins: 5 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'npc-mama-evy',
+    world: 'croatia',
+    name: 'Mama Evy',
+    role: 'Reisgenoot in Kroatië',
+    colors: { skin: '#f0c9a8', shirt: '#c8102e', pants: '#2f4f6f', hat: '#f6f2e7' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Hé Mats! Weet je nog toen wij hier samen liepen? Kijk, dezelfde rode daken!',
+        choices: [
+          { label: 'Wat moeten we doen?', action: { type: 'goto', node: 'mission' } },
+          { label: 'Vertel over Plitvice', action: { type: 'goto', node: 'plitvice' } },
+          { label: 'Tip voor de daken?', action: { type: 'goto', node: 'tip' } },
+          { label: 'Stel me de quiz!', action: { type: 'start-quiz', quizId: 'quiz-croatia-1' } },
+          { label: 'Later, mama!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'mission',
+        text: 'Verzamel vijf sterren over de stadsmuur en de vlonderpaden, en klim dan naar het paleis van Split.',
+        choices: [
+          { label: 'Doen we!', action: { type: 'give-mission', missionId: 'croatia-stars' } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'plitvice',
+        text: 'Plitvice heeft zestien meren die in elkaar overlopen, met meer dan negentig watervallen. Het water is turquoise omdat er kalk in zit!',
+        choices: [
+          { label: 'Wauw!', action: { type: 'reward', reward: { xp: 25, coins: 8 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'tip',
+        text: 'De rode daken schuiven heen en weer. Wacht tot het dak vlak voor je is en spring dan pas. En de houten planken bij de waterval vallen weg, dus blijf doorlopen!',
+        choices: [
+          { label: 'Bedankt mama!', action: { type: 'reward', reward: { xp: 15, coins: 5 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'npc-papa-bruno',
+    world: 'turkey',
+    name: 'Papa Bruno',
+    role: 'Reisgenoot in Turkije',
+    colors: { skin: '#e8b48c', shirt: '#e30a17', pants: '#3a3a44', hat: '#e6b455' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Merhaba Mats! Kijk omhoog: de ballonnen gaan zo de lucht in. Net als toen, weet je nog?',
+        choices: [
+          { label: 'Wat is de opdracht?', action: { type: 'goto', node: 'mission' } },
+          { label: 'Vertel over Pamukkale', action: { type: 'goto', node: 'pamukkale' } },
+          { label: 'Tip voor de terrassen?', action: { type: 'goto', node: 'tip' } },
+          { label: 'Start de quiz', action: { type: 'start-quiz', quizId: 'quiz-turkey-1' } },
+          { label: 'Straks, papa!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'mission',
+        text: 'Vijf sterren verzamelen, langs de witte terrassen omhoog, en dan met de ballonmand naar het uitkijkpunt.',
+        choices: [
+          { label: 'Ik ga ervoor!', action: { type: 'give-mission', missionId: 'turkey-stars' } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'pamukkale',
+        text: 'Pamukkale betekent "katoenkasteel". Het is spierwit omdat er al duizenden jaren warm bronwater overheen loopt dat kalk achterlaat.',
+        choices: [
+          { label: 'Gaaf!', action: { type: 'reward', reward: { xp: 25, coins: 8 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+      {
+        id: 'tip',
+        text: 'De witte randen brokkelen af als je blijft staan. En de blauwe bron schiet je hoog de lucht in, dus spring er gerust bovenop!',
+        choices: [
+          { label: 'Dank je papa!', action: { type: 'reward', reward: { xp: 15, coins: 5 } } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
 ];
 
 const NPC_BY_ID = new Map(NPCS.map((n) => [n.id, n]));
