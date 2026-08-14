@@ -328,7 +328,7 @@ p {
  * ------------------------------------------------------------------ */
 
 .overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(4, 17, 29, 0.72);
   backdrop-filter: blur(3px);
