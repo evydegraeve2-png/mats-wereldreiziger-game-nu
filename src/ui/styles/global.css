@@ -1,0 +1,588 @@
+/* ==================================================================
+   Mats Wereldreiziger - basisstijl
+   ==================================================================
+   Ontworpen voor een kind van ~10 jaar op tablet:
+   - grote knoppen (minimaal 56px hoog)
+   - hoog contrast
+   - korte teksten
+   - geen hover-afhankelijke interactie
+   ================================================================== */
+
+:root {
+  --c-deep: #0b2a45;
+  --c-deep-2: #0f3a5c;
+  --c-sky: #2f8fd6;
+  --c-sky-light: #7ec8e3;
+  --c-sand: #f2d9a4;
+  --c-sun: #ffd166;
+  --c-coral: #f4784f;
+  --c-mint: #4fd1a5;
+  --c-purple: #8b7ce0;
+  --c-text: #f6f7fb;
+  --c-text-dim: #b9c8d8;
+  --c-panel: rgba(9, 32, 53, 0.86);
+  --c-panel-solid: #0d2f4d;
+  --c-border: rgba(255, 255, 255, 0.16);
+  --c-danger: #ff6b6b;
+  --c-success: #4fd1a5;
+
+  --radius: 18px;
+  --radius-lg: 26px;
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+  --tap: 60px;
+
+  --font-base: 17px;
+  --font-ui: 'Trebuchet MS', 'Segoe UI', 'Verdana', system-ui, -apple-system, sans-serif;
+}
+
+/* Toegankelijkheid: grote tekst */
+html[data-large-text='true'] {
+  --font-base: 20px;
+}
+
+/* Toegankelijkheid: hoog contrast */
+html[data-contrast='high'] {
+  --c-panel: rgba(0, 0, 0, 0.92);
+  --c-panel-solid: #000814;
+  --c-text: #ffffff;
+  --c-text-dim: #e6eef7;
+  --c-border: rgba(255, 255, 255, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  background: linear-gradient(180deg, var(--c-deep) 0%, #071d31 100%);
+  overscroll-behavior: none;
+  /* Voorkomt ongewenst scrollen/zoomen op tablet tijdens het spelen. */
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  position: relative;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 0.7em;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ *
+ * Opstartscherm (voordat React geladen is)
+ * ------------------------------------------------------------------ */
+
+.boot-splash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.2rem;
+  color: #cfe6f5;
+  font-family: var(--font-ui);
+}
+
+.boot-splash__globe {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #7ec8e3, #1c5f8f 62%, #0b2a45);
+  box-shadow: 0 0 0 6px rgba(126, 200, 227, 0.16);
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout
+ * ------------------------------------------------------------------ */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.screen--game {
+  overflow: hidden;
+  padding: 0;
+}
+
+.screen__header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.screen__title {
+  font-size: 1.7rem;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.screen__body {
+  flex: 1 1 auto;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* ------------------------------------------------------------------ *
+ * Knoppen
+ * ------------------------------------------------------------------ */
+
+.btn {
+  min-height: var(--tap);
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  background: linear-gradient(180deg, #1c74b8, #14547f);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.08s ease;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--c-sun);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, #ffd166, #f0a92e);
+  color: #26200a;
+}
+
+.btn--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--c-border);
+}
+
+.btn--success {
+  background: linear-gradient(180deg, #5fe0b4, #2fa383);
+  color: #06281e;
+}
+
+.btn--danger {
+  background: linear-gradient(180deg, #ff8b8b, #d64545);
+  color: #2a0a0a;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--c-border);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--big {
+  min-height: 74px;
+  font-size: 1.2rem;
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Kaarten en panelen
+ * ------------------------------------------------------------------ */
+
+.card {
+  background: var(--c-panel);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.card--locked {
+  opacity: 0.62;
+}
+
+.card__title {
+  font-size: 1.25rem;
+  margin: 0 0 0.3rem;
+}
+
+.card__meta {
+  color: var(--c-text-dim);
+  font-size: 0.92rem;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--c-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.progress {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+}
+
+.progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-mint), var(--c-sky-light));
+  transition: width 0.3s ease;
+}
+
+/* ------------------------------------------------------------------ *
+ * Overlays
+ * ------------------------------------------------------------------ */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 17, 29, 0.72);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 40;
+}
+
+.overlay__panel {
+  background: var(--c-panel-solid);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  width: min(680px, 100%);
+  max-height: min(88vh, 700px);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.overlay__panel--wide {
+  width: min(960px, 100%);
+}
+
+.overlay__title {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Meldingen
+ * ------------------------------------------------------------------ */
+
+.notices {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 60;
+  pointer-events: none;
+  width: min(480px, 92vw);
+}
+
+.notice {
+  background: var(--c-panel-solid);
+  border: 2px solid var(--c-sun);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  box-shadow: var(--shadow);
+  animation: notice-in 0.25s ease-out;
+}
+
+.notice__title {
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+.notice__message {
+  color: var(--c-text-dim);
+  font-size: 0.92rem;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+html[data-reduced-motion='true'] .notice {
+  animation: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Formulieren
+ * ------------------------------------------------------------------ */
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+input[type='text'],
+input[type='search'],
+select,
+textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--c-text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--c-sun);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--tap);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.switch-row:last-child {
+  border-bottom: none;
+}
+
+.switch-row__label {
+  font-weight: 700;
+}
+
+.switch-row__hint {
+  color: var(--c-text-dim);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.switch {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.switch[data-on='true'] {
+  background: var(--c-mint);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.switch[data-on='true']::after {
+  transform: translateX(34px);
+}
+
+html[data-reduced-motion='true'] .switch::after,
+html[data-reduced-motion='true'] .progress__fill {
+  transition: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Kleurkiezers (avatar)
+ * ------------------------------------------------------------------ */
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.swatch {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch[data-selected='true'] {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--c-sun);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choice {
+  min-height: var(--tap);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--c-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice[data-selected='true'] {
+  background: var(--c-sun);
+  color: #26200a;
+  border-color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * Diversen
+ * ------------------------------------------------------------------ */
+
+.muted {
+  color: var(--c-text-dim);
+}
+
+.center {
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+ol,
+ul {
+  padding-left: 1.3rem;
+  line-height: 1.6;
+}
+
+.steps li {
+  margin-bottom: 0.4rem;
+}

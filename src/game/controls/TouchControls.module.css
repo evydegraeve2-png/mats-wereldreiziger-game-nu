@@ -1,0 +1,124 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  cursor: grab;
+}
+
+.layer:active {
+  cursor: grabbing;
+}
+
+.joystick {
+  position: absolute;
+  width: 124px;
+  height: 124px;
+  margin-left: -62px;
+  margin-top: -62px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.joystickThumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.buttons {
+  position: absolute;
+  right: max(1.2rem, env(safe-area-inset-right));
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+.button {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: #10222f;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.button:active {
+  transform: scale(0.94);
+}
+
+.jumpButton {
+  background: #ffd166;
+}
+
+.actionButton {
+  width: 84px;
+  height: 84px;
+  background: #7ee0c0;
+}
+
+.buttonIcon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.buttonLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  max-width: 78px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pauseButton {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  right: max(0.8rem, env(safe-area-inset-right));
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: rgba(13, 59, 102, 0.72);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pauseButton:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 720px) {
+  .button {
+    width: 80px;
+    height: 80px;
+  }
+  .actionButton {
+    width: 72px;
+    height: 72px;
+  }
+}
