@@ -406,6 +406,258 @@ export const QUIZZES: readonly QuizDef[] = [
     ],
   },
 
+  /* ------------- Cyprus: Grieks leren bij Nikos ---------------------- */
+  {
+    id: 'quiz-cyprus-grieks',
+    world: 'cyprus',
+    title: 'Grieks met Nikos',
+    intro: 'Nikos leert je een paar woorden en letters. Kalimera!',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'cy-gr-q1',
+        type: 'multiple-choice',
+        prompt: 'Wat betekent "kalimera"?',
+        answers: [
+          { id: 'a', label: 'Goedemorgen', correct: true },
+          { id: 'b', label: 'Tot ziens', correct: false },
+          { id: 'c', label: 'Lekker eten', correct: false },
+        ],
+        hint: 'Je zegt het als je wakker wordt.',
+        explanation: 'Kalimera (καλημέρα) betekent goedemorgen. ’s Avonds zeg je kalispera.',
+      },
+      {
+        id: 'cy-gr-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe schrijf je "Mats" met Griekse letters?',
+        answers: [
+          { id: 'a', label: 'Μάτς', correct: true },
+          { id: 'b', label: 'Ψβπω', correct: false },
+          { id: 'c', label: 'Δηκλ', correct: false },
+        ],
+        hint: 'Zoek de letters die op M, A, T en S lijken.',
+        explanation:
+          'Μ is de mu (m), ά is de alfa (a), τ is de tau (t) en ς is de sigma (s). Samen: Μάτς.',
+      },
+      {
+        id: 'cy-gr-q3',
+        type: 'answer-door',
+        prompt: 'Welke letter staat helemaal vooraan in het Griekse alfabet?',
+        answers: [
+          { id: 'a', label: 'Alfa (α)', correct: true },
+          { id: 'b', label: 'Omega (ω)', correct: false },
+          { id: 'c', label: 'Delta (δ)', correct: false },
+        ],
+        hint: 'Ons woord "alfabet" begint er zelf mee.',
+        explanation:
+          'Alfa is de eerste letter. Ons woord alfabet komt van de eerste twee: alfa en bèta.',
+      },
+      {
+        id: 'cy-gr-q4',
+        type: 'multiple-choice',
+        prompt: 'En welke letter staat helemaal achteraan?',
+        answers: [
+          { id: 'a', label: 'Omega (ω)', correct: true },
+          { id: 'b', label: 'Zèta (ζ)', correct: false },
+          { id: 'c', label: 'Pi (π)', correct: false },
+        ],
+        hint: 'Mensen zeggen soms "van alfa tot …" als ze alles bedoelen.',
+        explanation: 'Omega is de laatste letter van het Griekse alfabet.',
+      },
+      {
+        id: 'cy-gr-q5',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "dank je wel" in het Grieks?',
+        answers: [
+          { id: 'a', label: 'Efcharistó', correct: true },
+          { id: 'b', label: 'Merhaba', correct: false },
+          { id: 'c', label: 'Hvala', correct: false },
+        ],
+        hint: 'De andere twee zijn Turks en Kroatisch.',
+        explanation: 'Efcharistó (ευχαριστώ) betekent dank je wel.',
+      },
+      {
+        id: 'cy-gr-q6',
+        type: 'true-false',
+        prompt: 'De Griekse letter pi (π) gebruiken we ook in de wiskunde, bij cirkels.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Je hebt hem vast al eens gezien bij een rondje.',
+        explanation: 'Pi is ongeveer 3,14 en hoort bij de omtrek van een cirkel.',
+      },
+    ],
+  },
+
+  /* ------------- Cyprus: de zeeschildpadden van Lara Bay ------------- */
+  {
+    id: 'quiz-cyprus-schildpadden',
+    world: 'cyprus',
+    title: 'De zeeschildpadden',
+    intro: 'Nikos kent het schildpaddenstrand van Lara Bay als geen ander.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'cy-sch-q1',
+        type: 'multiple-choice',
+        prompt: 'Waar leggen zeeschildpadden hun eieren?',
+        answers: [
+          { id: 'a', label: 'In een kuil in het zand op het strand', correct: true },
+          { id: 'b', label: 'In een nest in een boom', correct: false },
+          { id: 'c', label: 'Op de bodem van de zee', correct: false },
+        ],
+        hint: 'Ze kruipen ’s nachts het strand op.',
+        explanation:
+          'Het vrouwtje graaft een kuil in het zand, legt daar haar eieren in en dekt ze weer toe.',
+      },
+      {
+        id: 'cy-sch-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat bepaalt of er mannetjes of vrouwtjes uit de eieren komen?',
+        answers: [
+          { id: 'a', label: 'Hoe warm het zand is', correct: true },
+          { id: 'b', label: 'Hoe groot het ei is', correct: false },
+          { id: 'c', label: 'Hoe diep het nest ligt in het water', correct: false },
+        ],
+        hint: 'Het heeft met temperatuur te maken.',
+        explanation:
+          'Bij warm zand komen er vooral vrouwtjes uit, bij koeler zand vooral mannetjes. Daarom is opwarming gevaarlijk voor ze.',
+      },
+      {
+        id: 'cy-sch-q3',
+        type: 'answer-door',
+        prompt: 'Hoe vinden pasgeboren schildpadjes ’s nachts de zee?',
+        answers: [
+          { id: 'a', label: 'Ze kruipen naar het lichtste punt: de zee', correct: true },
+          { id: 'b', label: 'Ze ruiken het zout', correct: false },
+          { id: 'c', label: 'Hun moeder draagt ze', correct: false },
+        ],
+        hint: 'Denk aan het maanlicht dat weerkaatst op het water.',
+        explanation:
+          'Ze lopen naar het licht. Daarom is fel strandlicht zo gevaarlijk: dan lopen ze de verkeerde kant op.',
+      },
+      {
+        id: 'cy-sch-q4',
+        type: 'multiple-choice',
+        prompt: 'Waarom is een plastic zak levensgevaarlijk voor een zeeschildpad?',
+        answers: [
+          { id: 'a', label: 'Hij denkt dat het een kwal is en eet hem op', correct: true },
+          { id: 'b', label: 'Hij is er allergisch voor', correct: false },
+          { id: 'c', label: 'Hij blijft eraan vastplakken', correct: false },
+        ],
+        hint: 'Een drijvende plastic zak lijkt op iets wat schildpadden lekker vinden.',
+        explanation:
+          'In het water lijkt een plastic zak precies op een kwal. Daarom ruimen mensen het strand op.',
+      },
+      {
+        id: 'cy-sch-q5',
+        type: 'true-false',
+        prompt: 'Een vrouwtjesschildpad komt vaak terug naar hetzelfde strand waar ze zelf uit het ei kroop.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Ze onthouden hun geboorteplek heel goed.',
+        explanation:
+          'Ze zwemmen soms duizenden kilometers om precies op hún strand terug te komen. Daarom is Lara Bay beschermd.',
+      },
+    ],
+  },
+
+  /* -------- Cyprus: sterrenkunde en licht, uitgelegd door Peter ------ */
+  {
+    id: 'quiz-peter-wetenschap',
+    world: 'cyprus',
+    title: 'Zwarte gaten en licht',
+    intro: 'Peter gaat helemaal los over de ruimte. Hou je vast!',
+    reward: { xp: 150, coins: 65 },
+    questions: [
+      {
+        id: 'pt-q1',
+        type: 'multiple-choice',
+        prompt: 'Wat is een zwart gat?',
+        answers: [
+          {
+            id: 'a',
+            label: 'Een plek waar de zwaartekracht zo sterk is dat zelfs licht er niet uit kan',
+            correct: true,
+          },
+          { id: 'b', label: 'Een gat in de grond dat zwart geverfd is', correct: false },
+          { id: 'c', label: 'Een ster die zwart licht geeft', correct: false },
+        ],
+        hint: 'Denk aan iets dat alles naar zich toe trekt.',
+        explanation:
+          'De zwaartekracht is er zo enorm dat niets kan ontsnappen, zelfs licht niet. Vandaar de naam.',
+      },
+      {
+        id: 'pt-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe ontstaat een zwart gat meestal?',
+        answers: [
+          { id: 'a', label: 'Een hele zware ster stort aan het eind in elkaar', correct: true },
+          { id: 'b', label: 'Twee planeten botsen', correct: false },
+          { id: 'c', label: 'Een komeet bevriest', correct: false },
+        ],
+        hint: 'Het gebeurt aan het einde van het leven van een grote ster.',
+        explanation:
+          'Als een zware ster opbrandt, valt hij in elkaar tot een piepklein, loodzwaar punt: een zwart gat.',
+      },
+      {
+        id: 'pt-q3',
+        type: 'answer-door',
+        prompt: 'Waarom kun je een zwart gat niet gewoon zien met een telescoop?',
+        answers: [
+          { id: 'a', label: 'Er komt geen licht uit', correct: true },
+          { id: 'b', label: 'Hij staat altijd achter de maan', correct: false },
+          { id: 'c', label: 'Hij is te klein', correct: false },
+        ],
+        hint: 'Je ziet iets doordat er licht van af komt.',
+        explanation:
+          'Je ziet hem alleen indirect: aan hoe sterren eromheen bewegen, of aan het gloeiende gas dat erin valt.',
+      },
+      {
+        id: 'pt-q4',
+        type: 'multiple-choice',
+        prompt: 'Uit welke kleuren bestaat wit licht?',
+        answers: [
+          { id: 'a', label: 'Uit alle kleuren van de regenboog samen', correct: true },
+          { id: 'b', label: 'Uit alleen wit', correct: false },
+          { id: 'c', label: 'Uit zwart en wit', correct: false },
+        ],
+        hint: 'Denk aan wat er gebeurt als licht door een prisma of een regendruppel gaat.',
+        explanation:
+          'Wit licht is een mengsel van alle kleuren. Een prisma of regendruppel splitst het weer uit elkaar: een regenboog!',
+      },
+      {
+        id: 'pt-q5',
+        type: 'multiple-choice',
+        prompt: 'Waarom is de lucht overdag blauw?',
+        answers: [
+          { id: 'a', label: 'Blauw licht kaatst het sterkst alle kanten op in de lucht', correct: true },
+          { id: 'b', label: 'Omdat de zee blauw is en weerspiegelt', correct: false },
+          { id: 'c', label: 'Omdat de zon blauw is', correct: false },
+        ],
+        hint: 'Het heeft te maken met hoe licht botst tegen de lucht.',
+        explanation:
+          'Blauw licht wordt het meest verstrooid door de lucht, dus het komt van overal vandaan. Bij zonsondergang is het pad langer en blijft het rood over.',
+      },
+      {
+        id: 'pt-q6',
+        type: 'multiple-choice',
+        prompt: 'Hoe snel gaat licht?',
+        answers: [
+          { id: 'a', label: 'Ongeveer 300.000 kilometer per seconde', correct: true },
+          { id: 'b', label: 'Ongeveer 300 kilometer per uur', correct: false },
+          { id: 'c', label: 'Even snel als een vliegtuig', correct: false },
+        ],
+        hint: 'Het gaat zeven keer rond de aarde in één tel.',
+        explanation:
+          'Niets gaat sneller dan licht. Daarom duurt het licht van de zon toch nog ruim acht minuten om hier te komen.',
+      },
+    ],
+  },
+
   /* ---------------------------- Kroatië ----------------------------- */
   {
     id: 'quiz-croatia-1',
@@ -466,6 +718,64 @@ export const QUIZZES: readonly QuizDef[] = [
   },
 
   {
+    id: 'quiz-croatia-taal',
+    world: 'croatia',
+    title: 'Kroatisch met mama Evy',
+    intro: 'Een paar woordjes Kroatisch, net als toen we daar waren.',
+    reward: { xp: 100, coins: 40 },
+    questions: [
+      {
+        id: 'hr-taal-q1',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "goedendag" in het Kroatisch?',
+        answers: [
+          { id: 'a', label: 'Dobar dan', correct: true },
+          { id: 'b', label: 'Kalimera', correct: false },
+          { id: 'c', label: 'Merhaba', correct: false },
+        ],
+        hint: 'De andere twee horen bij Cyprus en Turkije.',
+        explanation: 'Dobar dan betekent goedendag. ’s Ochtends zeg je dobro jutro.',
+      },
+      {
+        id: 'hr-taal-q2',
+        type: 'answer-door',
+        prompt: 'En hoe zeg je "dank je wel"?',
+        answers: [
+          { id: 'a', label: 'Hvala', correct: true },
+          { id: 'b', label: 'Molim', correct: false },
+          { id: 'c', label: 'Bok', correct: false },
+        ],
+        hint: 'Het begint met een H.',
+        explanation: 'Hvala betekent dank je wel. Molim is alsjeblieft en bok is hoi.',
+      },
+      {
+        id: 'hr-taal-q3',
+        type: 'multiple-choice',
+        prompt: 'Wat is de hoofdstad van Kroatië?',
+        answers: [
+          { id: 'a', label: 'Zagreb', correct: true },
+          { id: 'b', label: 'Dubrovnik', correct: false },
+          { id: 'c', label: 'Split', correct: false },
+        ],
+        hint: 'Het is niet een van de twee steden uit dit level.',
+        explanation:
+          'Zagreb is de hoofdstad en ligt in het binnenland, ver van de kust waar wij waren.',
+      },
+      {
+        id: 'hr-taal-q4',
+        type: 'true-false',
+        prompt: 'In Kroatië betaal je met de euro.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Sinds 2023 is dat veranderd.',
+        explanation:
+          'Sinds 2023 betaal je in Kroatië met de euro. Daarvoor was het de kuna.',
+      },
+    ],
+  },
+  {
     id: 'quiz-croatia-plitvice',
     world: 'croatia',
     title: 'Poort van Plitvice',
@@ -501,6 +811,65 @@ export const QUIZZES: readonly QuizDef[] = [
   },
 
   /* ---------------------------- Turkije ----------------------------- */
+  {
+    id: 'quiz-turkey-taal',
+    world: 'turkey',
+    title: 'Turks met papa Bruno',
+    intro: 'Papa Bruno leert je de woorden die je op reis het meest nodig hebt.',
+    reward: { xp: 100, coins: 40 },
+    questions: [
+      {
+        id: 'tr-taal-q1',
+        type: 'answer-door',
+        prompt: 'Wat betekent "merhaba"?',
+        answers: [
+          { id: 'a', label: 'Hallo', correct: true },
+          { id: 'b', label: 'Dank je wel', correct: false },
+          { id: 'c', label: 'Tot ziens', correct: false },
+        ],
+        hint: 'Papa Bruno zei het meteen toen je aankwam.',
+        explanation: 'Merhaba is hallo in het Turks.',
+      },
+      {
+        id: 'tr-taal-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "dank je wel" in het Turks?',
+        answers: [
+          { id: 'a', label: 'Teşekkür ederim', correct: true },
+          { id: 'b', label: 'Efcharistó', correct: false },
+          { id: 'c', label: 'Hvala', correct: false },
+        ],
+        hint: 'Het is het langste antwoord — en het Grieks en Kroatisch vallen af.',
+        explanation:
+          'Teşekkür ederim betekent dank je wel. Korter mag ook: "teşekkürler".',
+      },
+      {
+        id: 'tr-taal-q3',
+        type: 'multiple-choice',
+        prompt: 'Wat is de hoofdstad van Turkije?',
+        answers: [
+          { id: 'a', label: 'Ankara', correct: true },
+          { id: 'b', label: 'Istanbul', correct: false },
+          { id: 'c', label: 'Antalya', correct: false },
+        ],
+        hint: 'Het is niet de grootste stad — dat is een instinker!',
+        explanation:
+          'Ankara is de hoofdstad. Istanbul is wel veel groter en ligt half in Europa, half in Azië.',
+      },
+      {
+        id: 'tr-taal-q4',
+        type: 'true-false',
+        prompt: 'Istanbul ligt in twee werelddelen tegelijk: Europa en Azië.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Er loopt een zeestraat dwars door de stad.',
+        explanation:
+          'De Bosporus splitst Istanbul. Je kunt met de boot van Europa naar Azië in een kwartier.',
+      },
+    ],
+  },
   {
     id: 'quiz-turkey-pamukkale',
     world: 'turkey',

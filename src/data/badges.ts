@@ -74,6 +74,27 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-alfabet',
+    world: 'cyprus',
+    title: 'Grieks naamkaartje',
+    description: 'Je eigen naam in Griekse letters: Μάτς. Geschreven door Nikos.',
+    color: '#2f6f8f',
+  },
+  {
+    id: 'souvenir-cyprus-schildpad',
+    world: 'cyprus',
+    title: 'Schildpadspoor',
+    description: 'Een afdruk uit het zand van Lara Bay, van een schildpad op weg naar zee.',
+    color: '#4f8f6f',
+  },
+  {
+    id: 'souvenir-cyprus-sterrenkaart',
+    world: 'cyprus',
+    title: 'Sterrenkaart van Peter',
+    description: 'Met een zwart gat erop getekend, en de opmerking: "hier komt zelfs licht niet uit".',
+    color: '#3a3a5c',
+  },
+  {
     id: 'souvenir-cyprus-aphrodite',
     world: 'cyprus',
     title: 'Kiezel van Aphrodite',

@@ -144,6 +144,34 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 90, coins: 35 },
   },
 
+  {
+    id: 'cyprus-quiz-grieks',
+    world: 'cyprus',
+    order: 15,
+    title: 'Grieks leren',
+    description: 'Leer het Griekse alfabet, je eigen naam in het Grieks, en kalimera.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-grieks', amount: 1 },
+    reward: { xp: 110, coins: 45, souvenir: 'souvenir-cyprus-alfabet' },
+  },
+  {
+    id: 'cyprus-quiz-schildpadden',
+    world: 'cyprus',
+    order: 16,
+    title: 'Schildpaddenexpert',
+    description: 'Alles over de zeeschildpadden van Lara Bay en waarom ze beschermd worden.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-schildpadden', amount: 1 },
+    reward: { xp: 110, coins: 45, souvenir: 'souvenir-cyprus-schildpad' },
+  },
+  {
+    id: 'cyprus-quiz-wetenschap',
+    world: 'cyprus',
+    order: 17,
+    title: 'Zwarte gaten en licht',
+    description: 'Laat Peter zien dat je snapt wat een zwart gat is en waarom de lucht blauw is.',
+    objective: { type: 'quiz', target: 'quiz-peter-wetenschap', amount: 1 },
+    reward: { xp: 150, coins: 65, souvenir: 'souvenir-cyprus-sterrenkaart' },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',
@@ -309,6 +337,16 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 80, coins: 30 },
   },
 
+  {
+    id: 'croatia-quiz-taal',
+    world: 'croatia',
+    order: 8,
+    title: 'Kroatisch leren',
+    description: 'Leer dobar dan en hvala, en onthoud welke stad de hoofdstad is.',
+    objective: { type: 'quiz', target: 'quiz-croatia-taal', amount: 1 },
+    reward: { xp: 100, coins: 40 },
+  },
+
   /* ---------------------------- Turkije ----------------------------- */
   {
     id: 'turkey-stars',
@@ -381,6 +419,16 @@ export const MISSIONS: readonly MissionDef[] = [
     description: 'Beantwoord de vragen van papa Bruno over het katoenkasteel.',
     objective: { type: 'quiz', target: 'quiz-turkey-pamukkale', amount: 1 },
     reward: { xp: 80, coins: 30 },
+  },
+
+  {
+    id: 'turkey-quiz-taal',
+    world: 'turkey',
+    order: 8,
+    title: 'Turks leren',
+    description: 'Leer merhaba en teşekkür ederim, en welke stad in twee werelddelen ligt.',
+    objective: { type: 'quiz', target: 'quiz-turkey-taal', amount: 1 },
+    reward: { xp: 100, coins: 40 },
   },
 
   /* --------------------------- Media-missie -------------------------- */

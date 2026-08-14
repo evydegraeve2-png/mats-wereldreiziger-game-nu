@@ -53,10 +53,12 @@ const stretchPlitvice = obbyStretch({
   prefix: 'hr-a',
   from: [0, 3.2, 58],
   stages: STAGES,
-  base: WOOD,
+  // Hout, mos en het turquoise van de meren.
+  palette: [WOOD, '#7fb08f', '#4fb8a8', '#c9a06a'],
   accent: STONE_ACCENT,
   hazard: '#c99c68',
   moving: LAKE,
+  bouncy: GOLD,
 });
 
 const [, plitviceEndY, plitviceEndZ] = endOf(stretchPlitvice);
@@ -77,10 +79,12 @@ const stretchSplit = obbyStretch({
   prefix: 'hr-b',
   from: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 6],
   stages: STAGES,
-  base: STONE,
+  // De rode daken en witte muren van Split.
+  palette: [STONE, ROOF, '#f2e6cd', '#d9704f'],
   accent: ROOF_ACCENT,
   hazard: '#d8c4a0',
   moving: ROOF,
+  bouncy: GOLD,
 });
 
 const [, splitEndY, splitEndZ] = endOf(stretchSplit);
@@ -175,8 +179,9 @@ const route = [
 ];
 
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
-  const [, y, z] = atStage(stretch, stage);
-  return collectible(id, 'star', [0, y + 1.5, z]);
+  // De ster volgt de rijbaan van het platform, want de obby slingert.
+  const [x, y, z] = atStage(stretch, stage);
+  return collectible(id, 'star', [x, y + 1.5, z]);
 }
 
 const quarter = Math.floor(STAGES / 4);
@@ -274,8 +279,9 @@ export const CROATIA_WORLD: WorldDefinition = {
     'croatia-talk-evy',
     'croatia-waterfall',
     'croatia-quiz-plitvice',
+    'croatia-quiz-taal',
   ],
-  quizIds: ['quiz-croatia-plitvice', 'quiz-croatia-1'],
+  quizIds: ['quiz-croatia-plitvice', 'quiz-croatia-1', 'quiz-croatia-taal'],
   npcs: [{ npcId: 'npc-mama-evy', position: [5, 0, -13], rotationY: Math.PI }],
   spawn: [0, 1.2, -18],
   killY: -8,

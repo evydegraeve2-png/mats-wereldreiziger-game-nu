@@ -53,10 +53,12 @@ const stretchPamukkale = obbyStretch({
   prefix: 'tr-a',
   from: [0, 3.2, 58],
   stages: STAGES,
-  base: CHALK,
+  // Wit kalksteen met de blauwe thermaalbekkens ertussen.
+  palette: [CHALK, '#dff2f5', '#bfe4ea', '#f0e8d8'],
   accent: CHALK_ACCENT,
   hazard: '#e8dcc8',
   moving: POOL,
+  bouncy: POOL,
 });
 
 const [, pamukkaleEndY, pamukkaleEndZ] = endOf(stretchPamukkale);
@@ -77,10 +79,12 @@ const stretchCappadocie = obbyStretch({
   prefix: 'tr-b',
   from: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 6],
   stages: STAGES,
-  base: ROCK,
+  // Rotskegels bij zonsopgang, met ballonkleuren ertussen.
+  palette: [ROCK, '#e8763f', '#f2c14e', '#d99a6c'],
   accent: ROCK_ACCENT,
   hazard: '#d8b48c',
   moving: '#8f5c34',
+  bouncy: RED,
 });
 
 const [, cappaEndY, cappaEndZ] = endOf(stretchCappadocie);
@@ -174,8 +178,9 @@ const route = [
 ];
 
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
-  const [, y, z] = atStage(stretch, stage);
-  return collectible(id, 'star', [0, y + 1.5, z]);
+  // De ster volgt de rijbaan van het platform, want de obby slingert.
+  const [x, y, z] = atStage(stretch, stage);
+  return collectible(id, 'star', [x, y + 1.5, z]);
 }
 
 const quarter = Math.floor(STAGES / 4);
@@ -274,8 +279,9 @@ export const TURKEY_WORLD: WorldDefinition = {
     'turkey-talk-bruno',
     'turkey-terraces',
     'turkey-quiz-pamukkale',
+    'turkey-quiz-taal',
   ],
-  quizIds: ['quiz-turkey-pamukkale', 'quiz-turkey-1'],
+  quizIds: ['quiz-turkey-pamukkale', 'quiz-turkey-1', 'quiz-turkey-taal'],
   npcs: [{ npcId: 'npc-papa-bruno', position: [5, 0, -13], rotationY: Math.PI }],
   spawn: [0, 1.2, -18],
   killY: -8,

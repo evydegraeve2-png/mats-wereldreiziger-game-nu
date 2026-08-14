@@ -56,10 +56,12 @@ const stretchLarnaca = obbyStretch({
   prefix: 'cy-a',
   from: [0, 3.8, 60],
   stages: STAGES,
-  base: DECK,
+  // Warme strandkleuren: hout, zand, zon en koraal.
+  palette: [DECK, '#e0a458', '#f2c14e', '#e4572e'],
   accent: DECK_ACCENT,
   hazard: '#dcb887',
   moving: SEA_BLUE,
+  bouncy: SUN,
 });
 
 const [, larnacaEndY, larnacaEndZ] = endOf(stretchLarnaca);
@@ -79,10 +81,12 @@ const stretchNicosia = obbyStretch({
   prefix: 'cy-b',
   from: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 6],
   stages: STAGES,
-  base: STONE,
+  // Steen, VN-blauw en het groen van de bufferzone.
+  palette: [STONE, '#a8c8e8', '#8fb98f', '#e8e0cc'],
   accent: DECK_ACCENT,
   hazard: '#cfc0a0',
   moving: UN_BLUE,
+  bouncy: '#4a7a4a',
 });
 
 const [, nicosiaEndY, nicosiaEndZ] = endOf(stretchNicosia);
@@ -98,10 +102,12 @@ const stretchPaphos = obbyStretch({
   from: [0, p14b.y + 0.6, p14b.z + 9],
   stages: STAGES,
   rise: 0.2,
-  base: STONE,
+  // Zonsondergangkleuren boven de kliffen.
+  palette: [STONE, SUN, '#e8763f', '#f7d08a'],
   accent: SUN,
   hazard: '#e0cba8',
   moving: SEA_BLUE,
+  bouncy: '#7b6cd9',
 });
 
 const [, paphosStartY, paphosStartZ] = atStage(stretchPaphos, 0);
@@ -203,8 +209,9 @@ const route = [
 
 /** Ster boven het platform van een bepaalde stage. */
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
-  const [, y, z] = atStage(stretch, stage);
-  return collectible(id, 'star', [0, y + 1.5, z]);
+  // De ster volgt de rijbaan van het platform, want de obby slingert.
+  const [x, y, z] = atStage(stretch, stage);
+  return collectible(id, 'star', [x, y + 1.5, z]);
 }
 
 const quarter = Math.floor(STAGES / 4);
@@ -315,6 +322,9 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-quiz-larnaca',
     'cyprus-quiz-nicosia',
     'cyprus-quiz-paphos',
+    'cyprus-quiz-grieks',
+    'cyprus-quiz-schildpadden',
+    'cyprus-quiz-wetenschap',
   ],
   quizIds: [
     'quiz-cyprus-larnaca',
@@ -323,6 +333,9 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'quiz-cyprus-1',
     'quiz-vlog-cyprus',
     'quiz-cyprus-2',
+    'quiz-cyprus-grieks',
+    'quiz-cyprus-schildpadden',
+    'quiz-peter-wetenschap',
   ],
   npcs: [
     { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },
