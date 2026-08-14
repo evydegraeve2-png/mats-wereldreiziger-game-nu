@@ -116,6 +116,34 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 140, coins: 55, souvenir: 'souvenir-cyprus-aphrodite' },
   },
 
+  {
+    id: 'cyprus-quiz-larnaca',
+    world: 'cyprus',
+    order: 12,
+    title: 'Poort van Larnaca',
+    description: 'Beantwoord de vragen over het zoutmeer, NUSA Beach en de Finikoudes.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-larnaca', amount: 1 },
+    reward: { xp: 70, coins: 25 },
+  },
+  {
+    id: 'cyprus-quiz-nicosia',
+    world: 'cyprus',
+    order: 13,
+    title: 'Poort van de Groene Lijn',
+    description: 'Laat de blauwhelmen zien dat je weet wat de Groene Lijn en Ledra Street zijn.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-nicosia', amount: 1 },
+    reward: { xp: 90, coins: 35 },
+  },
+  {
+    id: 'cyprus-quiz-paphos',
+    world: 'cyprus',
+    order: 14,
+    title: 'Poort van Paphos',
+    description: 'Vragen over Aphrodite, de zeeschildpadden van Lara Bay en de Blue Lagoon.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-paphos', amount: 1 },
+    reward: { xp: 90, coins: 35 },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',
@@ -271,6 +299,16 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 120, coins: 45, souvenir: 'souvenir-croatia-waterfall' },
   },
 
+  {
+    id: 'croatia-quiz-plitvice',
+    world: 'croatia',
+    order: 7,
+    title: 'Poort van Plitvice',
+    description: 'Beantwoord de vragen van mama Evy over de meren en de vlonderpaden.',
+    objective: { type: 'quiz', target: 'quiz-croatia-plitvice', amount: 1 },
+    reward: { xp: 80, coins: 30 },
+  },
+
   /* ---------------------------- Turkije ----------------------------- */
   {
     id: 'turkey-stars',
@@ -333,6 +371,16 @@ export const MISSIONS: readonly MissionDef[] = [
     description: 'Klim over de afbrokkelende kalkranden en bereik de terrasvlag in Pamukkale.',
     objective: { type: 'reach', target: 'cp-turkey-2', amount: 1 },
     reward: { xp: 130, coins: 50, souvenir: 'souvenir-turkey-balloon' },
+  },
+
+  {
+    id: 'turkey-quiz-pamukkale',
+    world: 'turkey',
+    order: 7,
+    title: 'Poort van Pamukkale',
+    description: 'Beantwoord de vragen van papa Bruno over het katoenkasteel.',
+    objective: { type: 'quiz', target: 'quiz-turkey-pamukkale', amount: 1 },
+    reward: { xp: 80, coins: 30 },
   },
 
   /* --------------------------- Media-missie -------------------------- */

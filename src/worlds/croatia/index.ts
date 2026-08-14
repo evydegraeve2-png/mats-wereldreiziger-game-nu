@@ -273,8 +273,9 @@ export const CROATIA_WORLD: WorldDefinition = {
     'croatia-palace',
     'croatia-talk-evy',
     'croatia-waterfall',
+    'croatia-quiz-plitvice',
   ],
-  quizIds: ['quiz-croatia-1'],
+  quizIds: ['quiz-croatia-plitvice', 'quiz-croatia-1'],
   npcs: [{ npcId: 'npc-mama-evy', position: [5, 0, -13], rotationY: Math.PI }],
   spawn: [0, 1.2, -18],
   killY: -8,
@@ -306,6 +307,14 @@ export const CROATIA_WORLD: WorldDefinition = {
     { id: 'cp-croatia-3', position: [0, p13.y + 0.5, p13.z], label: 'Paleisplein' },
   ],
   gates: [
+    // Halverwege staat een quizpoort over de meren van Plitvice.
+    {
+      id: 'gate-croatia-plitvice',
+      position: [0, p6.y + 0.5, p6.z + 2.5],
+      label: 'Poort van Plitvice',
+      requirement: { type: 'quiz', quizId: 'quiz-croatia-plitvice' },
+      color: LAKE,
+    },
     {
       id: 'gate-croatia-quiz',
       position: [0, p13.y + 0.5, p13.z + 3],

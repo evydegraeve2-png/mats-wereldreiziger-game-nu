@@ -155,13 +155,18 @@ describe('quizzen', () => {
 });
 
 describe('poorten', () => {
-  it('de quizpoort gaat pas open na een juiste quiz', () => {
-    store().startNewGame();
-    const gate = CYPRUS_WORLD.gates.find((g) => g.requirement.type === 'quiz')!;
+  it('elke quizpoort gaat pas open na de bijbehorende quiz', () => {
+    const quizGates = CYPRUS_WORLD.gates.filter((g) => g.requirement.type === 'quiz');
+    expect(quizGates.length).toBeGreaterThan(0);
 
-    expect(isGateOpen(gate, store(), 'cyprus')).toBe(false);
-    passQuiz('quiz-cyprus-1');
-    expect(isGateOpen(gate, store(), 'cyprus')).toBe(true);
+    for (const gate of quizGates) {
+      if (gate.requirement.type !== 'quiz') continue;
+      store().startNewGame();
+
+      expect(isGateOpen(gate, store(), 'cyprus'), `${gate.id} staat dicht`).toBe(false);
+      passQuiz(gate.requirement.quizId);
+      expect(isGateOpen(gate, store(), 'cyprus'), `${gate.id} gaat open`).toBe(true);
+    }
   });
 
   it('de havenpoort gaat pas open met vijf sterren', () => {

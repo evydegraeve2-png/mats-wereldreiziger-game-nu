@@ -273,8 +273,9 @@ export const TURKEY_WORLD: WorldDefinition = {
     'turkey-balloons',
     'turkey-talk-bruno',
     'turkey-terraces',
+    'turkey-quiz-pamukkale',
   ],
-  quizIds: ['quiz-turkey-1'],
+  quizIds: ['quiz-turkey-pamukkale', 'quiz-turkey-1'],
   npcs: [{ npcId: 'npc-papa-bruno', position: [5, 0, -13], rotationY: Math.PI }],
   spawn: [0, 1.2, -18],
   killY: -8,
@@ -306,6 +307,14 @@ export const TURKEY_WORLD: WorldDefinition = {
     { id: 'cp-turkey-3', position: [0, p13.y + 0.5, p13.z], label: 'Ballonplein' },
   ],
   gates: [
+    // Halverwege staat een quizpoort over de kalkterrassen.
+    {
+      id: 'gate-turkey-pamukkale',
+      position: [0, p6.y + 0.5, p6.z + 2.5],
+      label: 'Poort van Pamukkale',
+      requirement: { type: 'quiz', quizId: 'quiz-turkey-pamukkale' },
+      color: POOL,
+    },
     {
       id: 'gate-turkey-quiz',
       position: [0, p13.y + 0.5, p13.z + 3],

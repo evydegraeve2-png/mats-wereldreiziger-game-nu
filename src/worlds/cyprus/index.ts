@@ -312,8 +312,18 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-green-line',
     'cyprus-pier',
     'cyprus-cliffs',
+    'cyprus-quiz-larnaca',
+    'cyprus-quiz-nicosia',
+    'cyprus-quiz-paphos',
   ],
-  quizIds: ['quiz-cyprus-1', 'quiz-vlog-cyprus', 'quiz-cyprus-2'],
+  quizIds: [
+    'quiz-cyprus-larnaca',
+    'quiz-cyprus-nicosia',
+    'quiz-cyprus-paphos',
+    'quiz-cyprus-1',
+    'quiz-vlog-cyprus',
+    'quiz-cyprus-2',
+  ],
   npcs: [
     { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },
     // Peter staat bij het quizplein, vlak voor de zwaarste quiz.
@@ -355,6 +365,29 @@ export const CYPRUS_WORLD: WorldDefinition = {
     },
   ],
   gates: [
+    // Onderweg staat aan het eind van elk hoofdstuk een quizpoort, zodat
+    // Mats moet laten zien wat hij van dat stuk onthouden heeft.
+    {
+      id: 'gate-cyprus-larnaca',
+      position: [0, p6.y + 0.5, p6.z + 2.5],
+      label: 'Poort van Larnaca',
+      requirement: { type: 'quiz', quizId: 'quiz-cyprus-larnaca' },
+      color: '#f4a259',
+    },
+    {
+      id: 'gate-cyprus-nicosia',
+      position: [0, tileY + 0.4, tileZ(TILE_COUNT - 1) + 3],
+      label: 'Poort van de Groene Lijn',
+      requirement: { type: 'quiz', quizId: 'quiz-cyprus-nicosia' },
+      color: UN_BLUE,
+    },
+    {
+      id: 'gate-cyprus-paphos',
+      position: [0, paphosStartY + 0.5, paphosStartZ - 2.5],
+      label: 'Poort van Paphos',
+      requirement: { type: 'quiz', quizId: 'quiz-cyprus-paphos' },
+      color: '#8f6f2f',
+    },
     {
       id: 'gate-cyprus-quiz',
       position: [0, p13.y + 0.5, p13.z + 3],

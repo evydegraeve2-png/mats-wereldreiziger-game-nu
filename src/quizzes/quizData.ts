@@ -170,6 +170,150 @@ export const QUIZZES: readonly QuizDef[] = [
     ],
   },
 
+  /* --------------- Cyprus: quizpoorten onderweg ---------------------- */
+  {
+    id: 'quiz-cyprus-larnaca',
+    world: 'cyprus',
+    title: 'Poort van Larnaca',
+    intro: 'Aan het einde van de pier staat een poort. Beantwoord drie vragen over Larnaca!',
+    reward: { xp: 70, coins: 25 },
+    questions: [
+      {
+        id: 'cy-lar-q1',
+        type: 'answer-door',
+        prompt: 'Welke roze vogels staan er in de winter in het zoutmeer van Larnaca?',
+        answers: [
+          { id: 'a', label: 'Flamingo’s', correct: true },
+          { id: 'b', label: 'Pinguïns', correct: false },
+          { id: 'c', label: 'Zwanen', correct: false },
+        ],
+        hint: 'Ze staan op één poot en zijn roze.',
+        explanation:
+          'Elke winter komen er duizenden flamingo’s naar het zoutmeer van Larnaca om te eten.',
+      },
+      {
+        id: 'cy-lar-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarom kun je bij NUSA Beach zo ver de zee in lopen?',
+        answers: [
+          { id: 'a', label: 'Het water blijft daar heel lang ondiep', correct: true },
+          { id: 'b', label: 'Er ligt een brug onder water', correct: false },
+          { id: 'c', label: 'Het water is bevroren', correct: false },
+        ],
+        hint: 'Denk aan hoe diep het water is, niet aan wat erin ligt.',
+        explanation:
+          'Bij NUSA Beach loopt het strand heel geleidelijk af: je kunt er wel 250 meter in staan en het water is er lekker warm.',
+      },
+      {
+        id: 'cy-lar-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoe heet de beroemde boulevard langs het strand van Larnaca?',
+        answers: [
+          { id: 'a', label: 'Finikoudes', correct: true },
+          { id: 'b', label: 'Copacabana', correct: false },
+          { id: 'c', label: 'Ledra Street', correct: false },
+        ],
+        hint: 'De naam betekent "palmbomen" in het Grieks.',
+        explanation:
+          'De Finikoudes is de palmenboulevard van Larnaca, vlak langs het strand en de haven.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-cyprus-nicosia',
+    world: 'cyprus',
+    title: 'Poort van de Groene Lijn',
+    intro: 'De blauwhelmen laten je pas door als je weet waar je bent.',
+    reward: { xp: 90, coins: 35 },
+    questions: [
+      {
+        id: 'cy-nic-q1',
+        type: 'answer-door',
+        prompt: 'Hoe heet de zone die Nicosia in tweeën deelt?',
+        answers: [
+          { id: 'a', label: 'De Groene Lijn', correct: true },
+          { id: 'b', label: 'De Rode Streep', correct: false },
+          { id: 'c', label: 'De Blauwe Grens', correct: false },
+        ],
+        hint: 'Het is de kleur van gras.',
+        explanation:
+          'De Groene Lijn is de bufferzone die dwars door Nicosia loopt. Hij is bewaakt door de VN.',
+      },
+      {
+        id: 'cy-nic-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat is Ledra Street?',
+        answers: [
+          { id: 'a', label: 'Een winkelstraat met een grensovergang te voet', correct: true },
+          { id: 'b', label: 'Een snelweg', correct: false },
+          { id: 'c', label: 'Een rivier', correct: false },
+        ],
+        hint: 'Je kunt er wandelen en winkelen, en halverwege stap je naar de andere kant.',
+        explanation:
+          'Ledra Street is een drukke winkelstraat in Nicosia met midden in de straat een voetgangersgrensovergang.',
+      },
+      {
+        id: 'cy-nic-q3',
+        type: 'multiple-choice',
+        prompt: 'De oude Venetiaanse muren rond Nicosia hebben een bijzondere vorm. Welke?',
+        answers: [
+          { id: 'a', label: 'Een ster met elf punten', correct: true },
+          { id: 'b', label: 'Een perfecte vierkant', correct: false },
+          { id: 'c', label: 'Een hart', correct: false },
+        ],
+        hint: 'Tel de punten: het is er meer dan tien.',
+        explanation:
+          'De Venetianen bouwden een stervormige muur met elf punten. Vanuit de lucht is dat nog steeds goed te zien.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-cyprus-paphos',
+    world: 'cyprus',
+    title: 'Poort van Paphos',
+    intro: 'De laatste klim naar de rots. Wat weet je nog van Paphos?',
+    reward: { xp: 90, coins: 35 },
+    questions: [
+      {
+        id: 'cy-paf-q1',
+        type: 'answer-door',
+        prompt: 'Welke godin zou geboren zijn bij de rots Petra tou Romiou?',
+        answers: [
+          { id: 'a', label: 'Aphrodite', correct: true },
+          { id: 'b', label: 'Athene', correct: false },
+          { id: 'c', label: 'Artemis', correct: false },
+        ],
+        hint: 'Zij is de godin van de schoonheid en de liefde.',
+        explanation:
+          'Volgens de Griekse mythe kwam Aphrodite bij die rots uit het zeeschuim tevoorschijn.',
+      },
+      {
+        id: 'cy-paf-q2',
+        type: 'multiple-choice',
+        prompt: 'Welke beschermde dieren leggen hun eieren op het strand van Lara Bay?',
+        answers: [
+          { id: 'a', label: 'Zeeschildpadden', correct: true },
+          { id: 'b', label: 'Krokodillen', correct: false },
+          { id: 'c', label: 'Zeehonden', correct: false },
+        ],
+        hint: 'Ze hebben een schild op hun rug en zwemmen in zee.',
+        explanation:
+          'Lara Bay is een beschermd strand waar zeeschildpadden hun eieren in het zand begraven. Je mag er niet zomaar komen.',
+      },
+      {
+        id: 'cy-paf-q3',
+        type: 'true-false',
+        prompt: 'De Blue Lagoon heet zo omdat het water er zo helder en blauw is.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Blue betekent blauw.',
+        explanation: 'Het water is er zo helder dat je de bodem kunt zien. Vandaar de naam.',
+      },
+    ],
+  },
+
   /* ------------------- Cyprus: de expertquiz van Peter --------------- */
   {
     id: 'quiz-cyprus-2',
@@ -321,7 +465,77 @@ export const QUIZZES: readonly QuizDef[] = [
     ],
   },
 
+  {
+    id: 'quiz-croatia-plitvice',
+    world: 'croatia',
+    title: 'Poort van Plitvice',
+    intro: 'Mama Evy staat bij de poort. Wat weet je nog van de meren?',
+    reward: { xp: 80, coins: 30 },
+    questions: [
+      {
+        id: 'hr-pli-q1',
+        type: 'answer-door',
+        prompt: 'Wat verbindt de zestien meren van Plitvice met elkaar?',
+        answers: [
+          { id: 'a', label: 'Watervallen', correct: true },
+          { id: 'b', label: 'Tunnels', correct: false },
+          { id: 'c', label: 'Bruggen', correct: false },
+        ],
+        hint: 'Het water valt van het ene meer naar het volgende.',
+        explanation: 'Er zijn meer dan negentig watervallen tussen de meren.',
+      },
+      {
+        id: 'hr-pli-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarover loop je in Plitvice, vlak boven het water?',
+        answers: [
+          { id: 'a', label: 'Houten vlonderpaden', correct: true },
+          { id: 'b', label: 'Een glazen vloer', correct: false },
+          { id: 'c', label: 'Rubberbootjes', correct: false },
+        ],
+        hint: 'Je hoort het kraken onder je voeten.',
+        explanation:
+          'Het hele park is verbonden met smalle houten vlonderpaden, precies zoals in dit level.',
+      },
+    ],
+  },
+
   /* ---------------------------- Turkije ----------------------------- */
+  {
+    id: 'quiz-turkey-pamukkale',
+    world: 'turkey',
+    title: 'Poort van Pamukkale',
+    intro: 'Papa Bruno wacht boven aan de terrassen met een paar vragen.',
+    reward: { xp: 80, coins: 30 },
+    questions: [
+      {
+        id: 'tr-pam-q1',
+        type: 'answer-door',
+        prompt: 'Wat betekent de naam "Pamukkale"?',
+        answers: [
+          { id: 'a', label: 'Katoenkasteel', correct: true },
+          { id: 'b', label: 'Sneeuwberg', correct: false },
+          { id: 'c', label: 'Witte rivier', correct: false },
+        ],
+        hint: 'Denk aan iets zachts en wits waar ook truien van gemaakt worden.',
+        explanation:
+          'Pamukkale betekent katoenkasteel in het Turks, omdat de witte terrassen op katoen lijken.',
+      },
+      {
+        id: 'tr-pam-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe voelt het water in de bekkens van Pamukkale?',
+        answers: [
+          { id: 'a', label: 'Warm, het komt uit een warmwaterbron', correct: true },
+          { id: 'b', label: 'IJskoud, het komt van een gletsjer', correct: false },
+          { id: 'c', label: 'Er zit helemaal geen water in', correct: false },
+        ],
+        hint: 'In het spel schiet die bron je omhoog.',
+        explanation:
+          'Het water komt warm uit de grond. Mensen baden er al duizenden jaren in.',
+      },
+    ],
+  },
   {
     id: 'quiz-turkey-1',
     world: 'turkey',
