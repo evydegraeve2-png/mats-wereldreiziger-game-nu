@@ -172,6 +172,43 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 150, coins: 65, souvenir: 'souvenir-cyprus-sterrenkaart' },
   },
 
+  {
+    id: 'cyprus-quiz-dieren',
+    world: 'cyprus',
+    order: 18,
+    title: 'Kakkerlakkensafari',
+    description: 'Kakkerlakken van 300 miljoen jaar oud en vleermuizen die met echo’s zien.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-dieren', amount: 1 },
+    reward: { xp: 120, coins: 50, souvenir: 'souvenir-cyprus-kakkerlak' },
+  },
+  {
+    id: 'cyprus-quiz-zoutmeer',
+    world: 'cyprus',
+    order: 19,
+    title: 'Het zoutmeer',
+    description: 'Waarom flamingo’s roze worden en waarom het meer in de zomer wit is.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-zoutmeer', amount: 1 },
+    reward: { xp: 120, coins: 50, souvenir: 'souvenir-cyprus-zoutkristal' },
+  },
+  {
+    id: 'cyprus-quiz-getijden',
+    world: 'cyprus',
+    order: 20,
+    title: 'Eb en vloed',
+    description: 'De maan, springtij, en waarom de zee hier nauwelijks stijgt of daalt.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-getijden', amount: 1 },
+    reward: { xp: 140, coins: 60 },
+  },
+  {
+    id: 'cyprus-quiz-zon',
+    world: 'cyprus',
+    order: 21,
+    title: 'De zon en de aarde',
+    description: 'Waarom de zon in het oosten opkomt en het in Aalst langer licht blijft.',
+    objective: { type: 'quiz', target: 'quiz-cyprus-zon', amount: 1 },
+    reward: { xp: 130, coins: 55 },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',

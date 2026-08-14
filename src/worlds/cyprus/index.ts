@@ -325,6 +325,10 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-quiz-grieks',
     'cyprus-quiz-schildpadden',
     'cyprus-quiz-wetenschap',
+    'cyprus-quiz-dieren',
+    'cyprus-quiz-zoutmeer',
+    'cyprus-quiz-getijden',
+    'cyprus-quiz-zon',
   ],
   quizIds: [
     'quiz-cyprus-larnaca',
@@ -336,6 +340,10 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'quiz-cyprus-grieks',
     'quiz-cyprus-schildpadden',
     'quiz-peter-wetenschap',
+    'quiz-cyprus-dieren',
+    'quiz-cyprus-zoutmeer',
+    'quiz-cyprus-getijden',
+    'quiz-cyprus-zon',
   ],
   npcs: [
     { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },

@@ -265,6 +265,36 @@ export const QUIZZES: readonly QuizDef[] = [
         explanation:
           'De Venetianen bouwden een stervormige muur met elf punten. Vanuit de lucht is dat nog steeds goed te zien.',
       },
+      {
+        id: 'cy-nic-q4',
+        type: 'multiple-choice',
+        prompt: 'In welk jaar werd Cyprus in tweeën gedeeld?',
+        answers: [
+          { id: 'a', label: '1974', correct: true },
+          { id: 'b', label: '1918', correct: false },
+          { id: 'c', label: '2004', correct: false },
+        ],
+        hint: 'Het is nog geen honderd jaar geleden.',
+        explanation:
+          'In 1974 kwam het Turkse leger op het eiland en sindsdien is Cyprus verdeeld. Daarvoor was het één land.',
+      },
+      {
+        id: 'cy-nic-q5',
+        type: 'multiple-choice',
+        prompt: 'Hoe zou dat voelen als het in België gebeurde?',
+        answers: [
+          {
+            id: 'a',
+            label: 'Alsof Wallonië en Vlaanderen ineens gescheiden zouden zijn door een grens',
+            correct: true,
+          },
+          { id: 'b', label: 'Alsof er een nieuwe snelweg bij kwam', correct: false },
+          { id: 'c', label: 'Alsof Aalst een andere naam kreeg', correct: false },
+        ],
+        hint: 'Denk aan een grens dwars door je eigen land.',
+        explanation:
+          'Stel je voor dat je niet zomaar meer naar de andere kant van België kunt. Zo voelt het voor veel Cyprioten sinds 1974.',
+      },
     ],
   },
   {
@@ -431,13 +461,49 @@ export const QUIZZES: readonly QuizDef[] = [
         type: 'multiple-choice',
         prompt: 'Hoe schrijf je "Mats" met Griekse letters?',
         answers: [
-          { id: 'a', label: 'Μάτς', correct: true },
-          { id: 'b', label: 'Ψβπω', correct: false },
-          { id: 'c', label: 'Δηκλ', correct: false },
+          { id: 'a', label: 'ΜΑΤΣ', correct: true },
+          { id: 'b', label: 'ΨΒΠΩ', correct: false },
+          { id: 'c', label: 'ΔΗΚΛ', correct: false },
         ],
         hint: 'Zoek de letters die op M, A, T en S lijken.',
         explanation:
-          'Μ is de mu (m), ά is de alfa (a), τ is de tau (t) en ς is de sigma (s). Samen: Μάτς.',
+          'Μ is de mu (m), Α de alfa (a), Τ de tau (t) en Σ de sigma (s). Samen: ΜΑΤΣ.',
+      },
+      {
+        id: 'cy-gr-q2b',
+        type: 'multiple-choice',
+        prompt: 'En hoe schrijf je "Aalst" in Griekse letters?',
+        answers: [
+          { id: 'a', label: 'ΑΑΛΣΤ', correct: true },
+          { id: 'b', label: 'ΩΦΧΨΓ', correct: false },
+          { id: 'c', label: 'ΘΞΠΡΣ', correct: false },
+        ],
+        hint: 'Twee alfa’s, dan de lambda, sigma en tau.',
+        explanation: 'ΑΑΛΣΤ. Λ is de lambda (l), Σ de sigma (s) en Τ de tau (t).',
+      },
+      {
+        id: 'cy-gr-q2c',
+        type: 'multiple-choice',
+        prompt: 'Welke naam staat hier: ΕΒΥ?',
+        answers: [
+          { id: 'a', label: 'Evy', correct: true },
+          { id: 'b', label: 'Bruno', correct: false },
+          { id: 'c', label: 'Mats', correct: false },
+        ],
+        hint: 'De Griekse bèta (Β) klinkt in het Grieks als een v.',
+        explanation: 'ΕΒΥ is Evy. En ΜΠΡΟΥΝΟ, dat is papa Bruno!',
+      },
+      {
+        id: 'cy-gr-q2d',
+        type: 'multiple-choice',
+        prompt: 'Uit hoeveel letters bestaat het Griekse alfabet?',
+        answers: [
+          { id: 'a', label: '24', correct: true },
+          { id: 'b', label: '26', correct: false },
+          { id: 'c', label: '30', correct: false },
+        ],
+        hint: 'Twee minder dan ons alfabet.',
+        explanation: 'Het Griekse alfabet heeft 24 letters, van alfa tot omega.',
       },
       {
         id: 'cy-gr-q3',
@@ -561,6 +627,312 @@ export const QUIZZES: readonly QuizDef[] = [
         hint: 'Ze onthouden hun geboorteplek heel goed.',
         explanation:
           'Ze zwemmen soms duizenden kilometers om precies op hún strand terug te komen. Daarom is Lara Bay beschermd.',
+      },
+    ],
+  },
+
+  /* ------- Cyprus: de beestjes uit de Kinderkaart van Larnaca -------- */
+  {
+    id: 'quiz-cyprus-dieren',
+    world: 'cyprus',
+    title: 'Kakkerlakken en vleermuizen',
+    intro: 'De kakkerlakkensafari van Larnaca! Nikos weet er alles van.',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'cy-dier-q1',
+        type: 'multiple-choice',
+        prompt: 'Hoe lang bestaan kakkerlakken al?',
+        answers: [
+          { id: 'a', label: 'Ongeveer 300 miljoen jaar', correct: true },
+          { id: 'b', label: 'Ongeveer 300 jaar', correct: false },
+          { id: 'c', label: 'Ongeveer 3.000 jaar', correct: false },
+        ],
+        hint: 'Ze waren er al véél eerder dan de dinosaurussen.',
+        explanation:
+          'Kakkerlakken bestaan al zo’n 300 miljoen jaar — veel ouder dan de T-rex!',
+      },
+      {
+        id: 'cy-dier-q2',
+        type: 'answer-door',
+        prompt: 'Waarmee voelt een kakkerlak dat jij je hand naar hem uitsteekt?',
+        answers: [
+          { id: 'a', label: 'Met haartjes achteraan die luchtstroom voelen', correct: true },
+          { id: 'b', label: 'Met zijn ogen', correct: false },
+          { id: 'c', label: 'Met zijn neus', correct: false },
+        ],
+        hint: 'Het zit aan zijn achterkant en het voelt beweging in de lucht.',
+        explanation:
+          'Die haartjes heten cerci. Ze voelen het luchtstroompje van je hand in 30 milliseconden — sneller dan jij kunt knipperen.',
+      },
+      {
+        id: 'cy-dier-q3',
+        type: 'multiple-choice',
+        prompt: 'Een kakkerlak loopt 5 km per uur. Waarom is dat zo snel voor zo’n klein beestje?',
+        answers: [
+          { id: 'a', label: 'Voor zijn formaat is dat als 300 km/u voor een mens', correct: true },
+          { id: 'b', label: 'Dat is eigenlijk heel traag', correct: false },
+          { id: 'c', label: 'Omdat hij kan vliegen', correct: false },
+        ],
+        hint: 'Vergelijk het met hoe groot hij is.',
+        explanation:
+          'Omgerekend naar jouw lengte zou dat ongeveer 300 km/u zijn. Sommige Cypriotische kakkerlakken kunnen bovendien vliegen!',
+      },
+      {
+        id: 'cy-dier-q4',
+        type: 'multiple-choice',
+        prompt: 'Hoe vindt een vleermuis ’s nachts zijn weg?',
+        answers: [
+          { id: 'a', label: 'Hij roept en luistert naar de echo', correct: true },
+          { id: 'b', label: 'Hij ziet in het donker als een kat', correct: false },
+          { id: 'c', label: 'Hij ruikt de weg', correct: false },
+        ],
+        hint: 'Denk aan geluid dat terugkaatst.',
+        explanation:
+          'Dat heet echolocatie. Hij hoort aan de echo waar de muur en de muggen zitten.',
+      },
+      {
+        id: 'cy-dier-q5',
+        type: 'true-false',
+        prompt: 'Vleermuizen roepen zó hoog dat mensen het niet kunnen horen.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Jouw oren stoppen ergens rond de 20.000 hertz.',
+        explanation:
+          'Ze roepen tussen 40.000 en 100.000 hertz. Veel te hoog voor ons — daarom lijkt het alsof ze zwijgen.',
+      },
+      {
+        id: 'cy-dier-q6',
+        type: 'multiple-choice',
+        prompt: 'Hoeveel soorten vleermuizen leven er op Cyprus?',
+        answers: [
+          { id: 'a', label: '19', correct: true },
+          { id: 'b', label: '2', correct: false },
+          { id: 'c', label: '150', correct: false },
+        ],
+        hint: 'Het is een getal tussen 10 en 20.',
+        explanation:
+          'Er leven 19 soorten op Cyprus, waaronder de Egyptische vruchtenvleermuis.',
+      },
+    ],
+  },
+
+  /* -------- Cyprus: het zoutmeer, de flamingo’s en het zout --------- */
+  {
+    id: 'quiz-cyprus-zoutmeer',
+    world: 'cyprus',
+    title: 'Het zoutmeer en de flamingo’s',
+    intro: 'Waarom is het meer wit in de zomer, en waarom zijn flamingo’s roze?',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'cy-zout-q1',
+        type: 'answer-door',
+        prompt: 'Waarom zijn flamingo’s roze?',
+        answers: [
+          { id: 'a', label: 'Door de roze kreeftjes die ze eten', correct: true },
+          { id: 'b', label: 'Ze worden roze geboren', correct: false },
+          { id: 'c', label: 'Van de zon', correct: false },
+        ],
+        hint: 'Het zit in hun eten.',
+        explanation:
+          'Ze eten miljarden pekelkreeftjes (Artemia salina). Daar zit dezelfde oranjerode kleurstof in als in wortels.',
+      },
+      {
+        id: 'cy-zout-q2',
+        type: 'multiple-choice',
+        prompt: 'Welke kleur heeft een pasgeboren flamingo?',
+        answers: [
+          { id: 'a', label: 'Grijswit', correct: true },
+          { id: 'b', label: 'Felroze', correct: false },
+          { id: 'c', label: 'Zwart', correct: false },
+        ],
+        hint: 'De roze kleur moet hij nog "opeten".',
+        explanation:
+          'Jonge flamingo’s zijn grijswit. Pas na maanden eten worden ze roze.',
+      },
+      {
+        id: 'cy-zout-q3',
+        type: 'multiple-choice',
+        prompt: 'Waarom is het zoutmeer in de zomer droog en wit?',
+        answers: [
+          { id: 'a', label: 'Het water verdampt en het zout blijft achter', correct: true },
+          { id: 'b', label: 'Iemand pompt het leeg', correct: false },
+          { id: 'c', label: 'Het zakt in de grond weg', correct: false },
+        ],
+        hint: 'Water kan de lucht in, zout niet.',
+        explanation:
+          'De zon verdampt het water. Alleen waterdamp gaat omhoog; het zout blijft liggen als een witte korst.',
+      },
+      {
+        id: 'cy-zout-q4',
+        type: 'multiple-choice',
+        prompt: 'Hoe komt het zout eigenlijk in dat meer?',
+        answers: [
+          { id: 'a', label: 'Zeewater sijpelt in de winter door de grond naar binnen', correct: true },
+          { id: 'b', label: 'Mensen strooien het erin', correct: false },
+          { id: 'c', label: 'Het regent zout', correct: false },
+        ],
+        hint: 'De zee ligt vlakbij en de grond laat water door.',
+        explanation:
+          'In de winter sijpelt zeewater door de poreuze grond het meer in. Verdampt het water, dan blijft het zout er voorgoed.',
+      },
+    ],
+  },
+
+  /* ----------- Cyprus: eb en vloed, uitgelegd door Peter ------------ */
+  {
+    id: 'quiz-cyprus-getijden',
+    world: 'cyprus',
+    title: 'Eb en vloed',
+    intro: 'Waarom is er op Cyprus bijna geen verschil tussen eb en vloed?',
+    reward: { xp: 140, coins: 60 },
+    questions: [
+      {
+        id: 'cy-get-q1',
+        type: 'answer-door',
+        prompt: 'Wat zorgt op aarde voor eb en vloed?',
+        answers: [
+          { id: 'a', label: 'De aantrekkingskracht van de maan', correct: true },
+          { id: 'b', label: 'De wind', correct: false },
+          { id: 'c', label: 'Vissen die het water wegduwen', correct: false },
+        ],
+        hint: 'Kijk ’s nachts eens omhoog.',
+        explanation:
+          'De maan trekt aan het water en maakt zo een bult. De zon helpt een beetje mee.',
+      },
+      {
+        id: 'cy-get-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe vaak is het per dag hoogwater?',
+        answers: [
+          { id: 'a', label: 'Twee keer, ongeveer om de zes uur wisselt het', correct: true },
+          { id: 'b', label: 'Eén keer', correct: false },
+          { id: 'c', label: 'Vier keer', correct: false },
+        ],
+        hint: 'Twee keer hoog en twee keer laag per etmaal.',
+        explanation:
+          'Per dag heb je twee keer hoogwater en twee keer laagwater, ongeveer om de zes uur.',
+      },
+      {
+        id: 'cy-get-q3',
+        type: 'multiple-choice',
+        prompt: 'In België is het verschil tussen eb en vloed 4 meter, op Cyprus maar 30 cm. Hoe kan dat?',
+        answers: [
+          {
+            id: 'a',
+            label: 'De Middellandse Zee is bijna afgesloten, de vloedgolf kan er nauwelijks in',
+            correct: true,
+          },
+          { id: 'b', label: 'De maan schijnt daar niet', correct: false },
+          { id: 'c', label: 'Het water is er zouter', correct: false },
+        ],
+        hint: 'Denk aan de smalle doorgang bij Gibraltar.',
+        explanation:
+          'De Straat van Gibraltar is maar 14 km breed. Daardoor komt de grote vloedgolf van de Atlantische Oceaan er nauwelijks doorheen.',
+      },
+      {
+        id: 'cy-get-q4',
+        type: 'multiple-choice',
+        prompt: 'Wanneer is er springtij (extra hoog en extra laag water)?',
+        answers: [
+          { id: 'a', label: 'Als maan, aarde en zon op één lijn staan', correct: true },
+          { id: 'b', label: 'Als het hard waait', correct: false },
+          { id: 'c', label: 'In de lente', correct: false },
+        ],
+        hint: 'Dan trekken twee hemellichamen samen aan hetzelfde water.',
+        explanation:
+          'Bij volle en nieuwe maan staan zon, aarde en maan op één lijn. Hun aantrekkingskracht telt op — als een booster.',
+      },
+      {
+        id: 'cy-get-q5',
+        type: 'multiple-choice',
+        prompt: 'Wat is het diepste punt van de Middellandse Zee?',
+        answers: [
+          { id: 'a', label: 'De Calypsodiepte, meer dan 5.000 meter diep', correct: true },
+          { id: 'b', label: 'De haven van Larnaca, 30 meter', correct: false },
+          { id: 'c', label: 'De Blue Lagoon, 200 meter', correct: false },
+        ],
+        hint: 'Meer dan vijf kilometer recht naar beneden.',
+        explanation:
+          'De Calypsodiepte bij Griekenland is ruim 5.000 meter diep. Daar zou de Mount Everest bijna in passen.',
+      },
+    ],
+  },
+
+  /* ----------- Cyprus: de zon, de aarde en de bergen ---------------- */
+  {
+    id: 'quiz-cyprus-zon',
+    world: 'cyprus',
+    title: 'De zon en de aarde',
+    intro: 'Waarom komt de zon op waar hij opkomt, en waarom is het in Aalst later donker?',
+    reward: { xp: 130, coins: 55 },
+    questions: [
+      {
+        id: 'cy-zon-q1',
+        type: 'answer-door',
+        prompt: 'Aan welke kant komt de zon op?',
+        answers: [
+          { id: 'a', label: 'In het oosten', correct: true },
+          { id: 'b', label: 'In het westen', correct: false },
+          { id: 'c', label: 'In het noorden', correct: false },
+        ],
+        hint: 'De tegenovergestelde kant van waar hij ondergaat.',
+        explanation: 'De zon komt op in het oosten en gaat onder in het westen.',
+      },
+      {
+        id: 'cy-zon-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarom lijkt het alsof de zon over de hemel beweegt?',
+        answers: [
+          { id: 'a', label: 'Omdat de aarde draait, van west naar oost', correct: true },
+          { id: 'b', label: 'Omdat de zon om de aarde vliegt', correct: false },
+          { id: 'c', label: 'Omdat de wolken bewegen', correct: false },
+        ],
+        hint: 'Niet de zon beweegt, maar iets waar jij op staat.',
+        explanation:
+          'De aarde draait van west naar oost. Daardoor zie jij de zon de andere kant op schuiven.',
+      },
+      {
+        id: 'cy-zon-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoe laat is het op Cyprus als het in Aalst 15 uur is?',
+        answers: [
+          { id: 'a', label: '16 uur, Cyprus loopt een uur voor', correct: true },
+          { id: 'b', label: '14 uur, Cyprus loopt een uur achter', correct: false },
+          { id: 'c', label: 'Ook 15 uur', correct: false },
+        ],
+        hint: 'Cyprus ligt verder naar het oosten, waar de zon eerder opkomt.',
+        explanation:
+          'Cyprus ligt oostelijker en loopt een uur voor op België.',
+      },
+      {
+        id: 'cy-zon-q4',
+        type: 'multiple-choice',
+        prompt: 'In de zomer is het in België ’s avonds véél langer licht dan op Cyprus. Waarom?',
+        answers: [
+          { id: 'a', label: 'België ligt noordelijker, daar zijn de zomerdagen langer', correct: true },
+          { id: 'b', label: 'Op Cyprus staan de bergen in de weg', correct: false },
+          { id: 'c', label: 'Op Cyprus draait de aarde sneller', correct: false },
+        ],
+        hint: 'Het heeft met hoe ver noordelijk je zit te maken.',
+        explanation:
+          'Op Cyprus gaat de zon rond 19.48 u onder, in België pas rond 21.28 u. Hoe noordelijker, hoe langer de zomeravond.',
+      },
+      {
+        id: 'cy-zon-q5',
+        type: 'multiple-choice',
+        prompt: 'Hoe heet de hoogste berg van Cyprus, in het Troodosgebergte?',
+        answers: [
+          { id: 'a', label: 'De Olympus, 1.952 meter hoog', correct: true },
+          { id: 'b', label: 'De Mount Everest', correct: false },
+          { id: 'c', label: 'De Etna', correct: false },
+        ],
+        hint: 'Hij heeft dezelfde naam als de berg van de Griekse goden.',
+        explanation:
+          'De Olympus in het Troodosgebergte is 1.952 meter hoog. Tegen die bergen regent het: de wolken moeten omhoog en laten hun water vallen.',
       },
     ],
   },
@@ -842,6 +1214,43 @@ export const QUIZZES: readonly QuizDef[] = [
         hint: 'Het is het langste antwoord — en het Grieks en Kroatisch vallen af.',
         explanation:
           'Teşekkür ederim betekent dank je wel. Korter mag ook: "teşekkürler".',
+      },
+      {
+        id: 'tr-taal-q2b',
+        type: 'multiple-choice',
+        prompt: 'Wat betekent "günaydın"?',
+        answers: [
+          { id: 'a', label: 'Goedemorgen', correct: true },
+          { id: 'b', label: 'Goedenacht', correct: false },
+          { id: 'c', label: 'Eet smakelijk', correct: false },
+        ],
+        hint: 'Het Turkse woord voor wat in het Grieks "kalimera" is.',
+        explanation: 'Günaydın betekent goedemorgen.',
+      },
+      {
+        id: 'tr-taal-q2c',
+        type: 'multiple-choice',
+        prompt: 'Je hebt dorst. Wat vraag je in Turkije?',
+        answers: [
+          { id: 'a', label: 'Çay', correct: true },
+          { id: 'b', label: 'Dur', correct: false },
+          { id: 'c', label: 'Eczane', correct: false },
+        ],
+        hint: 'Het klinkt als "tsjai" en je drinkt het uit een klein glaasje.',
+        explanation:
+          'Çay is thee. "Dur" betekent stop, en "eczane" is de apotheek — handig om te weten!',
+      },
+      {
+        id: 'tr-taal-q2d',
+        type: 'multiple-choice',
+        prompt: 'Op een bord staat "DUR". Wat moet je doen?',
+        answers: [
+          { id: 'a', label: 'Stoppen', correct: true },
+          { id: 'b', label: 'Doorlopen', correct: false },
+          { id: 'c', label: 'Betalen', correct: false },
+        ],
+        hint: 'Het staat op verkeersborden, waar bij ons STOP staat.',
+        explanation: 'Dur betekent stop. Handig als je oversteekt!',
       },
       {
         id: 'tr-taal-q3',

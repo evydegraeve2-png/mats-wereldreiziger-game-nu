@@ -74,6 +74,20 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-kakkerlak',
+    world: 'cyprus',
+    title: 'Kakkerlakkenbadge',
+    description: 'Voor wie durfde te kijken in plaats van te gillen. 300 miljoen jaar respect.',
+    color: '#6b4a2a',
+  },
+  {
+    id: 'souvenir-cyprus-zoutkristal',
+    world: 'cyprus',
+    title: 'Zoutkristal',
+    description: 'Van de witte korst op het drooggevallen zoutmeer van Larnaca.',
+    color: '#f2f2f2',
+  },
+  {
     id: 'souvenir-cyprus-alfabet',
     world: 'cyprus',
     title: 'Grieks naamkaartje',

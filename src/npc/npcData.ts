@@ -22,13 +22,29 @@ export const NPCS: readonly NpcDef[] = [
           { label: 'Wat moet ik hier doen?', action: { type: 'goto', node: 'mission' } },
           { label: 'Heb je een tip?', action: { type: 'goto', node: 'tip' } },
           { label: 'Stel me de quiz!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-1' } },
-          { label: 'Leer me Grieks!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-grieks' } },
-          {
-            label: 'Vertel over de schildpadden',
-            action: { type: 'start-quiz', quizId: 'quiz-cyprus-schildpadden' },
-          },
+          { label: 'Leer me iets over Cyprus', action: { type: 'goto', node: 'leren' } },
           { label: 'Laat je vlog zien', action: { type: 'show-media', mediaId: 'vlog-cyprus-intro' } },
           { label: 'Doei!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'leren',
+        text: 'Waar wil je meer over weten? Ik heb hier mijn hele leven gewoond, dus vraag maar raak.',
+        choices: [
+          { label: 'Leer me Grieks!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-grieks' } },
+          {
+            label: 'De zeeschildpadden',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-schildpadden' },
+          },
+          {
+            label: 'Kakkerlakken en vleermuizen',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-dieren' },
+          },
+          {
+            label: 'Het zoutmeer en de flamingo’s',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-zoutmeer' },
+          },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
         ],
       },
       {
@@ -139,12 +155,28 @@ export const NPCS: readonly NpcDef[] = [
           { label: 'Hoe heb je dat gemaakt?', action: { type: 'goto', node: 'app' } },
           { label: 'Wat is AI eigenlijk?', action: { type: 'goto', node: 'ai' } },
           { label: 'Waarom heet je Snottertje?', action: { type: 'goto', node: 'naam' } },
+          { label: 'Leg me iets wetenschappelijks uit', action: { type: 'goto', node: 'wetenschap' } },
+          { label: 'Geef me je moeilijkste quiz!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-2' } },
+          { label: 'Tot later!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'wetenschap',
+        text: 'Oei, nu vraag je er wat. Kies maar, ik kan hier úren over doorgaan.',
+        choices: [
           {
             label: 'Wat is een zwart gat?',
             action: { type: 'start-quiz', quizId: 'quiz-peter-wetenschap' },
           },
-          { label: 'Geef me je moeilijkste quiz!', action: { type: 'start-quiz', quizId: 'quiz-cyprus-2' } },
-          { label: 'Tot later!', action: { type: 'close' } },
+          {
+            label: 'Waarom is er hier bijna geen eb en vloed?',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-getijden' },
+          },
+          {
+            label: 'Waarom is het in Aalst langer licht?',
+            action: { type: 'start-quiz', quizId: 'quiz-cyprus-zon' },
+          },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
         ],
       },
       {
