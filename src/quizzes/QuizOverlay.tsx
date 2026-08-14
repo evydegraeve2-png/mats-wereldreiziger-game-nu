@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/Button';
 import { getQuiz } from '@/quizzes/quizData';
+import { shuffleAnswers } from '@/quizzes/shuffle';
 import { useUiStore } from '@/state/useUiStore';
 import { useProgressStore } from '@/state/useProgressStore';
 import { audio } from '@/game/engine/audio';
@@ -28,6 +29,11 @@ export function QuizOverlay({ quizId, afterMediaId }: { quizId: string; afterMed
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [done, setDone] = useState(false);
 
+  const question = quiz?.questions[index];
+  // Husselen zodra er een andere vraag in beeld komt. Zonder dit staat het
+  // juiste antwoord bijna altijd bovenaan en raadt een kind het zo.
+  const answers = useMemo(() => (question ? shuffleAnswers(question.answers) : []), [question]);
+
   if (!quiz) {
     return (
       <div className="overlay">
@@ -42,7 +48,6 @@ export function QuizOverlay({ quizId, afterMediaId }: { quizId: string; afterMed
     );
   }
 
-  const question = quiz.questions[index];
   const total = quiz.questions.length;
 
   const finish = () => {
@@ -128,7 +133,7 @@ export function QuizOverlay({ quizId, afterMediaId }: { quizId: string; afterMed
         )}
 
         <div className="stack" style={{ marginTop: '1rem' }}>
-          {question.answers.map((answer) => {
+          {answers.map((answer) => {
             const chosen = selected === answer.id;
             const variant = !answered
               ? 'secondary'
