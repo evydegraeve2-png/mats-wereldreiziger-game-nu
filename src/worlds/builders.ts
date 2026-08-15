@@ -352,20 +352,23 @@ export function lasersFor(
   stretch: readonly PlatformDef[],
   opts: { readonly every?: number; readonly drop?: number; readonly color?: string } = {},
 ): PlatformDef[] {
-  const { every = 3, drop = 2.2, color = '#ff2d55' } = opts;
+  const { every = 2, drop = 1.0, color = '#ff2d55' } = opts;
   const out: PlatformDef[] = [];
   for (let i = 0; i < stretch.length - 1; i += 1) {
     if (i % every !== every - 1) continue;
     const a = stretch[i].position;
     const b = stretch[i + 1].position;
-    out.push(
-      laser(
-        `${stretch[i].id}-laser`,
-        [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - drop, (a[2] + b[2]) / 2],
-        [9, 0.22, 0.22],
-        color,
-      ),
-    );
+    const mz = (a[2] + b[2]) / 2;
+    const my = Math.min(a[1], b[1]) - drop;
+
+    // Dwarsstraal in het gat: die zie je vanaf de rand liggen, en hij
+    // raakt je zodra je te kort springt.
+    out.push(laser(`${stretch[i].id}-laser`, [(a[0] + b[0]) / 2, my, mz], [9, 0.22, 0.22], color));
+
+    // Twee rechtopstaande straalpalen naast het pad. Puur om te zien: ze
+    // maken meteen duidelijk dat hier iets gevaarlijks hangt.
+    out.push(laser(`${stretch[i].id}-laser-l`, [-4.6, my + 1.4, mz], [0.22, 3, 0.22], color));
+    out.push(laser(`${stretch[i].id}-laser-r`, [4.6, my + 1.4, mz], [0.22, 3, 0.22], color));
   }
   return out;
 }

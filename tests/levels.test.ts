@@ -138,19 +138,37 @@ describe('werelddefinities', () => {
   );
 
   it.each(WORLDS.map((w) => [w.id, w] as const))(
-    '%s: elke laser hangt onder de platformen ernaast',
+    '%s: je kunt geen laser raken terwijl je gewoon op de route staat',
     (_id, world) => {
+      // Dit is de eigenschap die telt. Lasers mogen overal hangen - onder
+      // het pad, ernaast, als paal omhoog - zolang ze maar niet in de ruimte
+      // zitten waar de speler staat als hij netjes over de route loopt.
+      const PLAYER_HEIGHT = 2;
       const byId = new Map(world.platforms.map((p) => [p.id, p]));
-      const routeTops = world.route
+      const routePlatforms = world.route
         .map((id) => byId.get(id))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p))
-        .map((p) => p.position[1] + p.size[1] / 2);
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
       for (const laser of world.platforms.filter((p) => p.kind === 'hazard')) {
-        const top = laser.position[1] + laser.size[1] / 2;
-        // Er moet minstens één routeplatform boven de laser liggen, anders
-        // hangt hij ergens in het luchtledige.
-        expect(routeTops.some((t) => t > top + 0.5), laser.id).toBe(true);
+        const lx = [laser.position[0] - laser.size[0] / 2, laser.position[0] + laser.size[0] / 2];
+        const lz = [laser.position[2] - laser.size[2] / 2, laser.position[2] + laser.size[2] / 2];
+        const ly = [laser.position[1] - laser.size[1] / 2, laser.position[1] + laser.size[1] / 2];
+
+        for (const p of routePlatforms) {
+          const px = [p.position[0] - p.size[0] / 2, p.position[0] + p.size[0] / 2];
+          const pz = [p.position[2] - p.size[2] / 2, p.position[2] + p.size[2] / 2];
+          const top = p.position[1] + p.size[1] / 2;
+
+          const overlapt =
+            lx[0] < px[1] &&
+            lx[1] > px[0] &&
+            lz[0] < pz[1] &&
+            lz[1] > pz[0] &&
+            ly[0] < top + PLAYER_HEIGHT &&
+            ly[1] > top;
+
+          expect(overlapt, `${laser.id} staat bovenop routeplatform ${p.id}`).toBe(false);
+        }
       }
     },
   );

@@ -30,7 +30,10 @@ function useClouds(world: WorldDefinition) {
     const zFrom = Math.min(...zs) - 40;
     const zTo = Math.max(...zs) + 40;
     const ys = world.platforms.map((p) => p.position[1]);
-    const yBase = Math.max(...ys) + 18;
+    // Laag genoeg om ze echt te zien terwijl je speelt. Stonden ze eerst
+    // op +18, dan hingen ze zo hoog dat je ze alleen zag als je de camera
+    // helemaal omhoog draaide.
+    const yBase = Math.max(...ys) + 6;
 
     let seed = 7919 + world.id.length * 31;
     const rand = () => {
@@ -39,10 +42,10 @@ function useClouds(world: WorldDefinition) {
     };
 
     const clusters: { key: string; parts: [number, number, number, number, number][] }[] = [];
-    const count = Math.max(10, Math.round((zTo - zFrom) / 40));
+    const count = Math.max(18, Math.round((zTo - zFrom) / 22));
     for (let i = 0; i < count; i += 1) {
-      const cx = (rand() - 0.5) * 130;
-      const cy = yBase + rand() * 26;
+      const cx = (rand() - 0.5) * 90;
+      const cy = yBase + rand() * 14;
       const cz = zFrom + ((zTo - zFrom) * i) / count + rand() * 20;
       const scale = 0.8 + rand() * 1.6;
       const parts: [number, number, number, number, number][] = [

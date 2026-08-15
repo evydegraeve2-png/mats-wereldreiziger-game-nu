@@ -203,6 +203,12 @@ const platforms: PlatformDef[] = [
   sideWall('cy-wall-3', [-6, atStage(stretchNicosia, 8)[1] + 2, atStage(stretchNicosia, 8)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
   sideWall('cy-wall-4', [6, atStage(stretchNicosia, 13)[1] + 2, atStage(stretchNicosia, 13)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
 
+  // Eerste klimroute meteen aan het begin van de pier, zodat je er niet
+  // omheen kunt: hier leer je dat de springknop ook klimmen is.
+  staticPlatform('cy-ladder-foot-0', [5.6, atStage(stretchLarnaca, 1)[1], atStage(stretchLarnaca, 1)[2]], [3.6, 0.8, 3.6], DECK, DECK_ACCENT),
+  ...ladder('cy-ladder-0', [5.6, atStage(stretchLarnaca, 1)[1] + 0.4, atStage(stretchLarnaca, 1)[2]], 5, DECK_ACCENT),
+  staticPlatform('cy-ledge-0', [5.6, atStage(stretchLarnaca, 1)[1] + 5.7, atStage(stretchLarnaca, 1)[2]], [3.2, 0.6, 3.2], DECK, SUN),
+
   // Klimroutes naast het pad. Elke ladder heeft een voetstuk dat aansluit
   // op de route, zodat je hem kunt bereiken én er veilig weer af zakt.
   staticPlatform('cy-ladder-foot-1', [5.6, atStage(stretchLarnaca, 8)[1], atStage(stretchLarnaca, 8)[2]], [3.6, 0.8, 3.6], DECK, DECK_ACCENT),
@@ -317,6 +323,7 @@ const collectibles: CollectibleDef[] = [
   ...coinLine('cy-coin-g', [-4, finish.y + 1.5, finish.z - 2], [4, finish.y + 1.5, finish.z - 2], 4, 2),
 
   // Boven aan de ladders.
+  collectible('cy-ladder-coin-0', 'coin', [5.6, atStage(stretchLarnaca, 1)[1] + 6.6, atStage(stretchLarnaca, 1)[2]], 8),
   collectible('cy-ladder-coin-1', 'coin', [5.6, atStage(stretchLarnaca, 8)[1] + 7.6, atStage(stretchLarnaca, 8)[2]], 8),
   collectible('cy-ladder-coin-2', 'coin', [-5.6, atStage(stretchNicosia, 11)[1] + 7.6, atStage(stretchNicosia, 11)[2]], 8),
 

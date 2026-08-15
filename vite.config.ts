@@ -16,8 +16,19 @@ import { PWA_MANIFEST } from './src/app/pwaManifest';
  */
 const base = process.env.BASE_PATH ?? '/';
 
+/**
+ * Bouwstempel. Staat in het instellingenscherm, zodat je altijd kunt zien
+ * WELKE versie er op een toestel draait. Zonder dit is "ik zie de nieuwe
+ * dingen niet" niet te onderscheiden van "de oude versie staat nog in het
+ * geheugen van de browser".
+ */
+const buildId = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
 export default defineConfig({
   base,
+  define: {
+    __BUILD_ID__: JSON.stringify(buildId),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

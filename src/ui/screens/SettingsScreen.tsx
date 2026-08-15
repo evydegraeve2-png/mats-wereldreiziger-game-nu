@@ -253,6 +253,13 @@ export function SettingsScreen() {
           </div>
         </Overlay>
       )}
+
+      {/* Versie van deze installatie. Handig als "ik zie de nieuwe dingen
+          niet" onderzocht moet worden: dan weet je meteen of het toestel
+          nog een oude versie in het geheugen heeft. */}
+      <p className="muted" style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+        Versie {__BUILD_ID__}
+      </p>
     </div>
   );
 }
