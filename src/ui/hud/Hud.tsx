@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { WorldDefinition } from '@/data/types';
 import { useProgressStore } from '@/state/useProgressStore';
 import { useSessionStore } from '@/state/useSessionStore';
+import { useSettingsStore } from '@/state/useSettingsStore';
 import { countCollected, countTotal, missionsForWorld } from '@/missions/missionEngine';
 import { levelProgress } from '@/state/progressModel';
 import styles from './Hud.module.css';
@@ -23,7 +24,31 @@ export function Hud({ world }: { world: WorldDefinition }) {
   const prompt = useSessionStore((s) => s.prompt);
   const falls = useSessionStore((s) => s.falls);
   const respawn = useSessionStore((s) => s.respawnPoint);
+  const setRespawnPoint = useSessionStore((s) => s.setRespawnPoint);
+  const requestRespawn = useSessionStore((s) => s.requestRespawn);
+  const setCheckpoint = useProgressStore((s) => s.setCheckpoint);
+  const shiftLock = useSettingsStore((s) => s.shiftLock);
+  const toggleSetting = useSettingsStore((s) => s.toggle);
   const level = levelProgress(progress.xp);
+
+  // Welke checkpoints heeft Mats al gehaald? Alleen daarheen mag je
+  // terugspringen; vooruitspringen naar iets wat je nog niet gehaald hebt
+  // zou het spel voor je uitspelen.
+  const worldState = progress.worlds[world.id];
+  const reached = worldState?.reached ?? [];
+  const stages = world.checkpoints.filter((c) => reached.includes(c.id));
+  const currentIndex = Math.max(
+    0,
+    stages.findIndex((c) => c.id === worldState?.checkpointId),
+  );
+
+  const goToStage = (index: number) => {
+    const target = stages[index];
+    if (!target) return;
+    setCheckpoint(world.id, target.id);
+    setRespawnPoint(target.position);
+    requestRespawn();
+  };
 
   // Hoe ver je in dit land bent. We meten aan je laatste checkpoint, want
   // dat is de voortgang die je ook echt niet meer kwijtraakt.
@@ -47,6 +72,37 @@ export function Hud({ world }: { world: WorldDefinition }) {
 
   return (
     <div className={styles.hud}>
+      {/* Levelbalk bovenaan: waar sta je, en spring terug naar een eerder
+          checkpoint. Vooruit kan alleen naar iets wat je al gehaald hebt. */}
+      {stages.length > 0 && (
+        <div className={styles.stageBar}>
+          <button
+            type="button"
+            className={styles.stageArrow}
+            onClick={() => goToStage(currentIndex - 1)}
+            disabled={currentIndex <= 0}
+            aria-label="Vorig checkpoint"
+          >
+            ◀
+          </button>
+          <span className={styles.stageLabel}>
+            {stages[currentIndex]?.label ?? 'Start'}
+            <small>
+              {currentIndex + 1} / {world.checkpoints.length}
+            </small>
+          </span>
+          <button
+            type="button"
+            className={styles.stageArrow}
+            onClick={() => goToStage(currentIndex + 1)}
+            disabled={currentIndex >= stages.length - 1}
+            aria-label="Volgend checkpoint"
+          >
+            ▶
+          </button>
+        </div>
+      )}
+
       <div className={styles.topLeft}>
         <div className={styles.chips}>
           <span className={styles.chip}>
@@ -58,6 +114,16 @@ export function Hud({ world }: { world: WorldDefinition }) {
           </span>
           <span className={styles.chip}>⬆️ {level.level}</span>
           {falls > 0 && <span className={styles.chip}>💧 {falls}</span>}
+          <button
+            type="button"
+            className={styles.lockChip}
+            data-on={shiftLock}
+            onClick={() => toggleSetting('shiftLock')}
+            aria-pressed={shiftLock}
+            title="Shift lock: Mats kijkt met de camera mee, zodat zijwaarts lopen preciezer wordt."
+          >
+            {shiftLock ? '🔒' : '🔓'} Shift lock
+          </button>
         </div>
 
         {activeMission && (

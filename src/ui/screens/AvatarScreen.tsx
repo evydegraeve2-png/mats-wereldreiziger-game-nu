@@ -5,7 +5,11 @@ import { useUiStore } from '@/state/useUiStore';
 import { useProgressStore } from '@/state/useProgressStore';
 import {
   ACCESSORY_OPTIONS,
+  accessoryUnlocked,
   BACKPACK_COLORS,
+  headwearUnlocked,
+  LOCKED_ACCESSORIES,
+  LOCKED_HEADWEAR,
   DEFAULT_AVATAR,
   HEADWEAR_COLORS,
   HEADWEAR_OPTIONS,
@@ -31,6 +35,8 @@ export function AvatarScreen() {
   const goTo = useUiStore((s) => s.goTo);
   const avatar = useProgressStore((s) => s.avatar);
   const setAvatar = useProgressStore((s) => s.setAvatar);
+  const unlockedOutfits = useProgressStore((s) => s.outfits);
+  const unlockedAccessories = useProgressStore((s) => s.accessories);
   const [photoAvailable, setPhotoAvailable] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -92,19 +98,35 @@ export function AvatarScreen() {
         <div className="field">
           <label>Hoofddeksel</label>
           <div className="choice-row">
-            {HEADWEAR_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className="choice"
-                data-selected={avatar.headwear === option.id}
-                onClick={() => update('headwear', option.id)}
-              >
-                {option.id === 'cap' ? '🧢 ' : option.id === 'ranger-hat' ? '🤠 ' : '🙂 '}
-                {option.label}
-              </button>
-            ))}
+            {HEADWEAR_OPTIONS.map((option) => {
+              const open = headwearUnlocked(option.id, unlockedOutfits);
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className="choice"
+                  data-selected={avatar.headwear === option.id}
+                  disabled={!open}
+                  title={open ? option.description : LOCKED_HEADWEAR[option.id]}
+                  onClick={() => open && update('headwear', option.id)}
+                >
+                  {!open
+                    ? '🔒 '
+                    : option.id === 'cap'
+                      ? '🧢 '
+                      : option.id === 'ranger-hat'
+                        ? '🤠 '
+                        : '🙂 '}
+                  {option.label}
+                </button>
+              );
+            })}
           </div>
+          {!headwearUnlocked(avatar.headwear, unlockedOutfits) && (
+            <p className="muted" style={{ marginTop: '0.4rem' }}>
+              🔒 {LOCKED_HEADWEAR[avatar.headwear]}
+            </p>
+          )}
         </div>
 
         {avatar.headwear !== 'none' && (
@@ -150,21 +172,33 @@ export function AvatarScreen() {
         <div className="field">
           <label>Accessoire</label>
           <div className="choice-row">
-            {ACCESSORY_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className="choice"
-                data-selected={avatar.accessory === option.id}
-                onClick={() => update('accessory', option.id)}
-              >
-                {option.label}
-              </button>
-            ))}
+            {ACCESSORY_OPTIONS.map((option) => {
+              const open = accessoryUnlocked(option.id, unlockedAccessories);
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className="choice"
+                  data-selected={avatar.accessory === option.id}
+                  disabled={!open}
+                  title={open ? option.description : LOCKED_ACCESSORIES[option.id]}
+                  onClick={() => open && update('accessory', option.id)}
+                >
+                  {open ? option.label : `🔒 ${option.label}`}
+                </button>
+              );
+            })}
           </div>
           <p className="muted" style={{ marginTop: '0.4rem' }}>
-            {ACCESSORY_OPTIONS.find((o) => o.id === avatar.accessory)?.description}
+            {accessoryUnlocked(avatar.accessory, unlockedAccessories)
+              ? ACCESSORY_OPTIONS.find((o) => o.id === avatar.accessory)?.description
+              : LOCKED_ACCESSORIES[avatar.accessory]}
           </p>
+          {ACCESSORY_OPTIONS.some((o) => !accessoryUnlocked(o.id, unlockedAccessories)) && (
+            <p className="muted" style={{ marginTop: '0.2rem' }}>
+              🔒 Wat op slot staat, verdien je met een missie.
+            </p>
+          )}
         </div>
 
         {/* Echte foto van Mats */}

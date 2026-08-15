@@ -99,6 +99,33 @@ export const ACCESSORY_OPTIONS: readonly ChoiceOption<AvatarConfig['accessory']>
   { id: 'scarf', label: 'Sjaal', description: 'Wappert in de wind.' },
 ];
 
+/**
+ * Kleding die je eerst moet verdienen.
+ *
+ * Wat er niet in deze lijsten staat, kun je vanaf het begin kiezen: er moet
+ * altijd íets zijn om mee te spelen. De rest verdien je met een missie, en
+ * blijft tot die tijd op slot staan in het avatarscherm.
+ */
+export const LOCKED_HEADWEAR: Readonly<Record<string, string>> = {
+  'ranger-hat': 'Speel Cyprus uit',
+};
+
+export const LOCKED_ACCESSORIES: Readonly<Record<string, string>> = {
+  binoculars: 'Verzamel alle tien de sterren in Cyprus',
+  compass: 'Speel België uit',
+  scarf: 'Speel Kroatië uit',
+};
+
+/** Mag Mats dit hoofddeksel al kiezen? */
+export function headwearUnlocked(id: string, unlocked: readonly string[]): boolean {
+  return !(id in LOCKED_HEADWEAR) || unlocked.includes(id);
+}
+
+/** Mag Mats dit accessoire al kiezen? */
+export function accessoryUnlocked(id: string, unlocked: readonly string[]): boolean {
+  return !(id in LOCKED_ACCESSORIES) || unlocked.includes(id);
+}
+
 /** Valideert en herstelt een (mogelijk oude) opgeslagen avatarconfiguratie. */
 export function normalizeAvatar(input: Partial<AvatarConfig> | null | undefined): AvatarConfig {
   if (!input) return DEFAULT_AVATAR;

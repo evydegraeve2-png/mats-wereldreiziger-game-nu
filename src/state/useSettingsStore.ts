@@ -19,6 +19,7 @@ export function defaultSettings(): SettingsState {
     showTouchControls: 'auto',
     cameraSensitivity: 1,
     invertCameraX: false,
+    shiftLock: false,
   };
 }
 
@@ -49,6 +50,7 @@ function loadSettings(): SettingsState {
         : base.cameraSensitivity,
     invertCameraX:
       typeof saved.invertCameraX === 'boolean' ? saved.invertCameraX : base.invertCameraX,
+    shiftLock: typeof saved.shiftLock === 'boolean' ? saved.shiftLock : base.shiftLock,
   };
 }
 
@@ -60,7 +62,7 @@ function clamp01(value: unknown, fallback: number): number {
 
 interface SettingsStore extends SettingsState {
   set: <K extends keyof SettingsState>(key: K, value: SettingsState[K]) => void;
-  toggle: (key: 'muted' | 'reducedMotion' | 'reducedEffects' | 'largeText' | 'highContrast' | 'subtitles' | 'invertCameraX') => void;
+  toggle: (key: 'muted' | 'reducedMotion' | 'reducedEffects' | 'largeText' | 'highContrast' | 'subtitles' | 'invertCameraX' | 'shiftLock') => void;
   resetSettings: () => void;
 }
 

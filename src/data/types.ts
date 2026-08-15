@@ -479,6 +479,12 @@ export interface SettingsState {
   readonly showTouchControls: 'auto' | 'always' | 'never';
   readonly cameraSensitivity: number;
   readonly invertCameraX: boolean;
+  /**
+   * Shift lock: Mats kijkt altijd dezelfde kant op als de camera in plaats
+   * van de kant waar hij heen loopt. Maakt zijwaarts mikken veel precieser
+   * op smalle balken.
+   */
+  readonly shiftLock: boolean;
 }
 
 /* ------------------------------------------------------------------ *

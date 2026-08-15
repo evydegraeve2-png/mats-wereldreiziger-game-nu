@@ -67,6 +67,12 @@ export interface PlayerInput {
   moveZ: number;
   jumpPressed: boolean;
   jumpHeld: boolean;
+  /**
+   * Shift lock: als dit gezet is, kijkt de speler altijd deze kant op in
+   * plaats van de kant waar hij heen loopt. Zo kun je zijwaarts lopen
+   * zonder dat het model meedraait - veel preciezer op een smalle balk.
+   */
+  lockFacing?: number;
 }
 
 export interface StepEvents {
@@ -138,7 +144,9 @@ export function stepPlayer(
   state.vx = approach(state.vx, targetVx, accel * dt);
   state.vz = approach(state.vz, targetVz, accel * dt);
 
-  if (Math.abs(input.moveX) > 0.05 || Math.abs(input.moveZ) > 0.05) {
+  if (input.lockFacing !== undefined) {
+    state.facing = input.lockFacing;
+  } else if (Math.abs(input.moveX) > 0.05 || Math.abs(input.moveZ) > 0.05) {
     state.facing = Math.atan2(input.moveX, input.moveZ);
   }
 

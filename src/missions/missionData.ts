@@ -22,7 +22,7 @@ export const MISSIONS: readonly MissionDef[] = [
     description:
       'Verzamel tien wereldsterren: op de pier van Larnaca, over de Groene Lijn in Nicosia en op de kliffen van Paphos.',
     objective: { type: 'collect', target: 'star', amount: 10 },
-    reward: { xp: 180, coins: 60 },
+    reward: { xp: 180, coins: 60, accessory: 'binoculars' },
   },
   {
     id: 'cyprus-checkpoint',
@@ -56,6 +56,7 @@ export const MISSIONS: readonly MissionDef[] = [
       stamp: 'cyprus',
       unlockCountry: 'belgium',
       souvenir: 'souvenir-cyprus-shell',
+      outfit: 'ranger-hat',
     },
   },
   {
@@ -272,6 +273,7 @@ export const MISSIONS: readonly MissionDef[] = [
       stamp: 'belgium',
       unlockCountry: 'egypt',
       souvenir: 'souvenir-belgium-waffle',
+      accessory: 'compass',
     },
   },
 
@@ -401,6 +403,7 @@ export const MISSIONS: readonly MissionDef[] = [
       stamp: 'croatia',
       unlockCountry: 'turkey',
       souvenir: 'souvenir-croatia-stone',
+      accessory: 'scarf',
     },
   },
   {

@@ -83,6 +83,78 @@
   font-weight: 900;
 }
 
+/* Shift lock-knop tussen de chips. */
+.lockChip {
+  background: rgba(9, 32, 53, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: inherit;
+}
+
+.lockChip[data-on='true'] {
+  border-color: #ffd166;
+  color: #ffd166;
+}
+
+/* Levelbalk bovenaan met pijltjes naar eerdere checkpoints. */
+.stageBar {
+  position: absolute;
+  top: max(0.7rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(9, 32, 53, 0.82);
+  border: 2px solid rgba(255, 209, 102, 0.5);
+  border-radius: 999px;
+  padding: 0.3rem 0.5rem;
+  pointer-events: auto;
+  max-width: 86vw;
+}
+
+.stageArrow {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  border-radius: 999px;
+  width: 2.1rem;
+  height: 2.1rem;
+  cursor: pointer;
+}
+
+.stageArrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.stageLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  min-width: 8rem;
+  text-align: center;
+}
+
+.stageLabel small {
+  font-size: 0.72rem;
+  color: #ffd166;
+  font-weight: 700;
+}
+
 /* Voortgangsbalk onderaan: hoe ver ben je in dit land? */
 .progress {
   position: absolute;

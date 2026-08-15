@@ -57,6 +57,7 @@ export function GameScene({ world }: Props) {
   const reducedEffects = useSettingsStore((s) => s.reducedEffects);
   const quality = useSettingsStore((s) => s.quality);
   const cameraSensitivity = useSettingsStore((s) => s.cameraSensitivity);
+  const shiftLock = useSettingsStore((s) => s.shiftLock);
 
   const shadows = quality === 'standard' && !reducedEffects;
   const collectedSet = useMemo(() => new Set(collected), [collected]);
@@ -152,7 +153,15 @@ export function GameScene({ world }: Props) {
     const dir = inputToWorld(rig.current.yaw, input.moveX, input.moveY);
     const events = stepPlayer(
       player.current,
-      { moveX: dir.x, moveZ: dir.z, jumpPressed, jumpHeld: input.jumpHeld },
+      {
+        moveX: dir.x,
+        moveZ: dir.z,
+        jumpPressed,
+        jumpHeld: input.jumpHeld,
+        // Met shift lock kijkt Mats mee met de camera in plaats van met zijn
+        // looprichting. De camera kijkt langs -yaw, dus vandaar de +PI.
+        lockFacing: shiftLock ? rig.current.yaw + Math.PI : undefined,
+      },
       collision,
       dt,
       world.killY,
