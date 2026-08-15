@@ -11,6 +11,7 @@ import {
   obbyStretch,
   secretWall,
   sideWall,
+  spinningDisc,
   studsFor,
   prop,
   rotatingBar,
@@ -120,22 +121,52 @@ const [, paphosEndY, paphosEndZ] = endOf(stretchPaphos);
 
 const finish = { y: paphosEndY + 0.4, z: paphosEndZ + 6 };
 
-const platforms: PlatformDef[] = [
-  /* ---------------- 1. Larnaca: het strand en de pier ---------------- */
+/**
+ * De opening van het level.
+ *
+ * Dit stuk bepaalt wat een speler denkt dat het spel is. Het stond hier
+ * lang als een rij identieke bruine blokken, waardoor Mats terecht dacht
+ * dat er geen lasers, ladders of kleuren in zaten - die begonnen pas 85
+ * eenheden verderop. Nu zie je vanaf de eerste sprong waar het over gaat.
+ */
+const intro: PlatformDef[] = [
   staticPlatform('cy-step', [0, 0.2, 21], [8, 0.4, 3], DECK, DECK_ACCENT),
-  staticPlatform('cy-p1', [0, 0.6, 26], [8, 1, 7], DECK, DECK_ACCENT),
+  staticPlatform('cy-p1', [0, 0.6, 26], [8, 1, 7], SUN, DECK_ACCENT),
 
-  // Smaller dek, en het gat wordt groter dan in het begin.
-  staticPlatform('cy-p2', [0, 1.4, 33.5], [5, 1, 4], DECK, DECK_ACCENT),
+  // Meteen een wegvallende tegel, met rode rand, zodat je die leert kennen.
+  vanishingTile('cy-p1b', [0, 1.0, 31], [2.6, 0.6, 2.6], '#dcb887', 0.7, 2.5),
+
+  // Smaller dek in een andere kleur.
+  staticPlatform('cy-p2', [0, 1.4, 35], [5, 1, 4], '#e4572e', DECK_ACCENT),
 
   // Vlot dat over de volle breedte heen en weer vaart.
-  movingPlatform('cy-p3', [-4, 2.2, 39.5], [4, 2.2, 39.5], [3.5, 0.8, 3.5], SEA_BLUE, 5),
+  movingPlatform('cy-p3', [-4, 2.2, 40.5], [4, 2.2, 40.5], [3.5, 0.8, 3.5], SEA_BLUE, 5),
+
+  // Draaischijf, meteen in de opening.
+  spinningDisc('cy-p3b', [0, 2.6, 45.5], [4.6, 0.7, 4.6], '#f2c14e', 0.5),
 
   // Checkpointeiland (smal).
-  staticPlatform('cy-p4', [0, 3.0, 45], [4.5, 1, 4], DECK, DECK_ACCENT),
+  staticPlatform('cy-p4', [0, 3.0, 50], [4.5, 1, 4], DECK, DECK_ACCENT),
+
+  // Smal richeltje als opstapje. Een springplank stond hier eerst, maar
+  // die schoot je over de steiger heen: die is te smal om op te landen
+  // als je met volle vaart naar beneden komt.
+  staticPlatform('cy-p4b', [0, 3.2, 54.5], [2.8, 1, 3.4], '#e0a458', DECK_ACCENT),
 
   // Hele smalle steiger: recht lopen of je valt in zee.
-  bridge('cy-p5', [0, 3.4, 51], [1.6, 0.4, 8], DECK_ACCENT),
+  bridge('cy-p5', [0, 3.4, 59], [1.6, 0.4, 8], DECK_ACCENT),
+];
+
+const platforms: PlatformDef[] = [
+  /* ---------------- 1. Larnaca: het strand en de pier ---------------- */
+  ...intro,
+
+  // Lasers, noppen en een ladder al in de opening.
+  ...lasersFor(intro, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...studsFor(intro),
+  staticPlatform('cy-intro-ladder-foot', [5.6, 0.6, 26], [3.6, 0.8, 3.6], DECK, DECK_ACCENT),
+  ...ladder('cy-intro-ladder', [5.6, 1.0, 26], 5, DECK_ACCENT),
+  staticPlatform('cy-intro-ledge', [5.6, 6.3, 26], [3.2, 0.6, 3.2], DECK, SUN),
 
   // De lange pier over zee.
   ...stretchLarnaca,
@@ -228,12 +259,7 @@ const platforms: PlatformDef[] = [
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
 const route = [
-  'cy-step',
-  'cy-p1',
-  'cy-p2',
-  'cy-p3',
-  'cy-p4',
-  'cy-p5',
+  ...intro.map((p) => p.id),
   ...stretchLarnaca.map((p) => p.id),
   'cy-p6',
   'cy-p7',
@@ -293,7 +319,7 @@ const threeQuarter = Math.floor((STAGES * 3) / 4);
 const collectibles: CollectibleDef[] = [
   // Tien wereldsterren, verspreid over alle drie de hoofdstukken.
   collectible('cy-star-1', 'star', [0, 2.2, 26]),
-  collectible('cy-star-2', 'star', [0, 4.6, 45]),
+  collectible('cy-star-2', 'star', [0, 4.6, 50]),
   starAt('cy-star-3', stretchLarnaca, quarter),
   starAt('cy-star-4', stretchLarnaca, half),
   starAt('cy-star-5', stretchLarnaca, threeQuarter),
@@ -462,7 +488,7 @@ export const CYPRUS_WORLD: WorldDefinition = {
   props,
   collectibles,
   checkpoints: [
-    { id: 'cp-cyprus-1', position: [0, 3.5, 45], label: 'Strandvlag' },
+    { id: 'cp-cyprus-1', position: [0, 3.5, 50], label: 'Strandvlag' },
     stageCheckpoint('cp-cyprus-pier-1', stretchLarnaca, 5, 'Pier, eerste post'),
     stageCheckpoint('cp-cyprus-pier-2', stretchLarnaca, 10, 'Pier, halverwege'),
     stageCheckpoint('cp-cyprus-pier-3', stretchLarnaca, 15, 'Pier, laatste post'),
