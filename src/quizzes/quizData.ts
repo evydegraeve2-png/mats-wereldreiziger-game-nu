@@ -1462,6 +1462,467 @@ export const QUIZZES: readonly QuizDef[] = [
       },
     ],
   },
+
+  /* ===================== REKENEN (4de leerjaar) ===================== *
+   * Bewust met de reis als verhaaltje, zodat rekenen geen losse oefening
+   * is maar iets wat je onderweg nodig hebt.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'quiz-rekenen-cyprus',
+    world: 'cyprus',
+    title: 'Rekenen op reis',
+    intro: 'Nikos heeft rekenwerk voor je. Pak er desnoods papier bij!',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'rk-cy-q1',
+        type: 'multiple-choice',
+        prompt: 'Een pizza heeft 8 stukken. Jij eet er 3. Hoeveel blijven er over voor mama en papa?',
+        answers: [
+          { id: 'a', label: '5', correct: true },
+          { id: 'b', label: '4', correct: false },
+          { id: 'c', label: '11', correct: false },
+        ],
+        hint: '8 min 3.',
+        explanation: '8 − 3 = 5 stukken over.',
+      },
+      {
+        id: 'rk-cy-q2',
+        type: 'multiple-choice',
+        prompt: 'Je loopt 250 meter de zee in bij NUSA Beach, en weer terug. Hoeveel meter is dat samen?',
+        answers: [
+          { id: 'a', label: '500 m', correct: true },
+          { id: 'b', label: '250 m', correct: false },
+          { id: 'c', label: '2.500 m', correct: false },
+        ],
+        hint: 'Heen én terug, dus twee keer.',
+        explanation: '250 × 2 = 500 meter. Dat is een halve kilometer!',
+      },
+      {
+        id: 'rk-cy-q3',
+        type: 'multiple-choice',
+        prompt: 'Een ijsje kost € 3. Jullie kopen er 4. Je betaalt met € 20. Hoeveel krijg je terug?',
+        answers: [
+          { id: 'a', label: '€ 8', correct: true },
+          { id: 'b', label: '€ 12', correct: false },
+          { id: 'c', label: '€ 7', correct: false },
+        ],
+        hint: 'Reken eerst uit wat 4 ijsjes kosten.',
+        explanation: '4 × € 3 = € 12. En € 20 − € 12 = € 8 terug.',
+      },
+      {
+        id: 'rk-cy-q4',
+        type: 'multiple-choice',
+        prompt: 'De zon komt op om 5.54 u en gaat onder om 19.54 u. Hoe lang is het licht?',
+        answers: [
+          { id: 'a', label: '14 uur', correct: true },
+          { id: 'b', label: '12 uur', correct: false },
+          { id: 'c', label: '25 uur', correct: false },
+        ],
+        hint: 'Van 5.54 u naar 17.54 u is 12 uur. En dan nog 2 uur erbij.',
+        explanation: 'Van 5.54 u tot 19.54 u zijn precies 14 uren.',
+      },
+      {
+        id: 'rk-cy-q5',
+        type: 'multiple-choice',
+        prompt: 'Je verzamelt 10 sterren. Je hebt er 6. Welk deel heb je al?',
+        answers: [
+          { id: 'a', label: 'Meer dan de helft', correct: true },
+          { id: 'b', label: 'Minder dan de helft', correct: false },
+          { id: 'c', label: 'Precies de helft', correct: false },
+        ],
+        hint: 'De helft van 10 is 5.',
+        explanation: 'De helft van 10 is 5, en jij hebt er 6. Dus meer dan de helft.',
+      },
+      {
+        id: 'rk-cy-q6',
+        type: 'multiple-choice',
+        prompt: 'Een kakkerlak loopt 5 km per uur. Hoe ver komt hij in 3 uur?',
+        answers: [
+          { id: 'a', label: '15 km', correct: true },
+          { id: 'b', label: '8 km', correct: false },
+          { id: 'c', label: '53 km', correct: false },
+        ],
+        hint: 'Maaltafel van 5.',
+        explanation: '5 × 3 = 15 km. Als hij tenminste niet stopt om zich te verstoppen!',
+      },
+    ],
+  },
+  {
+    id: 'quiz-rekenen-croatia',
+    world: 'croatia',
+    title: 'Rekenen bij de watervallen',
+    intro: 'Mama Evy heeft een paar sommen bedacht onderweg.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'rk-hr-q1',
+        type: 'multiple-choice',
+        prompt: 'Plitvice heeft 16 meren. Je hebt er 9 gezien. Hoeveel moet je er nog?',
+        answers: [
+          { id: 'a', label: '7', correct: true },
+          { id: 'b', label: '6', correct: false },
+          { id: 'c', label: '25', correct: false },
+        ],
+        hint: '16 min 9.',
+        explanation: '16 − 9 = 7 meren te gaan.',
+      },
+      {
+        id: 'rk-hr-q2',
+        type: 'multiple-choice',
+        prompt: 'De stadsmuur van Dubrovnik is bijna 2 km lang. Hoeveel meter is dat?',
+        answers: [
+          { id: 'a', label: '2.000 m', correct: true },
+          { id: 'b', label: '200 m', correct: false },
+          { id: 'c', label: '20.000 m', correct: false },
+        ],
+        hint: '1 kilometer is 1.000 meter.',
+        explanation: '2 km = 2.000 meter. Dat is een flinke wandeling rondom de stad.',
+      },
+      {
+        id: 'rk-hr-q3',
+        type: 'multiple-choice',
+        prompt: 'Er zijn meer dan 90 watervallen. Je fotografeert er elke dag 6, een week lang. Hoeveel foto’s?',
+        answers: [
+          { id: 'a', label: '42', correct: true },
+          { id: 'b', label: '36', correct: false },
+          { id: 'c', label: '13', correct: false },
+        ],
+        hint: 'Een week heeft 7 dagen. Maaltafel van 6.',
+        explanation: '6 × 7 = 42 foto’s.',
+      },
+      {
+        id: 'rk-hr-q4',
+        type: 'multiple-choice',
+        prompt: 'Een ticket kost € 25 per persoon. Jullie zijn met z’n drieën. Hoeveel samen?',
+        answers: [
+          { id: 'a', label: '€ 75', correct: true },
+          { id: 'b', label: '€ 50', correct: false },
+          { id: 'c', label: '€ 28', correct: false },
+        ],
+        hint: 'Maaltafel van 25: 25, 50, 75…',
+        explanation: '3 × € 25 = € 75.',
+      },
+      {
+        id: 'rk-hr-q5',
+        type: 'multiple-choice',
+        prompt: 'Het paleis van Split is ongeveer 1.700 jaar oud. In welke eeuw is het gebouwd?',
+        answers: [
+          { id: 'a', label: 'Rond de 4de eeuw', correct: true },
+          { id: 'b', label: 'Rond de 17de eeuw', correct: false },
+          { id: 'c', label: 'Vorige eeuw', correct: false },
+        ],
+        hint: 'Trek 1.700 af van nu, dan kom je rond het jaar 300.',
+        explanation:
+          'Rond het jaar 300, dus in de 4de eeuw. Keizer Diocletianus liet het toen bouwen.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-rekenen-turkey',
+    world: 'turkey',
+    title: 'Rekenen bij de ballonnen',
+    intro: 'Papa Bruno rekent graag. Doe je mee?',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'rk-tr-q1',
+        type: 'multiple-choice',
+        prompt: 'Er stijgen 8 rijen ballonnen op, met 7 ballonnen per rij. Hoeveel ballonnen?',
+        answers: [
+          { id: 'a', label: '56', correct: true },
+          { id: 'b', label: '15', correct: false },
+          { id: 'c', label: '48', correct: false },
+        ],
+        hint: 'Maaltafel van 7.',
+        explanation: '8 × 7 = 56 ballonnen.',
+      },
+      {
+        id: 'rk-tr-q2',
+        type: 'multiple-choice',
+        prompt: 'De Düden-waterval is 40 meter hoog. Hoeveel keer past jouw huis van 8 meter daarin?',
+        answers: [
+          { id: 'a', label: '5 keer', correct: true },
+          { id: 'b', label: '4 keer', correct: false },
+          { id: 'c', label: '32 keer', correct: false },
+        ],
+        hint: '40 gedeeld door 8.',
+        explanation: '40 : 8 = 5. Vijf huizen op elkaar!',
+      },
+      {
+        id: 'rk-tr-q3',
+        type: 'multiple-choice',
+        prompt: 'Voor € 1 krijg je 40 lira. Hoeveel lira krijg je voor € 6?',
+        answers: [
+          { id: 'a', label: '240 lira', correct: true },
+          { id: 'b', label: '46 lira', correct: false },
+          { id: 'c', label: '160 lira', correct: false },
+        ],
+        hint: '40 × 6.',
+        explanation: '6 × 40 = 240 lira.',
+      },
+      {
+        id: 'rk-tr-q4',
+        type: 'multiple-choice',
+        prompt: 'De ballonvaart duurt 75 minuten. Hoeveel uur en minuten is dat?',
+        answers: [
+          { id: 'a', label: '1 uur en 15 minuten', correct: true },
+          { id: 'b', label: '7 uur en 5 minuten', correct: false },
+          { id: 'c', label: '1 uur en 5 minuten', correct: false },
+        ],
+        hint: 'Een uur is 60 minuten.',
+        explanation: '75 − 60 = 15, dus 1 uur en 15 minuten.',
+      },
+      {
+        id: 'rk-tr-q5',
+        type: 'multiple-choice',
+        prompt: 'Een glaasje çay kost 20 lira. Je hebt 240 lira. Hoeveel glaasjes kun je kopen?',
+        answers: [
+          { id: 'a', label: '12', correct: true },
+          { id: 'b', label: '10', correct: false },
+          { id: 'c', label: '220', correct: false },
+        ],
+        hint: '240 gedeeld door 20.',
+        explanation: '240 : 20 = 12 glaasjes thee. Genoeg voor het hele gezin!',
+      },
+    ],
+  },
+  {
+    id: 'quiz-rekenen-belgium',
+    world: 'belgium',
+    title: 'Rekenen in Brussel',
+    intro: 'Gids Louise rekent mee op de daken.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'rk-be-q1',
+        type: 'multiple-choice',
+        prompt: 'Het Atomium heeft 9 bollen. In elke bol passen 12 mensen. Hoeveel in totaal?',
+        answers: [
+          { id: 'a', label: '108', correct: true },
+          { id: 'b', label: '21', correct: false },
+          { id: 'c', label: '96', correct: false },
+        ],
+        hint: '9 × 12. Reken eerst 9 × 10 en tel er 9 × 2 bij.',
+        explanation: '9 × 12 = 108 mensen.',
+      },
+      {
+        id: 'rk-be-q2',
+        type: 'multiple-choice',
+        prompt: 'Een wafel kost € 4,50. Je koopt er 2. Hoeveel betaal je?',
+        answers: [
+          { id: 'a', label: '€ 9', correct: true },
+          { id: 'b', label: '€ 8,50', correct: false },
+          { id: 'c', label: '€ 6,50', correct: false },
+        ],
+        hint: '4,50 + 4,50. De halven samen maken een hele euro.',
+        explanation: '€ 4,50 × 2 = € 9.',
+      },
+      {
+        id: 'rk-be-q3',
+        type: 'multiple-choice',
+        prompt: 'Van Aalst naar Brussel is 30 km. Je fietst 15 km per uur. Hoe lang doe je erover?',
+        answers: [
+          { id: 'a', label: '2 uur', correct: true },
+          { id: 'b', label: '30 minuten', correct: false },
+          { id: 'c', label: '45 uur', correct: false },
+        ],
+        hint: '30 gedeeld door 15.',
+        explanation: '30 : 15 = 2 uur fietsen.',
+      },
+      {
+        id: 'rk-be-q4',
+        type: 'multiple-choice',
+        prompt: 'Aalst Carnaval duurt 3 dagen. Hoeveel uren zijn dat samen?',
+        answers: [
+          { id: 'a', label: '72 uur', correct: true },
+          { id: 'b', label: '36 uur', correct: false },
+          { id: 'c', label: '24 uur', correct: false },
+        ],
+        hint: 'Een dag heeft 24 uur.',
+        explanation: '3 × 24 = 72 uur feest.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-rekenen-egypt',
+    world: 'egypt',
+    title: 'Rekenen bij de piramide',
+    intro: 'Wachter Amari test of je hoofd nog werkt in de hitte.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'rk-eg-q1',
+        type: 'multiple-choice',
+        prompt: 'Een piramide heeft 4 driehoekige zijden. Hoeveel zijden hebben 7 piramides samen?',
+        answers: [
+          { id: 'a', label: '28', correct: true },
+          { id: 'b', label: '11', correct: false },
+          { id: 'c', label: '24', correct: false },
+        ],
+        hint: 'Maaltafel van 4.',
+        explanation: '7 × 4 = 28 zijden.',
+      },
+      {
+        id: 'rk-eg-q2',
+        type: 'multiple-choice',
+        prompt: 'Je vindt 5 scarabeeën per kamer, in 6 kamers. Hoeveel scarabeeën?',
+        answers: [
+          { id: 'a', label: '30', correct: true },
+          { id: 'b', label: '11', correct: false },
+          { id: 'c', label: '56', correct: false },
+        ],
+        hint: 'Maaltafel van 5.',
+        explanation: '5 × 6 = 30 scarabeeën.',
+      },
+      {
+        id: 'rk-eg-q3',
+        type: 'multiple-choice',
+        prompt: 'De grote piramide is ongeveer 140 meter hoog. Hoeveel is de helft daarvan?',
+        answers: [
+          { id: 'a', label: '70 meter', correct: true },
+          { id: 'b', label: '40 meter', correct: false },
+          { id: 'c', label: '280 meter', correct: false },
+        ],
+        hint: 'Delen door 2.',
+        explanation: '140 : 2 = 70 meter. Nog altijd hoger dan de meeste kerktorens.',
+      },
+      {
+        id: 'rk-eg-q4',
+        type: 'multiple-choice',
+        prompt: 'De Nijl is ongeveer 6.650 km lang. Wat is dat, afgerond op duizendtallen?',
+        answers: [
+          { id: 'a', label: 'Ongeveer 7.000 km', correct: true },
+          { id: 'b', label: 'Ongeveer 6.000 km', correct: false },
+          { id: 'c', label: 'Ongeveer 66.000 km', correct: false },
+        ],
+        hint: 'Kijk naar het cijfer van de honderdtallen: 6 of meer, dan rond je omhoog.',
+        explanation: '6.650 rondt af naar 7.000 km, want 650 is meer dan 500.',
+      },
+    ],
+  },
+
+  /* ============ Extra landenkennis voor Belgie en Egypte ============ */
+  {
+    id: 'quiz-belgium-2',
+    world: 'belgium',
+    title: 'België en Aalst',
+    intro: 'Louise wil weten of je je eigen land ook kent!',
+    reward: { xp: 100, coins: 40 },
+    questions: [
+      {
+        id: 'be2-q1',
+        type: 'answer-door',
+        prompt: 'Hoe heten de inwoners van Aalst in de volksmond?',
+        answers: [
+          { id: 'a', label: 'Ajuinen', correct: true },
+          { id: 'b', label: 'Kabouters', correct: false },
+          { id: 'c', label: 'Wafels', correct: false },
+        ],
+        hint: 'Het is een groente waar je van moet huilen.',
+        explanation:
+          'Aalstenaars worden Ajuinen genoemd. Ajuin is het Vlaamse woord voor ui.',
+      },
+      {
+        id: 'be2-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat stelt het Atomium eigenlijk voor?',
+        answers: [
+          { id: 'a', label: 'Een ijzerkristal, enorm uitvergroot', correct: true },
+          { id: 'b', label: 'Een voetbal', correct: false },
+          { id: 'c', label: 'Het zonnestelsel', correct: false },
+        ],
+        hint: 'Denk aan hele kleine deeltjes, maar dan 165 miljard keer groter.',
+        explanation:
+          'De negen bollen vormen een ijzerkristal, 165 miljard keer vergroot. Gebouwd voor de Expo van 1958.',
+      },
+      {
+        id: 'be2-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoeveel officiële talen heeft België?',
+        answers: [
+          { id: 'a', label: 'Drie: Nederlands, Frans en Duits', correct: true },
+          { id: 'b', label: 'Eén: Nederlands', correct: false },
+          { id: 'c', label: 'Twee: Nederlands en Frans', correct: false },
+        ],
+        hint: 'De derde wordt in het oosten gesproken, vlak bij Duitsland.',
+        explanation:
+          'Nederlands, Frans én Duits. Dat laatste in een klein gebied in het oosten.',
+      },
+      {
+        id: 'be2-q4',
+        type: 'true-false',
+        prompt: 'De frietjes komen waarschijnlijk uit België, ook al heten ze in het Engels "French fries".',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'De naam klopt eigenlijk niet.',
+        explanation:
+          'Ze komen hoogstwaarschijnlijk uit België. Amerikaanse soldaten hoorden er Frans spreken en noemden ze zo.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-egypt-2',
+    world: 'egypt',
+    title: 'Het oude Egypte',
+    intro: 'Amari fluistert: er is nog veel meer te weten.',
+    reward: { xp: 100, coins: 40 },
+    questions: [
+      {
+        id: 'eg2-q1',
+        type: 'answer-door',
+        prompt: 'Hoe heet het schrift met plaatjes dat de oude Egyptenaren gebruikten?',
+        answers: [
+          { id: 'a', label: 'Hiërogliefen', correct: true },
+          { id: 'b', label: 'Cijferschrift', correct: false },
+          { id: 'c', label: 'Runen', correct: false },
+        ],
+        hint: 'Vogels, ogen en golfjes als letters.',
+        explanation:
+          'Hiërogliefen. Elk tekentje kan een klank, een woord of een idee zijn.',
+      },
+      {
+        id: 'eg2-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarom bouwden ze piramides?',
+        answers: [
+          { id: 'a', label: 'Als graf voor de farao', correct: true },
+          { id: 'b', label: 'Om er te wonen', correct: false },
+          { id: 'c', label: 'Als school', correct: false },
+        ],
+        hint: 'Er lag iemand belangrijks in begraven, met al zijn schatten.',
+        explanation:
+          'Een piramide was een reusachtig graf. De farao kreeg alles mee wat hij in het hiernamaals nodig dacht te hebben.',
+      },
+      {
+        id: 'eg2-q3',
+        type: 'multiple-choice',
+        prompt: 'Zonder de Nijl zou Egypte bijna helemaal woestijn zijn. Hoe komt dat?',
+        answers: [
+          { id: 'a', label: 'De rivier geeft water om te drinken en te boeren', correct: true },
+          { id: 'b', label: 'De rivier houdt de zon tegen', correct: false },
+          { id: 'c', label: 'De rivier maakt de woestijn kouder', correct: false },
+        ],
+        hint: 'Wat heb je nodig om iets te laten groeien?',
+        explanation:
+          'Langs de Nijl is het groen omdat er water is. Daarbuiten is het zand. Bijna alle Egyptenaren wonen daarom vlak bij de rivier.',
+      },
+      {
+        id: 'eg2-q4',
+        type: 'multiple-choice',
+        prompt: 'De Sfinx heeft het lichaam van een leeuw. En het hoofd?',
+        answers: [
+          { id: 'a', label: 'Van een mens', correct: true },
+          { id: 'b', label: 'Van een valk', correct: false },
+          { id: 'c', label: 'Van een krokodil', correct: false },
+        ],
+        hint: 'Kijk maar eens naar een foto: het gezicht lijkt op dat van jou.',
+        explanation: 'Leeuwenlichaam, mensenhoofd. Hij bewaakt de piramides van Gizeh.',
+      },
+    ],
+  },
 ];
 
 const QUIZ_BY_ID = new Map(QUIZZES.map((q) => [q.id, q]));

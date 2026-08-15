@@ -336,6 +336,7 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'cyprus-quiz-getijden',
     'cyprus-quiz-zon',
     'cyprus-quiz-gebouwen',
+    'cyprus-quiz-rekenen',
   ],
   quizIds: [
     'quiz-cyprus-larnaca',
@@ -352,6 +353,7 @@ export const CYPRUS_WORLD: WorldDefinition = {
     'quiz-cyprus-getijden',
     'quiz-cyprus-zon',
     'quiz-cyprus-gebouwen',
+    'quiz-rekenen-cyprus',
   ],
   npcs: [
     { npcId: 'npc-nikos', position: [5, 0, -13], rotationY: Math.PI },

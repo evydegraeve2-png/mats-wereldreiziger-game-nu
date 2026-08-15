@@ -74,6 +74,13 @@ export const SOUVENIRS: readonly SouvenirDef[] = [
     color: '#f7e3c6',
   },
   {
+    id: 'souvenir-cyprus-rekenmachine',
+    world: 'cyprus',
+    title: 'Rekenmachine van Nikos',
+    description: 'Hij zei erbij: "Gebruik hem pas als je het zelf geprobeerd hebt."',
+    color: '#5c6470',
+  },
+  {
     id: 'souvenir-cyprus-sleutelsteen',
     world: 'cyprus',
     title: 'Sleutelsteen',

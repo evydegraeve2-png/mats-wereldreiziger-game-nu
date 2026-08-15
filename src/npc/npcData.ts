@@ -48,6 +48,10 @@ export const NPCS: readonly NpcDef[] = [
             label: 'Kerken, moskeeën en luchtbogen',
             action: { type: 'start-quiz', quizId: 'quiz-cyprus-gebouwen' },
           },
+          {
+            label: 'Geef me rekenwerk!',
+            action: { type: 'start-quiz', quizId: 'quiz-rekenen-cyprus' },
+          },
           { label: 'Terug', action: { type: 'goto', node: 'start' } },
         ],
       },
@@ -85,6 +89,14 @@ export const NPCS: readonly NpcDef[] = [
           { label: 'Wat is de opdracht?', action: { type: 'goto', node: 'mission' } },
           { label: 'Tip over de trams?', action: { type: 'goto', node: 'tip' } },
           { label: 'Start de quiz', action: { type: 'start-quiz', quizId: 'quiz-belgium-1' } },
+          {
+            label: 'Vertel over België en Aalst',
+            action: { type: 'start-quiz', quizId: 'quiz-belgium-2' },
+          },
+          {
+            label: 'Geef me rekenwerk!',
+            action: { type: 'start-quiz', quizId: 'quiz-rekenen-belgium' },
+          },
           { label: 'Tot ziens', action: { type: 'close' } },
         ],
       },
@@ -122,6 +134,14 @@ export const NPCS: readonly NpcDef[] = [
           { label: 'Wat moet ik doen?', action: { type: 'goto', node: 'mission' } },
           { label: 'Tip voor het doolhof?', action: { type: 'goto', node: 'tip' } },
           { label: 'Ik ben klaar voor de quiz', action: { type: 'start-quiz', quizId: 'quiz-egypt-1' } },
+          {
+            label: 'Vertel over het oude Egypte',
+            action: { type: 'start-quiz', quizId: 'quiz-egypt-2' },
+          },
+          {
+            label: 'Geef me rekenwerk!',
+            action: { type: 'start-quiz', quizId: 'quiz-rekenen-egypt' },
+          },
           { label: 'Later!', action: { type: 'close' } },
         ],
       },
@@ -230,6 +250,10 @@ export const NPCS: readonly NpcDef[] = [
             label: 'Leer me Kroatisch!',
             action: { type: 'start-quiz', quizId: 'quiz-croatia-taal' },
           },
+          {
+            label: 'Geef me rekenwerk!',
+            action: { type: 'start-quiz', quizId: 'quiz-rekenen-croatia' },
+          },
           { label: 'Later, mama!', action: { type: 'close' } },
         ],
       },
@@ -277,6 +301,10 @@ export const NPCS: readonly NpcDef[] = [
           { label: 'Tip voor de terrassen?', action: { type: 'goto', node: 'tip' } },
           { label: 'Start de quiz', action: { type: 'start-quiz', quizId: 'quiz-turkey-1' } },
           { label: 'Leer me Turks!', action: { type: 'start-quiz', quizId: 'quiz-turkey-taal' } },
+          {
+            label: 'Geef me rekenwerk!',
+            action: { type: 'start-quiz', quizId: 'quiz-rekenen-turkey' },
+          },
           { label: 'Straks, papa!', action: { type: 'close' } },
         ],
       },

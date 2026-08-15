@@ -220,6 +220,16 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 130, coins: 55, souvenir: 'souvenir-cyprus-sleutelsteen' },
   },
 
+  {
+    id: 'cyprus-quiz-rekenen',
+    world: 'cyprus',
+    order: 23,
+    title: 'Rekenen op reis',
+    description: 'Pizzastukken, ijsjes, zonuren en een hardlopende kakkerlak.',
+    objective: { type: 'quiz', target: 'quiz-rekenen-cyprus', amount: 1 },
+    reward: { xp: 110, coins: 45, souvenir: 'souvenir-cyprus-rekenmachine' },
+  },
+
   /* ----------------------------- België ----------------------------- */
   {
     id: 'belgium-waffles',
@@ -265,6 +275,25 @@ export const MISSIONS: readonly MissionDef[] = [
     },
   },
 
+  {
+    id: 'belgium-quiz-land',
+    world: 'belgium',
+    order: 5,
+    title: 'Ken je eigen land',
+    description: 'Ajuinen, het Atomium, drie landstalen en de frietjes.',
+    objective: { type: 'quiz', target: 'quiz-belgium-2', amount: 1 },
+    reward: { xp: 100, coins: 40 },
+  },
+  {
+    id: 'belgium-quiz-rekenen',
+    world: 'belgium',
+    order: 6,
+    title: 'Rekenen in Brussel',
+    description: 'Bollen van het Atomium, wafels, fietsen en carnavalsuren.',
+    objective: { type: 'quiz', target: 'quiz-rekenen-belgium', amount: 1 },
+    reward: { xp: 110, coins: 45 },
+  },
+
   /* ----------------------------- Egypte ----------------------------- */
   {
     id: 'egypt-scarabs',
@@ -308,6 +337,25 @@ export const MISSIONS: readonly MissionDef[] = [
       unlockCountry: 'croatia',
       souvenir: 'souvenir-egypt-scarab',
     },
+  },
+
+  {
+    id: 'egypt-quiz-oudheid',
+    world: 'egypt',
+    order: 5,
+    title: 'Het oude Egypte',
+    description: 'Hiërogliefen, waarom er piramides staan, de Nijl en de Sfinx.',
+    objective: { type: 'quiz', target: 'quiz-egypt-2', amount: 1 },
+    reward: { xp: 100, coins: 40 },
+  },
+  {
+    id: 'egypt-quiz-rekenen',
+    world: 'egypt',
+    order: 6,
+    title: 'Rekenen bij de piramide',
+    description: 'Zijden tellen, scarabeeën vermenigvuldigen en de Nijl afronden.',
+    objective: { type: 'quiz', target: 'quiz-rekenen-egypt', amount: 1 },
+    reward: { xp: 110, coins: 45 },
   },
 
   /* ---------------------------- Kroatië ----------------------------- */
@@ -395,6 +443,16 @@ export const MISSIONS: readonly MissionDef[] = [
     reward: { xp: 100, coins: 40 },
   },
 
+  {
+    id: 'croatia-quiz-rekenen',
+    world: 'croatia',
+    order: 9,
+    title: 'Rekenen bij de watervallen',
+    description: 'Meren aftrekken, kilometers omrekenen en tickets optellen.',
+    objective: { type: 'quiz', target: 'quiz-rekenen-croatia', amount: 1 },
+    reward: { xp: 110, coins: 45 },
+  },
+
   /* ---------------------------- Turkije ----------------------------- */
   {
     id: 'turkey-stars',
@@ -477,6 +535,16 @@ export const MISSIONS: readonly MissionDef[] = [
     description: 'Leer merhaba en teşekkür ederim, en welke stad in twee werelddelen ligt.',
     objective: { type: 'quiz', target: 'quiz-turkey-taal', amount: 1 },
     reward: { xp: 100, coins: 40 },
+  },
+
+  {
+    id: 'turkey-quiz-rekenen',
+    world: 'turkey',
+    order: 9,
+    title: 'Rekenen bij de ballonnen',
+    description: 'Ballonnen vermenigvuldigen, lira omrekenen en minuten naar uren.',
+    objective: { type: 'quiz', target: 'quiz-rekenen-turkey', amount: 1 },
+    reward: { xp: 110, coins: 45 },
   },
 
   /* --------------------------- Media-missie -------------------------- */
