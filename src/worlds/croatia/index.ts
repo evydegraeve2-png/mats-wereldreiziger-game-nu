@@ -183,6 +183,31 @@ const route = [
   'hr-p15',
 ];
 
+/** Checkpointvlag op een bepaalde stage van een obby-reeks. */
+function stageCheckpoint(id: string, stretch: readonly PlatformDef[], stage: number, label: string) {
+  const [x, y, z] = atStage(stretch, stage);
+  return { id, position: [x, y + 0.5, z] as Vec3, label };
+}
+
+/** Quizpoort vlak achter een checkpoint. */
+function stageGate(
+  id: string,
+  stretch: readonly PlatformDef[],
+  stage: number,
+  label: string,
+  quizId: string,
+  color: string,
+) {
+  const [x, y, z] = atStage(stretch, stage);
+  return {
+    id,
+    position: [x, y + 0.5, z + 2.5] as Vec3,
+    label,
+    requirement: { type: 'quiz' as const, quizId },
+    color,
+  };
+}
+
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
   // De ster volgt de rijbaan van het platform, want de obby slingert.
   const [x, y, z] = atStage(stretch, stage);
@@ -320,10 +345,21 @@ export const CROATIA_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-croatia-1', position: [0, 2.8, 43], label: 'Stadsmuurvlag' },
+    stageCheckpoint('cp-croatia-meer-1', stretchPlitvice, 5, 'Meer, eerste vlonder'),
+    stageCheckpoint('cp-croatia-meer-2', stretchPlitvice, 10, 'Meer, halverwege'),
+    stageCheckpoint('cp-croatia-meer-3', stretchPlitvice, 15, 'Meer, laatste vlonder'),
     { id: 'cp-croatia-2', position: [0, p8.y + 0.5, p8.z], label: 'Watervalvlag' },
+    stageCheckpoint('cp-croatia-dak-1', stretchSplit, 5, 'Daken, eerste rij'),
+    stageCheckpoint('cp-croatia-dak-2', stretchSplit, 10, 'Daken, halverwege'),
+    stageCheckpoint('cp-croatia-dak-3', stretchSplit, 15, 'Daken, laatste rij'),
     { id: 'cp-croatia-3', position: [0, p13.y + 0.5, p13.z], label: 'Paleisplein' },
   ],
   gates: [
+    // Bij de checkpoints onderweg staat telkens een eigen vraag.
+    stageGate('gate-hr-meer-1', stretchPlitvice, 5, 'Poort: Kroatisch', 'quiz-croatia-taal', '#c8102e'),
+    stageGate('gate-hr-meer-2', stretchPlitvice, 15, 'Poort: rekenen', 'quiz-rekenen-croatia', '#5c6470'),
+    stageGate('gate-hr-dak-1', stretchSplit, 10, 'Poort: Kroatië-quiz', 'quiz-croatia-1', '#2f6f8f'),
+
     // Halverwege staat een quizpoort over de meren van Plitvice.
     {
       id: 'gate-croatia-plitvice',

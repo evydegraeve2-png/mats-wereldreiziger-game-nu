@@ -213,6 +213,34 @@ const route = [
   'cy-p15',
 ];
 
+/** Checkpointvlag op een bepaalde stage van een obby-reeks. */
+function stageCheckpoint(id: string, stretch: readonly PlatformDef[], stage: number, label: string) {
+  const [x, y, z] = atStage(stretch, stage);
+  return { id, position: [x, y + 0.5, z] as Vec3, label };
+}
+
+/**
+ * Quizpoort vlak achter een checkpoint. Zo staat er onderweg steeds een
+ * vraag in plaats van alles opgestapeld bij één figuur.
+ */
+function stageGate(
+  id: string,
+  stretch: readonly PlatformDef[],
+  stage: number,
+  label: string,
+  quizId: string,
+  color: string,
+) {
+  const [x, y, z] = atStage(stretch, stage);
+  return {
+    id,
+    position: [x, y + 0.5, z + 2.5] as Vec3,
+    label,
+    requirement: { type: 'quiz' as const, quizId },
+    color,
+  };
+}
+
 /** Ster boven het platform van een bepaalde stage. */
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
   // De ster volgt de rijbaan van het platform, want de obby slingert.
@@ -387,17 +415,37 @@ export const CYPRUS_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-cyprus-1', position: [0, 3.5, 45], label: 'Strandvlag' },
+    stageCheckpoint('cp-cyprus-pier-1', stretchLarnaca, 5, 'Pier, eerste post'),
+    stageCheckpoint('cp-cyprus-pier-2', stretchLarnaca, 10, 'Pier, halverwege'),
+    stageCheckpoint('cp-cyprus-pier-3', stretchLarnaca, 15, 'Pier, laatste post'),
     { id: 'cp-cyprus-2', position: [0, p6.y + 0.5, p6.z], label: 'Piervlag' },
+    stageCheckpoint('cp-cyprus-muur-1', stretchNicosia, 5, 'Muur, eerste toren'),
+    stageCheckpoint('cp-cyprus-muur-2', stretchNicosia, 10, 'Muur, halverwege'),
+    stageCheckpoint('cp-cyprus-muur-3', stretchNicosia, 15, 'Muur, laatste toren'),
     { id: 'cp-cyprus-3', position: [0, p13.y + 0.5, p13.z], label: 'Muurvlag Nicosia' },
     {
       id: 'cp-cyprus-4',
       position: [0, paphosStartY + 0.5, paphosStartZ],
       label: 'Klifvlag Paphos',
     },
+    stageCheckpoint('cp-cyprus-klif-1', stretchPaphos, 5, 'Klif, eerste richel'),
+    stageCheckpoint('cp-cyprus-klif-2', stretchPaphos, 10, 'Klif, halverwege'),
+    stageCheckpoint('cp-cyprus-klif-3', stretchPaphos, 15, 'Klif, laatste richel'),
   ],
   gates: [
-    // Onderweg staat aan het eind van elk hoofdstuk een quizpoort, zodat
-    // Mats moet laten zien wat hij van dat stuk onthouden heeft.
+    // Bij elk checkpoint onderweg staat een eigen quizpoort. Zo wordt er
+    // steeds iets anders gevraagd in plaats van alles op één plek.
+    stageGate('gate-cy-pier-1', stretchLarnaca, 5, 'Poort: beestjes', 'quiz-cyprus-dieren', '#6b4a2a'),
+    stageGate('gate-cy-pier-2', stretchLarnaca, 10, 'Poort: het zoutmeer', 'quiz-cyprus-zoutmeer', '#f2f2f2'),
+    stageGate('gate-cy-pier-3', stretchLarnaca, 15, 'Poort: rekenen', 'quiz-rekenen-cyprus', '#5c6470'),
+    stageGate('gate-cy-muur-1', stretchNicosia, 5, 'Poort: Grieks', 'quiz-cyprus-grieks', '#2f6f8f'),
+    stageGate('gate-cy-muur-2', stretchNicosia, 10, 'Poort: eb en vloed', 'quiz-cyprus-getijden', '#4fd1ff'),
+    stageGate('gate-cy-muur-3', stretchNicosia, 15, 'Poort: bouwmeester', 'quiz-cyprus-gebouwen', '#c9b48c'),
+    stageGate('gate-cy-klif-1', stretchPaphos, 5, 'Poort: schildpadden', 'quiz-cyprus-schildpadden', '#4f8f6f'),
+    stageGate('gate-cy-klif-2', stretchPaphos, 10, 'Poort: de zon', 'quiz-cyprus-zon', '#ffd166'),
+    stageGate('gate-cy-klif-3', stretchPaphos, 15, 'Poort: zwarte gaten', 'quiz-peter-wetenschap', '#3a3a5c'),
+
+    // Aan het eind van elk hoofdstuk staat de grote hoofdstukpoort.
     {
       id: 'gate-cyprus-larnaca',
       position: [0, p6.y + 0.5, p6.z + 2.5],

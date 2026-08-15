@@ -182,6 +182,31 @@ const route = [
   'tr-p15',
 ];
 
+/** Checkpointvlag op een bepaalde stage van een obby-reeks. */
+function stageCheckpoint(id: string, stretch: readonly PlatformDef[], stage: number, label: string) {
+  const [x, y, z] = atStage(stretch, stage);
+  return { id, position: [x, y + 0.5, z] as Vec3, label };
+}
+
+/** Quizpoort vlak achter een checkpoint. */
+function stageGate(
+  id: string,
+  stretch: readonly PlatformDef[],
+  stage: number,
+  label: string,
+  quizId: string,
+  color: string,
+) {
+  const [x, y, z] = atStage(stretch, stage);
+  return {
+    id,
+    position: [x, y + 0.5, z + 2.5] as Vec3,
+    label,
+    requirement: { type: 'quiz' as const, quizId },
+    color,
+  };
+}
+
 function starAt(id: string, stretch: readonly PlatformDef[], stage: number): CollectibleDef {
   // De ster volgt de rijbaan van het platform, want de obby slingert.
   const [x, y, z] = atStage(stretch, stage);
@@ -320,10 +345,21 @@ export const TURKEY_WORLD: WorldDefinition = {
   collectibles,
   checkpoints: [
     { id: 'cp-turkey-1', position: [0, 2.8, 43], label: 'Rotsvlag' },
+    stageCheckpoint('cp-turkey-terras-1', stretchPamukkale, 5, 'Terras, eerste bekken'),
+    stageCheckpoint('cp-turkey-terras-2', stretchPamukkale, 10, 'Terras, halverwege'),
+    stageCheckpoint('cp-turkey-terras-3', stretchPamukkale, 15, 'Terras, bovenste bekken'),
     { id: 'cp-turkey-2', position: [0, p8.y + 0.5, p8.z], label: 'Terrasvlag' },
+    stageCheckpoint('cp-turkey-rots-1', stretchCappadocie, 5, 'Rotsen, eerste kegel'),
+    stageCheckpoint('cp-turkey-rots-2', stretchCappadocie, 10, 'Rotsen, halverwege'),
+    stageCheckpoint('cp-turkey-rots-3', stretchCappadocie, 15, 'Rotsen, laatste kegel'),
     { id: 'cp-turkey-3', position: [0, p13.y + 0.5, p13.z], label: 'Ballonplein' },
   ],
   gates: [
+    // Bij de checkpoints onderweg staat telkens een eigen vraag.
+    stageGate('gate-tr-terras-1', stretchPamukkale, 5, 'Poort: Turks', 'quiz-turkey-taal', RED),
+    stageGate('gate-tr-terras-2', stretchPamukkale, 15, 'Poort: rekenen', 'quiz-rekenen-turkey', '#5c6470'),
+    stageGate('gate-tr-rots-1', stretchCappadocie, 10, 'Poort: Turkije-quiz', 'quiz-turkey-1', '#2f6f8f'),
+
     // Halverwege staat een quizpoort over de kalkterrassen.
     {
       id: 'gate-turkey-pamukkale',
