@@ -19,9 +19,48 @@ interface Props {
   shadows: boolean;
 }
 
+/**
+ * Wolken: losse witte blokjes hoog in de lucht, in groepjes van drie zodat
+ * ze er donzig uitzien. Deterministisch berekend (geen Math.random), zodat
+ * elke speler dezelfde lucht ziet.
+ */
+function useClouds(world: WorldDefinition) {
+  return useMemo(() => {
+    const zs = world.platforms.map((p) => p.position[2]);
+    const zFrom = Math.min(...zs) - 40;
+    const zTo = Math.max(...zs) + 40;
+    const ys = world.platforms.map((p) => p.position[1]);
+    const yBase = Math.max(...ys) + 18;
+
+    let seed = 7919 + world.id.length * 31;
+    const rand = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+
+    const clusters: { key: string; parts: [number, number, number, number, number][] }[] = [];
+    const count = Math.max(10, Math.round((zTo - zFrom) / 40));
+    for (let i = 0; i < count; i += 1) {
+      const cx = (rand() - 0.5) * 130;
+      const cy = yBase + rand() * 26;
+      const cz = zFrom + ((zTo - zFrom) * i) / count + rand() * 20;
+      const scale = 0.8 + rand() * 1.6;
+      const parts: [number, number, number, number, number][] = [
+        [cx, cy, cz, 10 * scale, 3.2 * scale],
+        [cx - 4 * scale, cy - 0.8 * scale, cz + 1.5 * scale, 7 * scale, 2.6 * scale],
+        [cx + 4.5 * scale, cy - 0.5 * scale, cz - 1.5 * scale, 8 * scale, 2.8 * scale],
+      ];
+      clusters.push({ key: `cloud-${i}`, parts });
+    }
+    return clusters;
+  }, [world]);
+}
+
 export function WorldGeometry({ world, collision, shadows }: Props) {
   const groupRef = useRef<THREE.Group>(null);
   const meshRefs = useRef<Map<string, THREE.Mesh>>(new Map());
+  const cloudsRef = useRef<THREE.Group>(null);
+  const clouds = useClouds(world);
 
   // De grond en de onzichtbare poortblokken worden elders getekend.
   const bodies = useMemo(
@@ -34,6 +73,11 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
   useFrame(({ clock }) => {
     // Knipperritme voor lasers en waarschuwingsranden.
     const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 8);
+
+    // De wolken drijven heel traag opzij.
+    if (cloudsRef.current) {
+      cloudsRef.current.position.x = Math.sin(clock.elapsedTime * 0.02) * 14;
+    }
 
     for (const body of bodies) {
       const mesh = meshRefs.current.get(body.id);
@@ -112,6 +156,25 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
           )}
         </mesh>
       ))}
+
+      {/* Wolken. Ze vangen de kleur van de lucht op, zodat een zonsopgang
+          ook echt oranje wolken geeft in plaats van steriel wit. */}
+      <group ref={cloudsRef}>
+        {clouds.map((cluster) =>
+          cluster.parts.map(([x, y, z, w, h], i) => (
+            <mesh key={`${cluster.key}-${i}`} position={[x, y, z]}>
+              <boxGeometry args={[w, h, w * 0.7]} />
+              <meshLambertMaterial
+                color="#ffffff"
+                emissive={world.sky.sunColor}
+                emissiveIntensity={0.35}
+                transparent
+                opacity={0.85}
+              />
+            </mesh>
+          )),
+        )}
+      </group>
 
       {/* Sierblokken: geen botsing, wel te zien. Denk aan legonoppen. */}
       {world.platforms
