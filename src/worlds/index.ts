@@ -4,6 +4,9 @@ import { BELGIUM_WORLD } from '@/worlds/belgium';
 import { EGYPT_WORLD } from '@/worlds/egypt';
 import { CROATIA_WORLD } from '@/worlds/croatia';
 import { TURKEY_WORLD } from '@/worlds/turkey';
+import { FRANCE_WORLD } from '@/worlds/france';
+import { GERMANY_WORLD } from '@/worlds/germany';
+import { ENGLAND_WORLD } from '@/worlds/england';
 
 /**
  * Register van alle speelbare werelden.
@@ -21,6 +24,9 @@ export const WORLDS: readonly WorldDefinition[] = [
   EGYPT_WORLD,
   CROATIA_WORLD,
   TURKEY_WORLD,
+  FRANCE_WORLD,
+  GERMANY_WORLD,
+  ENGLAND_WORLD,
 ].sort((a, b) => a.order - b.order);
 
 export const WORLD_IDS: readonly CountryId[] = WORLDS.map((w) => w.id);
@@ -34,4 +40,13 @@ export function getWorld(id: CountryId): WorldDefinition | undefined {
 /** Het eerste land is altijd direct beschikbaar. */
 export const FIRST_WORLD_ID: CountryId = WORLDS[0]?.id ?? 'cyprus';
 
-export { CYPRUS_WORLD, BELGIUM_WORLD, EGYPT_WORLD, CROATIA_WORLD, TURKEY_WORLD };
+export {
+  CYPRUS_WORLD,
+  BELGIUM_WORLD,
+  EGYPT_WORLD,
+  CROATIA_WORLD,
+  TURKEY_WORLD,
+  FRANCE_WORLD,
+  GERMANY_WORLD,
+  ENGLAND_WORLD,
+};

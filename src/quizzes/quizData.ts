@@ -1923,6 +1923,668 @@ export const QUIZZES: readonly QuizDef[] = [
       },
     ],
   },
+
+  /* ===================== HUISWERK (4de leerjaar) ==================== *
+   * Uit de "4de leerjaar reken- en taalarcade" van Peters app: spelling,
+   * werkwoorden, woordsoorten en maaltafels.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'quiz-huiswerk-taal',
+    world: 'france',
+    title: 'Nederlands: spelling',
+    intro: 'Even je eigen taal! Let goed op de d en de t.',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'hw-nl-q1',
+        type: 'multiple-choice',
+        prompt: 'Welke zin is juist geschreven?',
+        answers: [
+          { id: 'a', label: 'Hij wordt morgen tien jaar.', correct: true },
+          { id: 'b', label: 'Hij word morgen tien jaar.', correct: false },
+          { id: 'c', label: 'Hij wordt morgen tien jaar?', correct: false },
+        ],
+        hint: 'Stam is "word". Bij hij/zij komt er een -t bij.',
+        explanation: 'Stam + t, dus "wordt". Alleen bij ik is het "word".',
+      },
+      {
+        id: 'hw-nl-q2',
+        type: 'answer-door',
+        prompt: 'Wat is juist: "ik vind" of "ik vindt"?',
+        answers: [
+          { id: 'a', label: 'ik vind', correct: true },
+          { id: 'b', label: 'ik vindt', correct: false },
+        ],
+        hint: 'Bij "ik" gebruik je altijd de kale stam.',
+        explanation: 'Bij ik nooit een -t. Dus: ik vind, jij vindt, hij vindt.',
+      },
+      {
+        id: 'hw-nl-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoe schrijf je het meervoud van "kanaal"?',
+        answers: [
+          { id: 'a', label: 'kanalen', correct: true },
+          { id: 'b', label: 'kanaalen', correct: false },
+          { id: 'c', label: 'kanaals', correct: false },
+        ],
+        hint: 'De klank blijft lang, maar dan is één a genoeg.',
+        explanation:
+          'In een open lettergreep schrijf je één a: ka-na-len. Zo ook: verhaal → verhalen.',
+      },
+      {
+        id: 'hw-nl-q4',
+        type: 'multiple-choice',
+        prompt: 'Welk woord is een zelfstandig naamwoord?',
+        answers: [
+          { id: 'a', label: 'fiets', correct: true },
+          { id: 'b', label: 'snel', correct: false },
+          { id: 'c', label: 'lopen', correct: false },
+        ],
+        hint: 'Je kunt er "de" of "het" voor zetten.',
+        explanation:
+          'De fiets — dus een zelfstandig naamwoord. "Snel" is een bijvoeglijk naamwoord, "lopen" een werkwoord.',
+      },
+      {
+        id: 'hw-nl-q5',
+        type: 'multiple-choice',
+        prompt: 'Hoe schrijf je: "de hond blaf... hard"?',
+        answers: [
+          { id: 'a', label: 'blaft', correct: true },
+          { id: 'b', label: 'blafd', correct: false },
+          { id: 'c', label: 'blaftt', correct: false },
+        ],
+        hint: 'De stam is "blaf". Hij = stam + t.',
+        explanation: 'Blaf + t = blaft. Nooit een d, want de stam eindigt op f.',
+      },
+      {
+        id: 'hw-nl-q6',
+        type: 'true-false',
+        prompt: '"Het meisje fietste naar school" staat in de verleden tijd.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Kijk naar de uitgang -te.',
+        explanation: 'Fietste is verleden tijd. Nu zou het "fietst" zijn.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-huiswerk-werkwoorden',
+    world: 'england',
+    title: 'Nederlands: werkwoorden',
+    intro: 'De beruchte d en t. Kom maar op!',
+    reward: { xp: 130, coins: 55 },
+    questions: [
+      {
+        id: 'hw-ww-q1',
+        type: 'answer-door',
+        prompt: '"Hij ... de deur." Welke vorm hoort hier?',
+        answers: [
+          { id: 'a', label: 'opent', correct: true },
+          { id: 'b', label: 'opend', correct: false },
+        ],
+        hint: 'Stam "open" + t bij hij.',
+        explanation: 'Open + t = opent. Een d hoort bij het voltooid deelwoord: geopend.',
+      },
+      {
+        id: 'hw-ww-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat is het voltooid deelwoord van "werken"?',
+        answers: [
+          { id: 'a', label: 'gewerkt', correct: true },
+          { id: 'b', label: 'gewerkd', correct: false },
+          { id: 'c', label: 'werkte', correct: false },
+        ],
+        hint: "'t kofschip: eindigt de stam op k, dan komt er een t.",
+        explanation:
+          'De stam "werk" eindigt op een k, en die zit in \'t kofschip. Dus: gewerkt.',
+      },
+      {
+        id: 'hw-ww-q3',
+        type: 'multiple-choice',
+        prompt: 'Verleden tijd van "leren": "wij ... elke dag".',
+        answers: [
+          { id: 'a', label: 'leerden', correct: true },
+          { id: 'b', label: 'leerdden', correct: false },
+          { id: 'c', label: 'leerten', correct: false },
+        ],
+        hint: 'De r zit niet in \'t kofschip, dus wordt het -de(n).',
+        explanation: 'Leer + den = leerden. Zit de letter wél in \'t kofschip, dan -te(n).',
+      },
+      {
+        id: 'hw-ww-q4',
+        type: 'multiple-choice',
+        prompt: 'Welke zin klopt?',
+        answers: [
+          { id: 'a', label: 'Word jij al wakker?', correct: true },
+          { id: 'b', label: 'Wordt jij al wakker?', correct: false },
+          { id: 'c', label: 'Wordt jij al wakker!', correct: false },
+        ],
+        hint: 'Staat "jij" ná het werkwoord, dan valt de -t weg.',
+        explanation:
+          'Bij omdraaiing (word jij) valt de t weg. Maar: "jij wordt wakker" mét t.',
+      },
+      {
+        id: 'hw-ww-q5',
+        type: 'multiple-choice',
+        prompt: 'Welke letters zitten in \'t kofschip?',
+        answers: [
+          { id: 'a', label: 't, k, f, s, ch en p', correct: true },
+          { id: 'b', label: 'a, e, i, o en u', correct: false },
+          { id: 'c', label: 'b, d, g en z', correct: false },
+        ],
+        hint: 'Lees het woord zelf: \'t ko-f-s-ch-i-p.',
+        explanation:
+          "De letters van 't kofschip: t, k, f, s, ch, p. Eindigt de stam daarop, dan -te en -t.",
+      },
+    ],
+  },
+  {
+    id: 'quiz-huiswerk-rekenen',
+    world: 'germany',
+    title: 'Maaltafels en hoofdrekenen',
+    intro: 'Uit je hoofd, zonder papier. Klaar?',
+    reward: { xp: 130, coins: 55 },
+    questions: [
+      {
+        id: 'hw-rk-q1',
+        type: 'answer-door',
+        prompt: '7 × 8 = ?',
+        answers: [
+          { id: 'a', label: '56', correct: true },
+          { id: 'b', label: '54', correct: false },
+          { id: 'c', label: '64', correct: false },
+        ],
+        hint: '7 × 8 is hetzelfde als 8 × 7.',
+        explanation: '7 × 8 = 56.',
+      },
+      {
+        id: 'hw-rk-q2',
+        type: 'multiple-choice',
+        prompt: '144 : 12 = ?',
+        answers: [
+          { id: 'a', label: '12', correct: true },
+          { id: 'b', label: '14', correct: false },
+          { id: 'c', label: '11', correct: false },
+        ],
+        hint: 'Welk getal maal 12 geeft 144?',
+        explanation: '12 × 12 = 144, dus 144 : 12 = 12.',
+      },
+      {
+        id: 'hw-rk-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoeveel is 3/4 van 20?',
+        answers: [
+          { id: 'a', label: '15', correct: true },
+          { id: 'b', label: '12', correct: false },
+          { id: 'c', label: '5', correct: false },
+        ],
+        hint: 'Eerst 20 : 4, en dan maal 3.',
+        explanation: '20 : 4 = 5, en 5 × 3 = 15.',
+      },
+      {
+        id: 'hw-rk-q4',
+        type: 'multiple-choice',
+        prompt: 'Hoeveel centimeter is 2,5 meter?',
+        answers: [
+          { id: 'a', label: '250 cm', correct: true },
+          { id: 'b', label: '25 cm', correct: false },
+          { id: 'c', label: '2.500 cm', correct: false },
+        ],
+        hint: '1 meter is 100 centimeter.',
+        explanation: '2,5 × 100 = 250 cm.',
+      },
+      {
+        id: 'hw-rk-q5',
+        type: 'multiple-choice',
+        prompt: 'Een rechthoek is 8 m lang en 3 m breed. Hoe groot is de oppervlakte?',
+        answers: [
+          { id: 'a', label: '24 m²', correct: true },
+          { id: 'b', label: '22 m²', correct: false },
+          { id: 'c', label: '11 m²', correct: false },
+        ],
+        hint: 'Oppervlakte is lengte maal breedte.',
+        explanation: '8 × 3 = 24 vierkante meter. De omtrek zou 22 m zijn.',
+      },
+      {
+        id: 'hw-rk-q6',
+        type: 'multiple-choice',
+        prompt: 'Rond 3.847 af op honderdtallen.',
+        answers: [
+          { id: 'a', label: '3.800', correct: true },
+          { id: 'b', label: '3.900', correct: false },
+          { id: 'c', label: '4.000', correct: false },
+        ],
+        hint: 'Kijk naar de tientallen: 47 is minder dan 50.',
+        explanation: '47 is minder dan 50, dus je rondt naar beneden af: 3.800.',
+      },
+    ],
+  },
+
+  /* ========================== FRANKRIJK ============================= */
+  {
+    id: 'quiz-france-taal',
+    world: 'france',
+    title: 'Frans met Madame Chantal',
+    intro: 'Bonjour! Een paar woorden Frans om je te redden op reis.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'fr-taal-q1',
+        type: 'answer-door',
+        prompt: 'Wat betekent "bonjour"?',
+        answers: [
+          { id: 'a', label: 'Goedendag', correct: true },
+          { id: 'b', label: 'Tot ziens', correct: false },
+          { id: 'c', label: 'Alsjeblieft', correct: false },
+        ],
+        hint: '"Bon" is goed en "jour" is dag.',
+        explanation: 'Bonjour = goedendag. Bonsoir zeg je ’s avonds.',
+      },
+      {
+        id: 'fr-taal-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "dank je wel" in het Frans?',
+        answers: [
+          { id: 'a', label: 'Merci', correct: true },
+          { id: 'b', label: 'Pardon', correct: false },
+          { id: 'c', label: 'Salut', correct: false },
+        ],
+        hint: 'Het lijkt op ons woord "merci", dat wij ook gebruiken.',
+        explanation: 'Merci = dank je wel. Merci beaucoup is dank je wel.',
+      },
+      {
+        id: 'fr-taal-q3',
+        type: 'multiple-choice',
+        prompt: 'Je wil een broodje kopen. Wat vraag je?',
+        answers: [
+          { id: 'a', label: 'Un pain, s’il vous plaît', correct: true },
+          { id: 'b', label: 'Un chien, s’il vous plaît', correct: false },
+          { id: 'c', label: 'Une voiture, s’il vous plaît', correct: false },
+        ],
+        hint: 'Pas op: "chien" is hond en "voiture" is auto.',
+        explanation: 'Pain is brood. S’il vous plaît betekent alstublieft.',
+      },
+      {
+        id: 'fr-taal-q4',
+        type: 'multiple-choice',
+        prompt: 'Tel mee: un, deux, trois, ... ?',
+        answers: [
+          { id: 'a', label: 'quatre', correct: true },
+          { id: 'b', label: 'cinq', correct: false },
+          { id: 'c', label: 'six', correct: false },
+        ],
+        hint: 'Je bent bij drie; wat komt er dan?',
+        explanation: 'Un, deux, trois, quatre, cinq: één tot vijf.',
+      },
+      {
+        id: 'fr-taal-q5',
+        type: 'multiple-choice',
+        prompt: 'Wat betekent "l’école"?',
+        answers: [
+          { id: 'a', label: 'De school', correct: true },
+          { id: 'b', label: 'De winkel', correct: false },
+          { id: 'c', label: 'Het strand', correct: false },
+        ],
+        hint: 'Ons woord "school" lijkt erop.',
+        explanation: 'L’école is de school.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-france-1',
+    world: 'france',
+    title: 'Frankrijk-quiz',
+    intro: 'Madame Chantal wil weten of je goed hebt rondgekeken.',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'fr-q1',
+        type: 'answer-door',
+        prompt: 'Wat is de hoofdstad van Frankrijk?',
+        answers: [
+          { id: 'a', label: 'Parijs', correct: true },
+          { id: 'b', label: 'Lyon', correct: false },
+          { id: 'c', label: 'Marseille', correct: false },
+        ],
+        hint: 'Daar staat de beroemde ijzeren toren.',
+        explanation: 'Parijs, met de Eiffeltoren van 330 meter hoog.',
+      },
+      {
+        id: 'fr-q2',
+        type: 'multiple-choice',
+        prompt: 'Waarvan is de Eiffeltoren gemaakt?',
+        answers: [
+          { id: 'a', label: 'IJzer', correct: true },
+          { id: 'b', label: 'Hout', correct: false },
+          { id: 'c', label: 'Glas', correct: false },
+        ],
+        hint: 'Het roest als je er niet voor zorgt.',
+        explanation:
+          'Hij is van ijzer en wordt daarom om de zeven jaar helemaal opnieuw geschilderd.',
+      },
+      {
+        id: 'fr-q3',
+        type: 'multiple-choice',
+        prompt: 'Waar staan de beroemde kastelen van Frankrijk op een rij?',
+        answers: [
+          { id: 'a', label: 'Langs de rivier de Loire', correct: true },
+          { id: 'b', label: 'In de woestijn', correct: false },
+          { id: 'c', label: 'Op een eiland', correct: false },
+        ],
+        hint: 'Het is de langste rivier van Frankrijk.',
+        explanation: 'Langs de Loire staan honderden kastelen, vaak met torentjes.',
+      },
+      {
+        id: 'fr-q4',
+        type: 'multiple-choice',
+        prompt: 'Welke paarse plant groeit in grote velden in de Provence?',
+        answers: [
+          { id: 'a', label: 'Lavendel', correct: true },
+          { id: 'b', label: 'Tulpen', correct: false },
+          { id: 'c', label: 'Cactussen', correct: false },
+        ],
+        hint: 'Hij ruikt heel sterk en zit vaak in zeep.',
+        explanation: 'Lavendel. In juli kleuren hele heuvels paars.',
+      },
+      {
+        id: 'fr-q5',
+        type: 'true-false',
+        prompt: 'Frankrijk is het grootste land van de Europese Unie.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Denk aan oppervlakte, niet aan het aantal mensen.',
+        explanation: 'In oppervlakte is Frankrijk het grootste land van de EU.',
+      },
+    ],
+  },
+
+  /* =========================== DUITSLAND ============================ */
+  {
+    id: 'quiz-germany-taal',
+    world: 'germany',
+    title: 'Duits met Herr Lukas',
+    intro: 'Guten Tag! Duits lijkt vaak op Nederlands.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'de-taal-q1',
+        type: 'answer-door',
+        prompt: 'Wat betekent "guten Tag"?',
+        answers: [
+          { id: 'a', label: 'Goedendag', correct: true },
+          { id: 'b', label: 'Goedenacht', correct: false },
+          { id: 'c', label: 'Tot morgen', correct: false },
+        ],
+        hint: 'Het lijkt heel erg op het Nederlands.',
+        explanation: 'Guten Tag = goedendag. Gute Nacht is goedenacht.',
+      },
+      {
+        id: 'de-taal-q2',
+        type: 'multiple-choice',
+        prompt: 'Hoe zeg je "dank je wel" in het Duits?',
+        answers: [
+          { id: 'a', label: 'Danke', correct: true },
+          { id: 'b', label: 'Bitte', correct: false },
+          { id: 'c', label: 'Tschüss', correct: false },
+        ],
+        hint: '"Bitte" is alsjeblieft en "Tschüss" is dag.',
+        explanation: 'Danke = dank je. Danke schön is hartelijk dank.',
+      },
+      {
+        id: 'de-taal-q3',
+        type: 'multiple-choice',
+        prompt: 'Wat betekent "das Wasser"?',
+        answers: [
+          { id: 'a', label: 'Het water', correct: true },
+          { id: 'b', label: 'De was', correct: false },
+          { id: 'c', label: 'Het weer', correct: false },
+        ],
+        hint: 'Spreek het hardop uit, dan hoor je het.',
+        explanation: 'Das Wasser is het water. Veel Duitse woorden lijken op de onze.',
+      },
+      {
+        id: 'de-taal-q4',
+        type: 'multiple-choice',
+        prompt: 'Tel mee: eins, zwei, drei, ... ?',
+        answers: [
+          { id: 'a', label: 'vier', correct: true },
+          { id: 'b', label: 'fünf', correct: false },
+          { id: 'c', label: 'sechs', correct: false },
+        ],
+        hint: 'In het Duits is het bijna hetzelfde als bij ons.',
+        explanation: 'Eins, zwei, drei, vier, fünf.',
+      },
+      {
+        id: 'de-taal-q5',
+        type: 'true-false',
+        prompt: 'In het Duits schrijf je élk zelfstandig naamwoord met een hoofdletter.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Kijk naar "das Wasser" en "guten Tag".',
+        explanation:
+          'Klopt: der Hund, die Schule, das Haus. Bij ons alleen aan het begin van een zin of bij namen.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-germany-1',
+    world: 'germany',
+    title: 'Duitsland-quiz',
+    intro: 'Herr Lukas heeft een paar vragen over zijn land.',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'de-q1',
+        type: 'answer-door',
+        prompt: 'Wat is de hoofdstad van Duitsland?',
+        answers: [
+          { id: 'a', label: 'Berlijn', correct: true },
+          { id: 'b', label: 'München', correct: false },
+          { id: 'c', label: 'Hamburg', correct: false },
+        ],
+        hint: 'Daar stond vroeger een muur dwars door de stad.',
+        explanation: 'Berlijn. Tot 1989 liep er een muur dwars doorheen.',
+      },
+      {
+        id: 'de-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat gebeurde er in 1989 in Berlijn?',
+        answers: [
+          { id: 'a', label: 'De Muur ging open', correct: true },
+          { id: 'b', label: 'De stad werd gebouwd', correct: false },
+          { id: 'c', label: 'Er kwam een nieuwe rivier', correct: false },
+        ],
+        hint: 'Het lijkt op wat er in Nicosia nog steeds speelt.',
+        explanation:
+          'De Berlijnse Muur ging open en Duitsland werd weer één land. Cyprus is nog altijd verdeeld.',
+      },
+      {
+        id: 'de-q3',
+        type: 'multiple-choice',
+        prompt: 'Hoe heet het grote bosgebied in het zuidwesten van Duitsland?',
+        answers: [
+          { id: 'a', label: 'Het Zwarte Woud', correct: true },
+          { id: 'b', label: 'Het Groene Woud', correct: false },
+          { id: 'c', label: 'De Ardennen', correct: false },
+        ],
+        hint: 'Daar komen de koekoeksklokken vandaan.',
+        explanation:
+          'Het Zwarte Woud heet zo omdat de dennen er zo dicht staan dat het er donker is.',
+      },
+      {
+        id: 'de-q4',
+        type: 'multiple-choice',
+        prompt: 'Welke rivier stroomt langs veel Duitse burchten?',
+        answers: [
+          { id: 'a', label: 'De Rijn', correct: true },
+          { id: 'b', label: 'De Nijl', correct: false },
+          { id: 'c', label: 'De Theems', correct: false },
+        ],
+        hint: 'Die rivier stroomt ook door Nederland naar zee.',
+        explanation: 'De Rijn. Op de heuvels erlangs staan tientallen oude burchten.',
+      },
+      {
+        id: 'de-q5',
+        type: 'multiple-choice',
+        prompt: 'Duitsland grenst aan België. Aan hoeveel landen grenst het in totaal?',
+        answers: [
+          { id: 'a', label: 'Negen', correct: true },
+          { id: 'b', label: 'Drie', correct: false },
+          { id: 'c', label: 'Twintig', correct: false },
+        ],
+        hint: 'Het is een getal onder de tien, maar meer dan vijf.',
+        explanation:
+          'Negen buurlanden. Daarmee heeft Duitsland de meeste buren van heel Europa.',
+      },
+    ],
+  },
+
+  /* ============================ ENGELAND ============================ */
+  {
+    id: 'quiz-england-taal',
+    world: 'england',
+    title: 'Engels met Mister Oliver',
+    intro: 'Hello! Engels ken je vast al een beetje van Roblox.',
+    reward: { xp: 110, coins: 45 },
+    questions: [
+      {
+        id: 'en-taal-q1',
+        type: 'answer-door',
+        prompt: 'Wat betekent "thank you"?',
+        answers: [
+          { id: 'a', label: 'Dank je wel', correct: true },
+          { id: 'b', label: 'Tot ziens', correct: false },
+          { id: 'c', label: 'Waar is het?', correct: false },
+        ],
+        hint: 'Je zegt het als iemand je helpt.',
+        explanation: 'Thank you = dank je wel.',
+      },
+      {
+        id: 'en-taal-q2',
+        type: 'multiple-choice',
+        prompt: 'Iemand vraagt: "How old are you?" Wat wil hij weten?',
+        answers: [
+          { id: 'a', label: 'Hoe oud je bent', correct: true },
+          { id: 'b', label: 'Hoe je heet', correct: false },
+          { id: 'c', label: 'Waar je woont', correct: false },
+        ],
+        hint: '"Old" betekent oud.',
+        explanation: 'How old are you = hoe oud ben je. Antwoord: "I am ten."',
+      },
+      {
+        id: 'en-taal-q3',
+        type: 'multiple-choice',
+        prompt: 'Wat is "de brug" in het Engels?',
+        answers: [
+          { id: 'a', label: 'bridge', correct: true },
+          { id: 'b', label: 'bright', correct: false },
+          { id: 'c', label: 'brick', correct: false },
+        ],
+        hint: 'Denk aan London Bridge.',
+        explanation: 'Bridge = brug. Brick is baksteen.',
+      },
+      {
+        id: 'en-taal-q4',
+        type: 'multiple-choice',
+        prompt: 'Tel mee: one, two, three, ... ?',
+        answers: [
+          { id: 'a', label: 'four', correct: true },
+          { id: 'b', label: 'five', correct: false },
+          { id: 'c', label: 'for', correct: false },
+        ],
+        hint: '"For" klinkt hetzelfde maar betekent "voor".',
+        explanation: 'One, two, three, four, five.',
+      },
+      {
+        id: 'en-taal-q5',
+        type: 'multiple-choice',
+        prompt: 'Je bent iets kwijt. Wat vraag je?',
+        answers: [
+          { id: 'a', label: 'Where is it?', correct: true },
+          { id: 'b', label: 'What is it?', correct: false },
+          { id: 'c', label: 'Who is it?', correct: false },
+        ],
+        hint: '"Where" gaat over een plaats.',
+        explanation: 'Where is it? = waar is het? What = wat, who = wie.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-england-1',
+    world: 'england',
+    title: 'Engeland-quiz',
+    intro: 'Mister Oliver test of je goed hebt opgelet.',
+    reward: { xp: 120, coins: 50 },
+    questions: [
+      {
+        id: 'en-q1',
+        type: 'answer-door',
+        prompt: 'Welke rivier stroomt door Londen?',
+        answers: [
+          { id: 'a', label: 'De Theems', correct: true },
+          { id: 'b', label: 'De Seine', correct: false },
+          { id: 'c', label: 'De Rijn', correct: false },
+        ],
+        hint: 'De Seine hoort bij Parijs.',
+        explanation: 'De Theems. Tower Bridge gaat open als er een groot schip langs moet.',
+      },
+      {
+        id: 'en-q2',
+        type: 'multiple-choice',
+        prompt: 'Wat is Stonehenge?',
+        answers: [
+          { id: 'a', label: 'Een kring van enorme rechtopstaande stenen', correct: true },
+          { id: 'b', label: 'Een oude brug', correct: false },
+          { id: 'c', label: 'Een kasteel', correct: false },
+        ],
+        hint: '"Stone" betekent steen.',
+        explanation:
+          'Een steenkring van bijna 5.000 jaar oud. Niemand weet zeker hoe ze die stenen daar kregen.',
+      },
+      {
+        id: 'en-q3',
+        type: 'multiple-choice',
+        prompt: 'Waarom zijn de kliffen van Dover wit?',
+        answers: [
+          { id: 'a', label: 'Ze bestaan uit krijt', correct: true },
+          { id: 'b', label: 'Ze zijn geverfd', correct: false },
+          { id: 'c', label: 'Er ligt altijd sneeuw', correct: false },
+        ],
+        hint: 'Denk aan waarmee je op een schoolbord schrijft.',
+        explanation:
+          'Krijt, gemaakt van miljoenen piepkleine zeediertjes. Vanuit Frankrijk zie je ze liggen.',
+      },
+      {
+        id: 'en-q4',
+        type: 'multiple-choice',
+        prompt: 'Aan welke kant van de weg rijden ze in Engeland?',
+        answers: [
+          { id: 'a', label: 'Links', correct: true },
+          { id: 'b', label: 'Rechts', correct: false },
+          { id: 'c', label: 'In het midden', correct: false },
+        ],
+        hint: 'Andersom dan bij ons.',
+        explanation: 'Links. Kijk dus goed uit als je oversteekt!',
+      },
+      {
+        id: 'en-q5',
+        type: 'true-false',
+        prompt: 'Je kunt met de trein onder de zee door van Frankrijk naar Engeland.',
+        answers: [
+          { id: 'waar', label: 'Waar', correct: true },
+          { id: 'niet-waar', label: 'Niet waar', correct: false },
+        ],
+        hint: 'Er loopt een tunnel onder het Kanaal.',
+        explanation: 'De Kanaaltunnel is 50 km lang en de trein doet er ongeveer 35 minuten over.',
+      },
+    ],
+  },
 ];
 
 const QUIZ_BY_ID = new Map(QUIZZES.map((q) => [q.id, q]));

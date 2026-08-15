@@ -421,6 +421,7 @@ export const TURKEY_WORLD: WorldDefinition = {
     coins: 70,
     badge: 'badge-turkey',
     stamp: 'turkey',
+    unlockCountry: 'france',
     souvenir: 'souvenir-turkey-lamp',
   },
 };

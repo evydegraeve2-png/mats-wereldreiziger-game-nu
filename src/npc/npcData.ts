@@ -334,6 +334,98 @@ export const NPCS: readonly NpcDef[] = [
       },
     ],
   },
+  {
+    id: 'npc-madame-chantal',
+    world: 'france',
+    name: 'Madame Chantal',
+    role: 'Gids in Parijs',
+    colors: { skin: '#f0c9a8', shirt: '#0055a4', pants: '#2b2b33', hat: '#ef4135' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Bonjour Mats! Welkom in Parijs. Kijk maar eens omhoog naar de toren.',
+        choices: [
+          { label: 'Wat moet ik doen?', action: { type: 'goto', node: 'mission' } },
+          { label: 'Leer me Frans!', action: { type: 'start-quiz', quizId: 'quiz-france-taal' } },
+          { label: 'Vragen over Frankrijk', action: { type: 'start-quiz', quizId: 'quiz-france-1' } },
+          { label: 'Geef me taalhuiswerk', action: { type: 'start-quiz', quizId: 'quiz-huiswerk-taal' } },
+          { label: 'Au revoir!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'mission',
+        text: 'Verzamel acht sterren over de daken, langs de Loire en door de lavendel. Bij elke poort stel ik een vraag.',
+        choices: [
+          { label: 'Allez!', action: { type: 'give-mission', missionId: 'france-stars' } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'npc-herr-lukas',
+    world: 'germany',
+    name: 'Herr Lukas',
+    role: 'Gids in Berlijn',
+    colors: { skin: '#e8c4a4', shirt: '#dd0000', pants: '#2b2b33', hat: '#ffce00' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Guten Tag, Mats! Duits lijkt vaak op Nederlands. Luister maar.',
+        choices: [
+          { label: 'Wat moet ik doen?', action: { type: 'goto', node: 'mission' } },
+          { label: 'Leer me Duits!', action: { type: 'start-quiz', quizId: 'quiz-germany-taal' } },
+          { label: 'Vragen over Duitsland', action: { type: 'start-quiz', quizId: 'quiz-germany-1' } },
+          { label: 'Geef me rekenhuiswerk', action: { type: 'start-quiz', quizId: 'quiz-huiswerk-rekenen' } },
+          { label: 'Tschüss!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'mission',
+        text: 'Acht sterren: over de daken van Berlijn, langs de burchten van de Rijn en door het Zwarte Woud.',
+        choices: [
+          { label: 'Los geht’s!', action: { type: 'give-mission', missionId: 'germany-stars' } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'npc-mister-oliver',
+    world: 'england',
+    name: 'Mister Oliver',
+    role: 'Gids in Londen',
+    colors: { skin: '#f0c9a8', shirt: '#00247d', pants: '#3a3a44', hat: '#cf142b' },
+    startNode: 'start',
+    nodes: [
+      {
+        id: 'start',
+        text: 'Hello Mats! Engels ken je vast al een beetje van Roblox, of niet?',
+        choices: [
+          { label: 'Wat moet ik doen?', action: { type: 'goto', node: 'mission' } },
+          { label: 'Leer me Engels!', action: { type: 'start-quiz', quizId: 'quiz-england-taal' } },
+          { label: 'Vragen over Engeland', action: { type: 'start-quiz', quizId: 'quiz-england-1' } },
+          {
+            label: 'Geef me werkwoordenhuiswerk',
+            action: { type: 'start-quiz', quizId: 'quiz-huiswerk-werkwoorden' },
+          },
+          { label: 'Goodbye!', action: { type: 'close' } },
+        ],
+      },
+      {
+        id: 'mission',
+        text: 'Acht sterren: over de daken van Londen, tussen de stenen van Stonehenge en boven op de witte kliffen.',
+        choices: [
+          { label: 'Let’s go!', action: { type: 'give-mission', missionId: 'england-stars' } },
+          { label: 'Terug', action: { type: 'goto', node: 'start' } },
+        ],
+      },
+    ],
+  },
 ];
 
 const NPC_BY_ID = new Map(NPCS.map((n) => [n.id, n]));
