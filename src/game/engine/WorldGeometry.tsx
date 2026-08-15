@@ -113,6 +113,16 @@ export function WorldGeometry({ world, collision, shadows }: Props) {
         </mesh>
       ))}
 
+      {/* Sierblokken: geen botsing, wel te zien. Denk aan legonoppen. */}
+      {world.platforms
+        .filter((p) => p.decorative)
+        .map((p) => (
+          <mesh key={p.id} position={p.position} castShadow={false} receiveShadow={shadows}>
+            <boxGeometry args={[p.size[0], p.size[1], p.size[2]]} />
+            <meshLambertMaterial color={p.color} />
+          </mesh>
+        ))}
+
       {/* Rode waarschuwingsrand rond elke tegel die kan wegvallen. */}
       {bodies
         .filter((b) => b.kind === 'vanishing')

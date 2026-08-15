@@ -8,6 +8,9 @@ import {
   lift,
   movingPlatform,
   obbyStretch,
+  secretWall,
+  sideWall,
+  studsFor,
   prop,
   rotatingBar,
   scatterProps,
@@ -186,6 +189,24 @@ const platforms: PlatformDef[] = [
   ...lasersFor(stretchLarnaca, { color: '#ff2d55' }),
   ...lasersFor(stretchNicosia, { color: '#4fd1ff' }),
   ...lasersFor(stretchPaphos, { color: '#ff9f0a' }),
+
+  // Legonoppen boven op de brede blokken.
+  ...studsFor(stretchLarnaca),
+  ...studsFor(stretchNicosia),
+  ...studsFor(stretchPaphos),
+
+  // De Venetiaanse muren langs het pad in Nicosia: massief, dus je loopt
+  // eromheen. Ze staan buiten de looplijn (x = ±6).
+  sideWall('cy-wall-1', [-6, tileY + 2, tileZ(1)], [1.2, 5, 12], STONE, DECK_ACCENT),
+  sideWall('cy-wall-2', [6, tileY + 2, tileZ(3)], [1.2, 5, 12], STONE, DECK_ACCENT),
+  sideWall('cy-wall-3', [-6, atStage(stretchNicosia, 8)[1] + 2, atStage(stretchNicosia, 8)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
+  sideWall('cy-wall-4', [6, atStage(stretchNicosia, 13)[1] + 2, atStage(stretchNicosia, 13)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
+
+  // Geheime muren: ze verdwijnen als je ze aanraakt, met een rode rand
+  // eromheen als aanwijzing. Erachter liggen extra munten.
+  secretWall('cy-secret-1', [4.6, atStage(stretchLarnaca, 12)[1] + 1.4, atStage(stretchLarnaca, 12)[2]], [2.6, 2.6, 0.5], '#c98b52'),
+  secretWall('cy-secret-2', [-4.6, atStage(stretchNicosia, 6)[1] + 1.4, atStage(stretchNicosia, 6)[2]], [2.6, 2.6, 0.5], STONE),
+  secretWall('cy-secret-3', [4.6, atStage(stretchPaphos, 12)[1] + 1.4, atStage(stretchPaphos, 12)[2]], [2.6, 2.6, 0.5], SUN),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -283,6 +304,11 @@ const collectibles: CollectibleDef[] = [
     Math.max(4, half),
   ),
   ...coinLine('cy-coin-g', [-4, finish.y + 1.5, finish.z - 2], [4, finish.y + 1.5, finish.z - 2], 4, 2),
+
+  // Achter de geheime muren liggen extra munten. Wie ze vindt, verdient ze.
+  collectible('cy-secret-coin-1', 'coin', [6.4, atStage(stretchLarnaca, 12)[1] + 1.2, atStage(stretchLarnaca, 12)[2]], 5),
+  collectible('cy-secret-coin-2', 'coin', [-6.4, atStage(stretchNicosia, 6)[1] + 1.2, atStage(stretchNicosia, 6)[2]], 5),
+  collectible('cy-secret-coin-3', 'coin', [6.4, atStage(stretchPaphos, 12)[1] + 1.2, atStage(stretchPaphos, 12)[2]], 5),
 ];
 
 const props: PropDef[] = [

@@ -102,13 +102,14 @@ const LANES = [0, 1.8, 0, -1.8] as const;
  * zes soorten stages, slingert links en rechts, klimt af en toe steil
  * omhoog, en gebruikt een kleurenpalet zodat het niet één saaie kleur is.
  *
- * De zes stages die elkaar afwisselen:
+ * De zeven stages die elkaar afwisselen:
  *  0  breed rustpunt
  *  1  wegvallende tegel (verdwijnt na 0,55s)
  *  2  bewegend blok
  *  3  smalle balk om over te balanceren
  *  4  klimtrede: steil omhoog
  *  5  springplank die je omhoog schiet
+ *  6  draaischijf: je draait mee, dus blijven lopen
  *
  * De afstanden zijn zo gekozen dat elke sprong haalbaar blijft. Het
  * laatste platform ligt altijd weer op x = 0, zodat poorten en vlaggen
@@ -147,7 +148,7 @@ export function obbyStretch(opts: {
   let y = from[1];
 
   for (let i = 0; i < stages; i += 1) {
-    const kind = i % 6;
+    const kind = i % 7;
     const last = i === stages - 1;
     // Klimtredes gaan een flink stuk steiler omhoog dan de rest.
     if (i > 0) y += kind === 4 ? rise + 1.0 : rise;
@@ -175,8 +176,8 @@ export function obbyStretch(opts: {
         );
         break;
       case 3:
-        // Smalle balk: recht lopen of eraf.
-        out.push(staticPlatform(id, [x, y, z], [2.2, 1, 3.4], color, accent));
+        // Heel smalle balk: recht lopen of eraf.
+        out.push(staticPlatform(id, [x, y, z], [1.6, 1, 3.4], color, accent));
         break;
       case 4:
         // Klimtrede.
@@ -185,11 +186,90 @@ export function obbyStretch(opts: {
       case 5:
         out.push(bouncyPad(id, [x, y, z], [2.8, 0.6, 3], bouncy, 15));
         break;
+      case 6:
+        // Draaischijf: breed genoeg om op te landen, maar hij draait onder
+        // je voeten weg. Traag gehouden, anders is het niet meer te doen.
+        out.push(spinningDisc(id, [x, y, z], [4.6, 0.7, 4.6], color, 0.5 + (i % 2) * 0.2));
+        break;
       default:
         out.push(staticPlatform(id, [x, y, z], [4.5, 1, 4], color, accent));
     }
   }
   return out;
+}
+
+/**
+ * Draaischijf: een breed, plat blok dat om zijn as draait. Je kunt erop
+ * staan en draait mee, dus je moet lopen om op je plek te blijven.
+ */
+export function spinningDisc(
+  id: string,
+  position: Vec3,
+  size: Size3,
+  color: string,
+  speed = 0.6,
+): PlatformDef {
+  return { id, kind: 'rotating', position, size, color, rotating: { speed } };
+}
+
+/**
+ * Legonoppen boven op een blok. Puur sier: je loopt er dwars doorheen.
+ * Vier noppen per blok, netjes binnen de rand.
+ */
+export function studsFor(platforms: readonly PlatformDef[], color?: string): PlatformDef[] {
+  const out: PlatformDef[] = [];
+  for (const p of platforms) {
+    // Alleen op blokken waar je echt op staat, en die breed genoeg zijn.
+    if (p.kind !== 'static' || p.size[0] < 3 || p.size[2] < 3) continue;
+    const top = p.position[1] + p.size[1] / 2;
+    const ox = p.size[0] * 0.22;
+    const oz = p.size[2] * 0.22;
+    let n = 0;
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        n += 1;
+        out.push({
+          id: `${p.id}-stud-${n}`,
+          kind: 'static',
+          position: [p.position[0] + sx * ox, top + 0.14, p.position[2] + sz * oz],
+          size: [0.7, 0.28, 0.7],
+          color: color ?? p.accent ?? p.color,
+          decorative: true,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Muur naast het pad. Massief, dus je moet eromheen. Staat bewust náást
+ * de looplijn zodat de route zelf altijd begaanbaar blijft.
+ */
+export function sideWall(
+  id: string,
+  position: Vec3,
+  size: Size3,
+  color: string,
+  accent?: string,
+): PlatformDef {
+  return { id, kind: 'static', position, size, color, accent };
+}
+
+/**
+ * Geheime muur: blijft staan tot je hem aanraakt en verdwijnt dan. Er zit
+ * automatisch een rode rand omheen (zie WorldGeometry), zodat je ziet dat
+ * er iets gaat gebeuren. Erachter kun je iets verstoppen.
+ */
+export function secretWall(
+  id: string,
+  position: Vec3,
+  size: Size3,
+  color: string,
+  delay = 0.8,
+  respawn = 6,
+): PlatformDef {
+  return { id, kind: 'vanishing', position, size, color, vanishing: { delay, respawn } };
 }
 
 /**

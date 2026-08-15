@@ -8,6 +8,8 @@ import {
   lift,
   movingPlatform,
   obbyStretch,
+  secretWall,
+  studsFor,
   prop,
   rotatingBar,
   scatterProps,
@@ -156,6 +158,14 @@ const platforms: PlatformDef[] = [
   // Laserstralen in de gaten.
   ...lasersFor(stretchPamukkale, { color: '#4fd1ff' }),
   ...lasersFor(stretchCappadocie, { color: '#ff9f0a' }),
+
+  // Legonoppen op de brede blokken.
+  ...studsFor(stretchPamukkale),
+  ...studsFor(stretchCappadocie),
+
+  // Geheime muren met munten erachter.
+  secretWall('tr-secret-1', [4.6, atStage(stretchPamukkale, 12)[1] + 1.4, atStage(stretchPamukkale, 12)[2]], [2.6, 2.6, 0.5], CHALK),
+  secretWall('tr-secret-2', [-4.6, atStage(stretchCappadocie, 8)[1] + 1.4, atStage(stretchCappadocie, 8)[2]], [2.6, 2.6, 0.5], ROCK),
 ];
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
@@ -251,6 +261,10 @@ const collectibles: CollectibleDef[] = [
     4,
     2,
   ),
+
+  // Achter de geheime muren.
+  collectible('tr-secret-coin-1', 'coin', [6.4, atStage(stretchPamukkale, 12)[1] + 1.2, atStage(stretchPamukkale, 12)[2]], 5),
+  collectible('tr-secret-coin-2', 'coin', [-6.4, atStage(stretchCappadocie, 8)[1] + 1.2, atStage(stretchCappadocie, 8)[2]], 5),
 ];
 
 const props: PropDef[] = [
