@@ -217,6 +217,123 @@ function PropModel({ def, shadows }: { def: PropDef; shadows: boolean }) {
         </group>
       );
 
+    case 'eiffel':
+      /*
+       * Eigen ontwerp, geen namaak: vier schuine poten, twee platforms en
+       * een spits. Genoeg om er van een afstand als de toren uit te zien.
+       */
+      return (
+        <group>
+          {[
+            [-1, -1],
+            [-1, 1],
+            [1, -1],
+            [1, 1],
+          ].map(([sx, sz]) => (
+            <mesh
+              key={`poot-${sx}${sz}`}
+              position={[sx * 1.5, 2.4, sz * 1.5]}
+              rotation={[sz * 0.16, 0, -sx * 0.16]}
+              castShadow={shadows}
+            >
+              <boxGeometry args={[0.45, 5.2, 0.45]} />
+              <meshLambertMaterial color={color} />
+            </mesh>
+          ))}
+          <mesh position={[0, 5, 0]} castShadow={shadows}>
+            <boxGeometry args={[3.4, 0.45, 3.4]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+          <mesh position={[0, 8, 0]} castShadow={shadows}>
+            <boxGeometry args={[1.9, 4.6, 1.9]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh position={[0, 10.6, 0]}>
+            <boxGeometry args={[2.3, 0.35, 2.3]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+          <mesh position={[0, 13, 0]} castShadow={shadows}>
+            <boxGeometry args={[0.9, 4, 0.9]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh position={[0, 15.6, 0]}>
+            <boxGeometry args={[0.22, 2.2, 0.22]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+        </group>
+      );
+
+    case 'clocktower':
+      // Hoge toren met een wijzerplaat en een puntdak.
+      return (
+        <group>
+          <mesh position={[0, 5, 0]} castShadow={shadows}>
+            <boxGeometry args={[2.2, 10, 2.2]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          {[0, Math.PI / 2].map((r, i) => (
+            <mesh key={`plaat-${i}`} position={[0, 9, 0]} rotation={[0, r, 0]}>
+              <boxGeometry args={[1.7, 1.7, 2.35]} />
+              <meshLambertMaterial color={accent} />
+            </mesh>
+          ))}
+          <mesh position={[0, 10.6, 0]} castShadow={shadows}>
+            <boxGeometry args={[2.5, 0.5, 2.5]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+          <mesh position={[0, 12.2, 0]} rotation={[0, Math.PI / 4, 0]} castShadow={shadows}>
+            <coneGeometry args={[1.6, 3, 4]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+        </group>
+      );
+
+    case 'gate':
+      // Twee zuilen met een brede balk erover.
+      return (
+        <group>
+          {[-1, 1].map((sx) => (
+            <mesh key={`zuil-${sx}`} position={[sx * 2.2, 3, 0]} castShadow={shadows}>
+              <boxGeometry args={[1.1, 6, 1.4]} />
+              <meshLambertMaterial color={color} />
+            </mesh>
+          ))}
+          <mesh position={[0, 6.6, 0]} castShadow={shadows}>
+            <boxGeometry args={[6.4, 1.2, 1.7]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+          <mesh position={[0, 7.6, 0]}>
+            <boxGeometry args={[2.4, 0.9, 1.2]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+        </group>
+      );
+
+    case 'windmill':
+      // Molen met vier wieken.
+      return (
+        <group>
+          <mesh position={[0, 2.6, 0]} castShadow={shadows}>
+            <cylinderGeometry args={[1.1, 1.7, 5.2, 8]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh position={[0, 5.6, 0]} castShadow={shadows}>
+            <coneGeometry args={[1.5, 1.6, 8]} />
+            <meshLambertMaterial color={accent} />
+          </mesh>
+          {[0, 1, 2, 3].map((i) => (
+            <mesh
+              key={`wiek-${i}`}
+              position={[0, 5.2, 1.2]}
+              rotation={[0, 0, (i * Math.PI) / 2 + 0.4]}
+            >
+              <boxGeometry args={[0.4, 5.4, 0.16]} />
+              <meshLambertMaterial color={accent} />
+            </mesh>
+          ))}
+        </group>
+      );
+
     case 'atomium':
       // Origineel ontwerp: negen bollen in een kubusvorm, verbonden met staven.
       return (

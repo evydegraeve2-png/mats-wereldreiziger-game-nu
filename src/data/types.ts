@@ -98,6 +98,10 @@ export type PropKind =
   | 'cactus'
   | 'waffle-stand'
   | 'atomium'
+  | 'eiffel' // ijzeren toren met vier poten en een spits
+  | 'clocktower' // hoge toren met een wijzerplaat, zoals Big Ben
+  | 'gate' // twee zuilen met een balk erover, zoals een triomfpoort
+  | 'windmill' // molen met vier wieken
   | 'sign';
 
 export interface PropDef {

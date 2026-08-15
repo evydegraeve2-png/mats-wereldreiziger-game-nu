@@ -82,10 +82,14 @@ export const FRANCE_WORLD: WorldDefinition = buildEuropeWorld({
     prop('fr-house-4', 'housing', [24, 0, -16], { scale: 2, color: '#efe6d2', accent: RED }),
     prop('fr-sign', 'sign', [-5, 0, -14], { label: 'Paris', color: BLUE }),
     prop('fr-flag', 'flag', [7, 0, -20], { color: BLUE }),
-    // De toren: drie obelisken op elkaar als silhouet in de verte.
-    prop('fr-tower-1', 'obelisk', [-26, 0, 40], { scale: 4.5, color: '#8a7f6a', accent: GOLD }),
-    prop('fr-tower-2', 'obelisk', [-26, 9, 40], { scale: 3, color: '#8a7f6a', accent: GOLD }),
-    prop('fr-tower-3', 'obelisk', [-26, 16, 40], { scale: 1.8, color: '#8a7f6a', accent: GOLD }),
+    // De ijzeren toren, groot en dichtbij zodat je hem echt ziet staan.
+    prop('fr-eiffel', 'eiffel', [-22, 0, 42], { scale: 2.2, color: '#8a7f6a', accent: GOLD }),
+    prop('fr-eiffel-2', 'eiffel', [26, 0, 96], { scale: 1.3, color: '#8a7f6a', accent: GOLD }),
+    // Een triomfpoort aan het begin van de laan.
+    prop('fr-arc', 'gate', [20, 0, 22], { scale: 1.6, color: STONE, accent: '#d8cfb8' }),
+    // Molens in de Provence.
+    prop('fr-mill-1', 'windmill', [-24, 0, 120], { scale: 1.4, color: STONE, accent: '#8a6a4a' }),
+    prop('fr-mill-2', 'windmill', [24, 0, 140], { scale: 1.2, color: STONE, accent: '#8a6a4a' }),
     ...scatterProps('fr-tree-l', 'palm', 7, { x: [-30, -10], z: [10, 70], y: 0 }, { color: '#4f7a3a' }),
     ...scatterProps('fr-tree-r', 'palm', 7, { x: [10, 30], z: [10, 70], y: 0 }, { color: '#4f7a3a' }),
     ...scatterProps('fr-lav-l', 'cactus', 6, { x: [-28, -12], z: [80, 130], y: 0 }, { color: LAVENDER }),

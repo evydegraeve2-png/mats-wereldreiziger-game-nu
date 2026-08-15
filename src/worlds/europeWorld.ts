@@ -134,7 +134,21 @@ export function buildEuropeWorld(config: EuropeWorldConfig): WorldDefinition {
 
   const endA = stretchA[stretchA.length - 1].position;
   const m1 = { y: endA[1] + 0.26, z: endA[2] + 6 };
-  const m2 = { y: m1.y + 0.4, z: m1.z + 5 };
+
+  /*
+   * Klimwand middenin de route.
+   *
+   * Hier kún je niet omheen: de volgende richel hangt vijf hoog, veel te
+   * ver om te springen. Je moet de springknop ingedrukt houden en klimmen.
+   * De autopilot doet dat in de test ook, dus we weten dat het haalbaar is.
+   */
+  const klimHoogte = 5;
+  /** Voet van de ladder: op de rand van het platform eronder. */
+  const klimVoet = { y: m1.y + 0.5, z: m1.z + 2 };
+  /** De richel erboven; de ladder loopt tegen de voorkant omhoog. */
+  const klimTop = { y: klimVoet.y + klimHoogte - 0.4, z: m1.z + 4.5 };
+
+  const m2 = { y: klimTop.y + 0.4, z: klimTop.z + 5 };
   const m3 = { y: m2.y + 0.4, z: m2.z + 5 };
   const m4 = { y: m3.y + 0.4, z: m3.z + 4.5 };
   const m5 = { y: m4.y + 2.6, z: m4.z + 4.5 };
@@ -169,6 +183,18 @@ export function buildEuropeWorld(config: EuropeWorldConfig): WorldDefinition {
     ...stretchA,
 
     staticPlatform(p('m1'), [0, m1.y, m1.z], [5, 1, 5], base, accent),
+
+    /*
+     * De klimwand: ladder tegen de voorkant van de richel, zodat je er
+     * vanaf het platform eronder zo in stapt.
+     *
+     * De ladder loopt bewust 1,5 hoger door dan de richel. Stopt hij op
+     * dezelfde hoogte, dan laat je precies op de rand los en val je er
+     * even vaak naast als op. Nu kom je erboven uit en stap je erop.
+     */
+    ...ladder(p('klim'), [0, klimVoet.y, klimVoet.z], klimHoogte + 1.5, accent, 2.2),
+    staticPlatform(p('klimtop'), [0, klimTop.y, klimTop.z], [5, 0.8, 5], base, bouncy),
+
     movingPlatform(p('m2'), [-3.5, m2.y, m2.z], [3.5, m2.y, m2.z], [3.5, 0.8, 3.5], moving, 4.2),
     staticPlatform(p('m3'), [0, m3.y, m3.z], [4.5, 1, 4], base, accent),
     bouncyPad(p('m4'), [0, m4.y, m4.z], [2.6, 0.6, 3], bouncy, 15),
@@ -211,6 +237,8 @@ export function buildEuropeWorld(config: EuropeWorldConfig): WorldDefinition {
     ...intro.map((x) => x.id),
     ...stretchA.map((x) => x.id),
     p('m1'),
+    p('klim'),
+    p('klimtop'),
     p('m2'),
     p('m3'),
     p('m4'),

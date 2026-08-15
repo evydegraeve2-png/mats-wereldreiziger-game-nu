@@ -82,9 +82,11 @@ export const ENGLAND_WORLD: WorldDefinition = buildEuropeWorld({
     prop('en-house-4', 'housing', [24, 0, -16], { scale: 2, color: '#8f4f3c', accent: BLUE }),
     prop('en-sign', 'sign', [-5, 0, -14], { label: 'London', color: RED }),
     prop('en-flag', 'flag', [7, 0, -20], { color: RED }),
-    // Big Ben als silhouet: een hoge zuil met een lichte top.
-    prop('en-tower-1', 'obelisk', [-25, 0, 34], { scale: 4.2, color: '#b9a882', accent: '#e6c86a' }),
-    prop('en-tower-2', 'obelisk', [-25, 11, 34], { scale: 1.6, color: '#e6c86a', accent: STONE }),
+    // De klokkentoren, groot en dichtbij aan de rand van het pad.
+    prop('en-bigben', 'clocktower', [-20, 0, 36], { scale: 2.2, color: '#b9a882', accent: '#e6c86a' }),
+    prop('en-tower-2', 'clocktower', [24, 0, 100], { scale: 1.3, color: STONE, accent: BLUE }),
+    // Een stadspoort bij de ingang van Londen.
+    prop('en-gate', 'gate', [19, 0, 20], { scale: 1.6, color: STONE, accent: BRICK }),
     // Stonehenge: staande stenen in een rij, ver buiten de looplijn.
     ...scatterProps('en-stone-l', 'obelisk', 6, { x: [-28, -12], z: [80, 120], y: 0 }, { color: STONE }),
     ...scatterProps('en-stone-r', 'obelisk', 6, { x: [12, 28], z: [80, 120], y: 0 }, { color: STONE }),

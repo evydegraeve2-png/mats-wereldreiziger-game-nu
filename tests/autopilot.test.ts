@@ -154,6 +154,13 @@ function playWorld(world: WorldDefinition): RunResult {
       targetX = aim.position[0];
       targetZ = aim.position[2];
       targetTop = aim.position[1];
+    } else if (collision.getBody(aim.id)?.kind === 'ladder') {
+      // Een ladder klim je: mik op de bovenkant en blijf de knop ingedrukt
+      // houden zolang je hem raakt. Precies zoals een speler dat doet.
+      const body = collision.getBody(aim.id)!;
+      targetX = body.cx;
+      targetZ = body.cz;
+      targetTop = body.cy + body.hy;
     } else {
       const body = collision.getBody(aim.id);
       if (!body) throw new Error(`Onbekend platform in route: ${aim.id}`);
@@ -212,11 +219,16 @@ function playWorld(world: WorldDefinition): RunResult {
     // Aan de rand wachten in plaats van blindelings de leegte in lopen.
     const waiting = state.grounded && !supportAhead && !shouldJump;
 
+    // Klimmen: zit het doel op een ladder en sta je er vlakbij, dan knop
+    // vasthouden tot je boven bent.
+    const goalBody = goal.kind === 'platform' ? collision.getBody(goal.id) : undefined;
+    const klimt = goalBody?.kind === 'ladder' && distance < 1.6;
+
     const input: PlayerInput = {
-      moveX: waiting ? 0 : dirX,
-      moveZ: waiting ? 0 : dirZ,
+      moveX: waiting && !klimt ? 0 : dirX,
+      moveZ: waiting && !klimt ? 0 : dirZ,
       jumpPressed: shouldJump,
-      jumpHeld: jumpHeldFrames > 0,
+      jumpHeld: klimt || jumpHeldFrames > 0,
     };
     if (jumpHeldFrames > 0) jumpHeldFrames -= 1;
 
@@ -230,6 +242,8 @@ function playWorld(world: WorldDefinition): RunResult {
       if (state.standingOn === goal.id) goalIndex += 1;
       // Springpads vangen je niet op: aanraken telt.
       else if (body?.kind === 'bouncy' && events.bounced) goalIndex += 1;
+      // Op een ladder sta je nooit: boven zijn telt.
+      else if (body?.kind === 'ladder' && state.y >= body.cy + body.hy - 0.6) goalIndex += 1;
     }
     bestGoalIndex = Math.max(bestGoalIndex, goalIndex);
 

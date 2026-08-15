@@ -96,6 +96,14 @@ describe('werelddefinities', () => {
         const from = byId.get(world.route[i]!)!;
         const to = byId.get(world.route[i + 1]!)!;
 
+        /*
+         * Een ladder klim je, je springt er niet op. De sprongregels gelden
+         * dus niet voor de stap naar een ladder toe, en ook niet voor de
+         * stap eraf: daar bepaalt de klimhoogte wat haalbaar is, en de
+         * autopilot bewijst dat door hem echt te beklimmen.
+         */
+        if (from.kind === 'ladder' || to.kind === 'ladder') continue;
+
         // Beste combinatie van start- en eindpositie (bewegende platformen).
         let bestGap = Infinity;
         let bestRise = Infinity;
