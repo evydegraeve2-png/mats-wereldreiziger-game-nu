@@ -4,6 +4,7 @@ import {
   bridge,
   coinLine,
   collectible,
+  ladder,
   lasersFor,
   lift,
   movingPlatform,
@@ -202,6 +203,16 @@ const platforms: PlatformDef[] = [
   sideWall('cy-wall-3', [-6, atStage(stretchNicosia, 8)[1] + 2, atStage(stretchNicosia, 8)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
   sideWall('cy-wall-4', [6, atStage(stretchNicosia, 13)[1] + 2, atStage(stretchNicosia, 13)[2]], [1.2, 5, 14], STONE, DECK_ACCENT),
 
+  // Klimroutes naast het pad. Elke ladder heeft een voetstuk dat aansluit
+  // op de route, zodat je hem kunt bereiken én er veilig weer af zakt.
+  staticPlatform('cy-ladder-foot-1', [5.6, atStage(stretchLarnaca, 8)[1], atStage(stretchLarnaca, 8)[2]], [3.6, 0.8, 3.6], DECK, DECK_ACCENT),
+  ...ladder('cy-ladder-1', [5.6, atStage(stretchLarnaca, 8)[1] + 0.4, atStage(stretchLarnaca, 8)[2]], 6, DECK_ACCENT),
+  staticPlatform('cy-ledge-1', [5.6, atStage(stretchLarnaca, 8)[1] + 6.7, atStage(stretchLarnaca, 8)[2]], [3.2, 0.6, 3.2], DECK, SUN),
+
+  staticPlatform('cy-ladder-foot-2', [-5.6, atStage(stretchNicosia, 11)[1], atStage(stretchNicosia, 11)[2]], [3.6, 0.8, 3.6], STONE, DECK_ACCENT),
+  ...ladder('cy-ladder-2', [-5.6, atStage(stretchNicosia, 11)[1] + 0.4, atStage(stretchNicosia, 11)[2]], 6, DECK_ACCENT),
+  staticPlatform('cy-ledge-2', [-5.6, atStage(stretchNicosia, 11)[1] + 6.7, atStage(stretchNicosia, 11)[2]], [3.2, 0.6, 3.2], STONE, UN_BLUE),
+
   // Geheime muren: ze verdwijnen als je ze aanraakt, met een rode rand
   // eromheen als aanwijzing. Erachter liggen extra munten.
   secretWall('cy-secret-1', [4.6, atStage(stretchLarnaca, 12)[1] + 1.4, atStage(stretchLarnaca, 12)[2]], [2.6, 2.6, 0.5], '#c98b52'),
@@ -304,6 +315,10 @@ const collectibles: CollectibleDef[] = [
     Math.max(4, half),
   ),
   ...coinLine('cy-coin-g', [-4, finish.y + 1.5, finish.z - 2], [4, finish.y + 1.5, finish.z - 2], 4, 2),
+
+  // Boven aan de ladders.
+  collectible('cy-ladder-coin-1', 'coin', [5.6, atStage(stretchLarnaca, 8)[1] + 7.6, atStage(stretchLarnaca, 8)[2]], 8),
+  collectible('cy-ladder-coin-2', 'coin', [-5.6, atStage(stretchNicosia, 11)[1] + 7.6, atStage(stretchNicosia, 11)[2]], 8),
 
   // Achter de geheime muren liggen extra munten. Wie ze vindt, verdient ze.
   collectible('cy-secret-coin-1', 'coin', [6.4, atStage(stretchLarnaca, 12)[1] + 1.2, atStage(stretchLarnaca, 12)[2]], 5),

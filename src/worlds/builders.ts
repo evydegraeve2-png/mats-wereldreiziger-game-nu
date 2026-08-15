@@ -199,6 +199,59 @@ export function obbyStretch(opts: {
 }
 
 /**
+ * Ladder. Je loopt er dwars doorheen, maar zolang je hem raakt klim je
+ * omhoog met de springknop. Loslaten = rustig zakken.
+ *
+ * Geeft naast het klimvlak ook de zijbalken en de sporten terug, puur als
+ * sier, zodat het er ook echt als een ladder uitziet.
+ */
+export function ladder(
+  id: string,
+  /** Middelpunt van de onderkant van de ladder. */
+  foot: Vec3,
+  height: number,
+  color = '#8f5c34',
+  width = 1.6,
+): PlatformDef[] {
+  const [x, y, z] = foot;
+  const cy = y + height / 2;
+  const out: PlatformDef[] = [
+    // Het klimvlak zelf: dit is wat de speler laat klimmen.
+    { id, kind: 'ladder', position: [x, cy, z], size: [width, height, 0.6], color },
+    // Twee staanders.
+    {
+      id: `${id}-rail-l`,
+      kind: 'static',
+      position: [x - width / 2, cy, z],
+      size: [0.18, height, 0.18],
+      color,
+      decorative: true,
+    },
+    {
+      id: `${id}-rail-r`,
+      kind: 'static',
+      position: [x + width / 2, cy, z],
+      size: [0.18, height, 0.18],
+      color,
+      decorative: true,
+    },
+  ];
+  // Sporten om de halve meter.
+  const rungs = Math.max(2, Math.floor(height / 0.55));
+  for (let i = 1; i < rungs; i += 1) {
+    out.push({
+      id: `${id}-rung-${i}`,
+      kind: 'static',
+      position: [x, y + (height * i) / rungs, z],
+      size: [width, 0.12, 0.12],
+      color,
+      decorative: true,
+    });
+  }
+  return out;
+}
+
+/**
  * Draaischijf: een breed, plat blok dat om zijn as draait. Je kunt erop
  * staan en draait mee, dus je moet lopen om op je plek te blijven.
  */

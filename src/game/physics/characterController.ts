@@ -33,6 +33,10 @@ const SKIN = 0.04;
  * centimeter - precies het soort "vastlopen" dat een obby onprettig maakt.
  */
 export const STEP_HEIGHT = 0.42;
+/** Klimsnelheid aan een ladder. Rustig, zodat mikken makkelijk blijft. */
+export const CLIMB_SPEED = 4.5;
+/** Hoe snel je zakt als je aan de ladder hangt zonder te klimmen. */
+export const CLIMB_SLIDE = -1.8;
 
 export interface PlayerPhysicsState {
   x: number;
@@ -138,30 +142,41 @@ export function stepPlayer(
     state.facing = Math.atan2(input.moveX, input.moveZ);
   }
 
-  /* --- 3. Zwaartekracht en springen -------------------------------- */
+  /* --- 3. Zwaartekracht, springen en klimmen ------------------------ */
   state.coyote = state.grounded ? COYOTE_TIME : Math.max(0, state.coyote - dt);
   state.jumpBuffer = input.jumpPressed ? JUMP_BUFFER_TIME : Math.max(0, state.jumpBuffer - dt);
 
-  if (state.jumpBuffer > 0 && state.coyote > 0) {
-    state.vy = JUMP_SPEED;
-    state.jumpBuffer = 0;
-    state.coyote = 0;
-    state.grounded = false;
-    state.standingOn = null;
-    state.variableJump = true;
-    events.jumped = true;
-  }
+  const onLadder = touchingLadder(state, world);
 
-  // Kortere sprong wanneer je de knop loslaat: geeft fijne controle.
-  // Geldt niet voor springpads, die geven altijd hun volle hoogte.
-  if (state.vy > 0 && state.variableJump && !input.jumpHeld) {
-    // 1,5x in plaats van meer: ook een kort tikje op de knop moet je nog
-    // over een gewoon randje heen brengen.
-    state.vy += GRAVITY * 1.5 * dt;
+  if (onLadder) {
+    // Aan de ladder telt zwaartekracht niet. Springknop ingedrukt = klimmen,
+    // loslaten = rustig zakken. Dat is met één knop te doen, ook op een
+    // tablet waar je geen extra toets hebt.
+    state.vy = input.jumpHeld ? CLIMB_SPEED : CLIMB_SLIDE;
+    state.variableJump = false;
+    state.jumpBuffer = 0;
   } else {
-    state.vy += GRAVITY * dt;
+    if (state.jumpBuffer > 0 && state.coyote > 0) {
+      state.vy = JUMP_SPEED;
+      state.jumpBuffer = 0;
+      state.coyote = 0;
+      state.grounded = false;
+      state.standingOn = null;
+      state.variableJump = true;
+      events.jumped = true;
+    }
+
+    // Kortere sprong wanneer je de knop loslaat: geeft fijne controle.
+    // Geldt niet voor springpads, die geven altijd hun volle hoogte.
+    if (state.vy > 0 && state.variableJump && !input.jumpHeld) {
+      // 1,5x in plaats van meer: ook een kort tikje op de knop moet je nog
+      // over een gewoon randje heen brengen.
+      state.vy += GRAVITY * 1.5 * dt;
+    } else {
+      state.vy += GRAVITY * dt;
+    }
+    state.vy = Math.max(state.vy, TERMINAL_VELOCITY);
   }
-  state.vy = Math.max(state.vy, TERMINAL_VELOCITY);
 
   /* --- 4. Verticale beweging + botsing ------------------------------ */
   // De vorige voetenhoogte onthouden: alleen wie van BOVEN komt, landt
@@ -175,7 +190,7 @@ export function stepPlayer(
   state.standingOn = null;
 
   for (const body of world.bodies) {
-    if (!body.active) continue;
+    if (!body.active || body.kind === 'ladder') continue;
     if (!overlapsHorizontally(state, body, world)) continue;
 
     const bodyTop = body.cy + body.hy;
@@ -275,6 +290,16 @@ function approach(current: number, target: number, maxDelta: number): number {
   return current + Math.sign(diff) * maxDelta;
 }
 
+/** Hangt de speler op dit moment aan een ladder? */
+function touchingLadder(state: PlayerPhysicsState, world: CollisionWorld): boolean {
+  for (const body of world.bodies) {
+    if (!body.active || body.kind !== 'ladder') continue;
+    if (!overlapsVertically(state, body)) continue;
+    if (overlapsHorizontally(state, body, world)) return true;
+  }
+  return false;
+}
+
 /** Overlapt de speler het blok in het horizontale vlak (rekening houdend met yaw)? */
 function overlapsHorizontally(
   state: PlayerPhysicsState,
@@ -297,7 +322,7 @@ function resolveHorizontal(state: PlayerPhysicsState, world: CollisionWorld): vo
     let moved = false;
 
     for (const body of world.bodies) {
-      if (!body.active) continue;
+      if (!body.active || body.kind === 'ladder') continue;
       if (!overlapsVertically(state, body)) continue;
 
       const [lx, lz] = world.toLocal(body, state.x, state.z);
@@ -362,7 +387,7 @@ function resolveHorizontal(state: PlayerPhysicsState, world: CollisionWorld): vo
 function hasHeadroom(state: PlayerPhysicsState, world: CollisionWorld, newFeetY: number): boolean {
   const newCenterY = newFeetY + PLAYER_HALF_HEIGHT;
   for (const body of world.bodies) {
-    if (!body.active) continue;
+    if (!body.active || body.kind === 'ladder') continue;
     const bodyBottom = body.cy - body.hy;
     const bodyTop = body.cy + body.hy;
     // Het blok waar we op willen stappen zelf overslaan.
@@ -387,7 +412,7 @@ function groundProbe(state: PlayerPhysicsState, world: CollisionWorld): SolidBod
   let bestTop = -Infinity;
 
   for (const body of world.bodies) {
-    if (!body.active || body.kind === 'hazard') continue;
+    if (!body.active || body.kind === 'hazard' || body.kind === 'ladder') continue;
     const top = body.cy + body.hy;
     if (top > feet + 0.02 || top < feet - 0.12) continue;
     if (!overlapsHorizontally(state, body, world)) continue;

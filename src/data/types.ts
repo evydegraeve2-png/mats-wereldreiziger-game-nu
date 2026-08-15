@@ -30,6 +30,7 @@ export type PlatformKind =
   | 'bridge' // smalle brug
   | 'lift' // beweegt verticaal
   | 'bouncy' // springpad
+  | 'ladder' // doorloopbaar; met de springknop klim je omhoog
   | 'hazard'; // aanraken = respawn (bv. lava/water) - kindvriendelijk: enkel terug naar checkpoint
 
 export interface MovingConfig {
