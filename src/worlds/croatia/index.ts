@@ -4,11 +4,13 @@ import {
   bridge,
   coinLine,
   collectible,
+  ladder,
   lasersFor,
   lift,
   movingPlatform,
   obbyStretch,
   secretWall,
+  spinningDisc,
   studsFor,
   prop,
   rotatingBar,
@@ -96,20 +98,40 @@ const p13 = { y: splitEndY + 0.46, z: splitEndZ + 6 };
 const p14 = { y: p13.y + 0.6, z: p13.z + 7 };
 const finish = { y: p14.y + 3.6, z: p14.z + 7 };
 
-const platforms: PlatformDef[] = [
-  // --- Dubrovnik: van de kade de stadsmuur op ------------------------
+/** De opening: meteen afwisseling en kleur, niet pas verderop. */
+const intro: PlatformDef[] = [
   staticPlatform('hr-step', [0, 0.2, 21], [8, 0.4, 3], STONE, STONE_ACCENT),
-  staticPlatform('hr-p1', [0, 0.5, 26], [8, 1, 8], STONE, STONE_ACCENT),
-  staticPlatform('hr-p2', [0, 1.1, 33], [4.5, 1, 4], ROOF, ROOF_ACCENT),
+  staticPlatform('hr-p1', [0, 0.5, 26], [8, 1, 8], ROOF, ROOF_ACCENT),
+
+  // Wegvallende dakpan met rode rand.
+  vanishingTile('hr-p1b', [0, 0.9, 31], [2.6, 0.6, 2.6], '#c99c68', 0.7, 2.5),
+
+  staticPlatform('hr-p2', [0, 1.1, 35], [4.5, 1, 4], '#f2e6cd', ROOF_ACCENT),
 
   // Een rood dak dat heen en weer schuift boven de straat.
-  movingPlatform('hr-p3', [-3.5, 1.7, 38], [3.5, 1.7, 38], [3.5, 0.8, 3.5], ROOF, 5),
+  movingPlatform('hr-p3', [-3.5, 1.7, 40], [3.5, 1.7, 40], [3.5, 0.8, 3.5], ROOF, 5),
+
+  // Draaiend molenrad boven de straat.
+  spinningDisc('hr-p3b', [0, 2.1, 45], [4.6, 0.7, 4.6], LAKE, 0.5),
 
   // --- Checkpoint op de stadsmuur -----------------------------------
-  staticPlatform('hr-p4', [0, 2.3, 43], [4.5, 1, 4], STONE, STONE_ACCENT),
+  staticPlatform('hr-p4', [0, 2.3, 49.5], [4.5, 1, 4], STONE, STONE_ACCENT),
 
   // --- Plitvice: smalle vlonder over het meer -----------------------
-  bridge('hr-p5', [0, 2.8, 49], [1.6, 0.4, 8], WOOD),
+  // De vlonder eindigt vlak vóór het lange stuk (dat op z=58 begint).
+  bridge('hr-p5', [0, 2.7, 54], [1.6, 0.4, 6], WOOD),
+];
+
+const platforms: PlatformDef[] = [
+  // --- Dubrovnik: van de kade de stadsmuur op ------------------------
+  ...intro,
+
+  // Lasers, noppen en een ladder al in de opening.
+  ...lasersFor(intro, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...studsFor(intro),
+  staticPlatform('hr-intro-ladder-foot', [5.6, 0.5, 26], [3.6, 0.8, 3.6], STONE, STONE_ACCENT),
+  ...ladder('hr-intro-ladder', [5.6, 0.9, 26], 5, WOOD),
+  staticPlatform('hr-intro-ledge', [5.6, 6.2, 26], [3.2, 0.6, 3.2], STONE, GOLD),
 
   // Lang vlonderpad langs de zestien meren.
   ...stretchPlitvice,
@@ -171,12 +193,7 @@ const platforms: PlatformDef[] = [
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
 const route = [
-  'hr-step',
-  'hr-p1',
-  'hr-p2',
-  'hr-p3',
-  'hr-p4',
-  'hr-p5',
+  ...intro.map((p) => p.id),
   ...stretchPlitvice.map((p) => p.id),
   'hr-p6',
   'hr-p6b',
@@ -358,7 +375,7 @@ export const CROATIA_WORLD: WorldDefinition = {
   props,
   collectibles,
   checkpoints: [
-    { id: 'cp-croatia-1', position: [0, 2.8, 43], label: 'Stadsmuurvlag' },
+    { id: 'cp-croatia-1', position: [0, 2.8, 49.5], label: 'Stadsmuurvlag' },
     stageCheckpoint('cp-croatia-meer-1', stretchPlitvice, 5, 'Meer, eerste vlonder'),
     stageCheckpoint('cp-croatia-meer-2', stretchPlitvice, 10, 'Meer, halverwege'),
     stageCheckpoint('cp-croatia-meer-3', stretchPlitvice, 15, 'Meer, laatste vlonder'),

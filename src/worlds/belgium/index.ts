@@ -1,15 +1,21 @@
-import type { CollectibleDef, PlatformDef, PropDef, WorldDefinition } from '@/data/types';
+import type { CollectibleDef, PlatformDef, PropDef, Vec3, WorldDefinition } from '@/data/types';
 import {
   bouncyPad,
   bridge,
   coinLine,
   collectible,
+  ladder,
+  laser,
+  lasersFor,
   lift,
   movingPlatform,
+  obbyStretch,
   prop,
   rotatingBar,
   scatterProps,
+  secretWall,
   staticPlatform,
+  studsFor,
   vanishingTile,
 } from '@/worlds/builders';
 
@@ -29,6 +35,58 @@ const TRAM = '#f2c14e';
 const BLACK = '#2b2b33';
 const YELLOW = '#ffd200';
 const RED = '#c8102e';
+
+/** Aantal obby-stages in het lange dakenstuk. */
+const STAGES = 20;
+
+function endOf(stretch: readonly PlatformDef[]): Vec3 {
+  return stretch[stretch.length - 1].position;
+}
+
+function atStage(stretch: readonly PlatformDef[], i: number): Vec3 {
+  return stretch[Math.min(Math.max(i, 0), stretch.length - 1)].position;
+}
+
+/** Het lange stuk over de Brusselse daken, na het quizdak. */
+const stretchDaken = obbyStretch({
+  prefix: 'be-a',
+  from: [0, 10.3, 79],
+  stages: STAGES,
+  palette: [BRICK, ROOF, TRAM, '#c86b4a'],
+  accent: BRICK_ACCENT,
+  hazard: '#c86b4a',
+  moving: TRAM,
+  bouncy: YELLOW,
+});
+
+const [, dakenEndY, dakenEndZ] = endOf(stretchDaken);
+
+const tram2 = { y: dakenEndY + 0.3, z: dakenEndZ + 6 };
+const liftPos = { y: tram2.y + 0.4, z: tram2.z + 5 };
+const finish = { y: liftPos.y + 3.9, z: liftPos.z + 7 };
+
+function stageCheckpoint(id: string, stretch: readonly PlatformDef[], stage: number, label: string) {
+  const [x, y, z] = atStage(stretch, stage);
+  return { id, position: [x, y + 0.5, z] as Vec3, label };
+}
+
+function stageGate(
+  id: string,
+  stretch: readonly PlatformDef[],
+  stage: number,
+  label: string,
+  quizId: string,
+  color: string,
+) {
+  const [x, y, z] = atStage(stretch, stage);
+  return {
+    id,
+    position: [x, y + 0.5, z + 2.5] as Vec3,
+    label,
+    requirement: { type: 'quiz' as const, quizId },
+    color,
+  };
+}
 
 const platforms: PlatformDef[] = [
   // --- Trap vanaf het plein naar de eerste daken -------------------
@@ -67,16 +125,51 @@ const platforms: PlatformDef[] = [
   // --- Quizdak ------------------------------------------------------
   staticPlatform('be-b11', [0, -2.1, 73], [10, 24, 8], BRICK, ROOF),
 
+  // --- Lang stuk over de daken van Brussel -------------------------
+  ...stretchDaken,
+
   // --- Tweede tram, hoger ------------------------------------------
-  movingPlatform('be-tram-2', [-5, 10.2, 80], [5, 10.2, 80], [5, 0.6, 3], TRAM, 7, 0.25),
+  movingPlatform(
+    'be-tram-2',
+    [-5, tram2.y, tram2.z],
+    [5, tram2.y, tram2.z],
+    [5, 0.6, 3],
+    TRAM,
+    7,
+    0.25,
+  ),
 
   // --- Lift naar de bollentoren ------------------------------------
-  lift('be-b12', [0, 10.3, 85], 4, [5, 0.8, 5], '#9aa7b4', 8),
+  lift('be-b12', [0, liftPos.y, liftPos.z], 4, [5, 0.8, 5], '#9aa7b4', 8),
 
   // --- Bollentoren (finish) ----------------------------------------
-  staticPlatform('be-b13', [0, 14.2, 92], [12, 1, 10], '#c9d3dc', '#9aa7b4'),
-  staticPlatform('be-rail-l', [-6.2, 15.1, 92], [0.4, 0.8, 10], BLACK),
-  staticPlatform('be-rail-r', [6.2, 15.1, 92], [0.4, 0.8, 10], BLACK),
+  staticPlatform('be-b13', [0, finish.y, finish.z], [12, 1, 10], '#c9d3dc', '#9aa7b4'),
+  staticPlatform('be-rail-l', [-6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 10], BLACK),
+  staticPlatform('be-rail-r', [6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 10], BLACK),
+
+  // --- Lasers in de gaten van het eerste stuk ----------------------
+  // Handmatig geplaatst, want dit deel is met de hand gebouwd en heeft
+  // geen regelmatige gaten. Ze hangen net onder de dakrand.
+  laser('be-laser-1', [0, 4.0, 19.7], [9, 0.22, 0.22], '#ff2d55'),
+  laser('be-laser-1l', [-4.6, 5.4, 19.7], [0.22, 3, 0.22], '#ff2d55'),
+  laser('be-laser-1r', [4.6, 5.4, 19.7], [0.22, 3, 0.22], '#ff2d55'),
+  laser('be-laser-2', [0, 5.3, 49.2], [9, 0.22, 0.22], '#ff9f0a'),
+  laser('be-laser-3', [0, 8.9, 59.8], [9, 0.22, 0.22], '#4fd1ff'),
+  laser('be-laser-3l', [-4.6, 10.3, 59.8], [0.22, 3, 0.22], '#4fd1ff'),
+  laser('be-laser-3r', [4.6, 10.3, 59.8], [0.22, 3, 0.22], '#4fd1ff'),
+
+  // --- Lasers, noppen, ladder en een geheime muur ------------------
+  ...lasersFor(stretchDaken, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...studsFor(stretchDaken),
+  staticPlatform('be-ladder-foot', [5.6, 2.45, 15], [3.6, 0.8, 3.6], BRICK, BRICK_ACCENT),
+  ...ladder('be-ladder', [5.6, 2.9, 15], 5, BRICK_ACCENT),
+  staticPlatform('be-ledge', [5.6, 8.2, 15], [3.2, 0.6, 3.2], BRICK, YELLOW),
+  secretWall(
+    'be-secret-1',
+    [4.6, atStage(stretchDaken, 10)[1] + 1.4, atStage(stretchDaken, 10)[2]],
+    [2.6, 2.6, 0.5],
+    BRICK,
+  ),
 ];
 
 const route = [
@@ -95,6 +188,7 @@ const route = [
   'be-b9',
   'be-b10',
   'be-b11',
+  ...stretchDaken.map((p) => p.id),
   'be-tram-2',
   'be-b12',
   'be-b13',
@@ -107,12 +201,34 @@ const collectibles: CollectibleDef[] = [
   collectible('be-waffle-3', 'waffle', [0, 6.9, 29]),
   collectible('be-waffle-4', 'waffle', [-2.5, 11.0, 56]),
   collectible('be-waffle-5', 'waffle', [0, 11.0, 73]),
+  // Drie extra wafels op het lange dakenstuk.
+  collectible('be-waffle-6', 'waffle', [
+    atStage(stretchDaken, 5)[0],
+    atStage(stretchDaken, 5)[1] + 1.5,
+    atStage(stretchDaken, 5)[2],
+  ]),
+  collectible('be-waffle-7', 'waffle', [
+    atStage(stretchDaken, 11)[0],
+    atStage(stretchDaken, 11)[1] + 1.5,
+    atStage(stretchDaken, 11)[2],
+  ]),
+  collectible('be-waffle-8', 'waffle', [
+    atStage(stretchDaken, 17)[0],
+    atStage(stretchDaken, 17)[1] + 1.5,
+    atStage(stretchDaken, 17)[2],
+  ]),
 
   ...coinLine('be-coin-a', [-6, 1.6, -12], [6, 1.6, -12], 5),
   ...coinLine('be-coin-b', [0, 5.0, 2], [0, 5.0, 8], 4),
   ...coinLine('be-coin-c', [0, 6.9, 34], [0, 6.9, 40], 4),
   ...coinLine('be-coin-d', [0, 10.7, 62], [0, 10.7, 68], 3),
-  ...coinLine('be-coin-e', [-4, 15.7, 90], [4, 15.7, 90], 4, 2),
+  ...coinLine('be-coin-e', [-4, finish.y + 1.5, finish.z - 2], [4, finish.y + 1.5, finish.z - 2], 4, 2),
+  collectible('be-secret-coin-1', 'coin', [
+    6.4,
+    atStage(stretchDaken, 10)[1] + 1.2,
+    atStage(stretchDaken, 10)[2],
+  ], 5),
+  collectible('be-ladder-coin', 'coin', [5.6, 9.1, 15], 8),
 ];
 
 const props: PropDef[] = [
@@ -201,7 +317,12 @@ export const BELGIUM_WORLD: WorldDefinition = {
   route,
   props,
   collectibles,
-  checkpoints: [{ id: 'cp-belgium-1', position: [0, 5.8, 29], label: 'Tramhalte' }],
+  checkpoints: [
+    { id: 'cp-belgium-1', position: [0, 5.8, 29], label: 'Tramhalte' },
+    stageCheckpoint('cp-belgium-dak-1', stretchDaken, 5, 'Daken, eerste rij'),
+    stageCheckpoint('cp-belgium-dak-2', stretchDaken, 10, 'Daken, halverwege'),
+    stageCheckpoint('cp-belgium-dak-3', stretchDaken, 15, 'Daken, laatste rij'),
+  ],
   gates: [
     {
       id: 'gate-belgium-quiz',
@@ -210,11 +331,14 @@ export const BELGIUM_WORLD: WorldDefinition = {
       requirement: { type: 'quiz', quizId: 'quiz-belgium-1' },
       color: RED,
     },
+    // Onderweg over de daken staat bij elk checkpoint een eigen vraag.
+    stageGate('gate-be-dak-1', stretchDaken, 5, 'Poort: België en Aalst', 'quiz-belgium-2', YELLOW),
+    stageGate('gate-be-dak-2', stretchDaken, 10, 'Poort: rekenen', 'quiz-rekenen-belgium', '#5c6470'),
     {
       id: 'gate-belgium-finish',
-      position: [0, 14.7, 95],
+      position: [0, finish.y + 0.5, finish.z + 5],
       label: 'Bollentoren',
-      requirement: { type: 'collect', kind: 'waffle', amount: 5 },
+      requirement: { type: 'collect', kind: 'waffle', amount: 8 },
       isFinish: true,
       color: YELLOW,
     },

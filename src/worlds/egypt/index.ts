@@ -1,14 +1,20 @@
-import type { CollectibleDef, PlatformDef, PropDef, WorldDefinition } from '@/data/types';
+import type { CollectibleDef, PlatformDef, PropDef, Vec3, WorldDefinition } from '@/data/types';
 import {
   bouncyPad,
   coinLine,
   collectible,
+  ladder,
+  laser,
+  lasersFor,
   lift,
   movingPlatform,
+  obbyStretch,
   prop,
   rotatingBar,
   scatterProps,
+  secretWall,
   staticPlatform,
+  studsFor,
   vanishingTile,
 } from '@/worlds/builders';
 
@@ -29,6 +35,61 @@ const GOLD = '#e0b83c';
 const TEMPLE = '#b99356';
 const WALL_Y = 4.6;
 const WALL_SIZE: [number, number, number] = [18, 3, 1];
+
+/** Aantal obby-stages in het lange tempelstuk. */
+const STAGES = 20;
+
+function endOf(stretch: readonly PlatformDef[]): Vec3 {
+  return stretch[stretch.length - 1].position;
+}
+
+function atStage(stretch: readonly PlatformDef[], i: number): Vec3 {
+  return stretch[Math.min(Math.max(i, 0), stretch.length - 1)].position;
+}
+
+/**
+ * Het lange stuk door de tempel, ná de bovenverdieping. De hele route ligt
+ * hier op x = 8, dus de reeks begint ook daar.
+ */
+const stretchTempel = obbyStretch({
+  prefix: 'eg-a',
+  from: [8, 7.4, 71],
+  stages: STAGES,
+  palette: [TEMPLE, STONE, GOLD, '#d8b57a'],
+  accent: STONE_DARK,
+  hazard: '#d8b57a',
+  moving: STONE,
+  bouncy: GOLD,
+});
+
+const [, tempelEndY, tempelEndZ] = endOf(stretchTempel);
+
+const liftPos = { y: tempelEndY + 0.3, z: tempelEndZ + 6 };
+/** Bovenkant van de schatkamer, precies boven de lift uit. */
+const finishTop = liftPos.y + 4.8;
+
+function stageCheckpoint(id: string, stretch: readonly PlatformDef[], stage: number, label: string) {
+  const [x, y, z] = atStage(stretch, stage);
+  return { id, position: [x, y + 0.5, z] as Vec3, label };
+}
+
+function stageGate(
+  id: string,
+  stretch: readonly PlatformDef[],
+  stage: number,
+  label: string,
+  quizId: string,
+  color: string,
+) {
+  const [x, y, z] = atStage(stretch, stage);
+  return {
+    id,
+    position: [x, y + 0.5, z + 2.5] as Vec3,
+    label,
+    requirement: { type: 'quiz' as const, quizId },
+    color,
+  };
+}
 
 const platforms: PlatformDef[] = [
   // --- Aanloop over de zandtreden ----------------------------------
@@ -70,14 +131,43 @@ const platforms: PlatformDef[] = [
   bouncyPad('eg-p6', [8, 3.4, 60], [3, 0.6, 3], GOLD, 15),
   staticPlatform('eg-p7', [8, -3, 65], [10, 20, 8], TEMPLE, STONE_DARK),
 
+  // --- Lang stuk door de tempel ------------------------------------
+  ...stretchTempel,
+
   // --- Lift naar de schatkamer -------------------------------------
-  lift('eg-p8', [8, 7.2, 73], 4, [5, 0.8, 5], STONE, 8),
+  lift('eg-p8', [8, liftPos.y, liftPos.z], 4, [5, 0.8, 5], STONE, 8),
 
   // --- Schatkamer (finish) -----------------------------------------
-  staticPlatform('eg-p9', [8, -0.5, 82], [16, 24, 14], TEMPLE, GOLD),
-  staticPlatform('eg-treasure-wall-l', [0.6, 12.9, 82], [0.8, 2.8, 14], STONE, GOLD),
-  staticPlatform('eg-treasure-wall-r', [15.4, 12.9, 82], [0.8, 2.8, 14], STONE, GOLD),
-  staticPlatform('eg-treasure-wall-b', [8, 12.9, 88.6], [16, 2.8, 0.8], STONE, GOLD),
+  // Het blok is 24 hoog en loopt ver naar beneden door, zodat het van
+  // buiten een massieve tempel blijft. Daarom center = bovenkant − 12.
+  staticPlatform('eg-p9', [8, finishTop - 12, liftPos.z + 9], [16, 24, 14], TEMPLE, GOLD),
+  staticPlatform('eg-treasure-wall-l', [0.6, finishTop + 1.4, liftPos.z + 9], [0.8, 2.8, 14], STONE, GOLD),
+  staticPlatform('eg-treasure-wall-r', [15.4, finishTop + 1.4, liftPos.z + 9], [0.8, 2.8, 14], STONE, GOLD),
+  staticPlatform('eg-treasure-wall-b', [8, finishTop + 1.4, liftPos.z + 15.6], [16, 2.8, 0.8], STONE, GOLD),
+
+  // --- Lasers, noppen, ladder en een geheime muur ------------------
+  ...lasersFor(stretchTempel, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...studsFor(stretchTempel),
+
+  // Lasers in het eerste stuk, handmatig want dit deel is met de hand
+  // gebouwd en heeft geen regelmatige gaten.
+  // In het gat tussen de zandtrede en de zwevende steen (z = -2 .. 0).
+  laser('eg-laser-1', [0, 0.7, -1], [9, 0.22, 0.22], '#ff2d55'),
+  laser('eg-laser-1l', [-4.6, 2.1, -1], [0.22, 3, 0.22], '#ff2d55'),
+  laser('eg-laser-1r', [4.6, 2.1, -1], [0.22, 3, 0.22], '#ff2d55'),
+  laser('eg-laser-2', [8, 2.2, 51.5], [9, 0.22, 0.22], '#ff9f0a'),
+
+  // Klimroute naast het tempelplateau.
+  staticPlatform('eg-ladder-foot', [8, 2.6, 12.5], [3.6, 0.8, 3.6], STONE, STONE_DARK),
+  ...ladder('eg-ladder', [8, 3.0, 12.5], 5, STONE_DARK),
+  staticPlatform('eg-ledge', [8, 8.3, 12.5], [3.2, 0.6, 3.2], STONE, GOLD),
+
+  secretWall(
+    'eg-secret-1',
+    [12.6, atStage(stretchTempel, 10)[1] + 1.4, atStage(stretchTempel, 10)[2]],
+    [2.6, 2.6, 0.5],
+    TEMPLE,
+  ),
 ];
 
 const route = [
@@ -93,6 +183,7 @@ const route = [
   'eg-p5',
   'eg-p6',
   'eg-p7',
+  ...stretchTempel.map((p) => p.id),
   'eg-p8',
   'eg-p9',
 ];
@@ -104,6 +195,28 @@ const collectibles: CollectibleDef[] = [
   collectible('eg-scarab-3', 'scarab', [-10, 4.2, 29]),
   collectible('eg-scarab-4', 'scarab', [8, 4.3, 45]),
   collectible('eg-scarab-5', 'scarab', [8, 8.1, 65]),
+  // Drie extra scarabeeën op het lange tempelstuk.
+  collectible('eg-scarab-6', 'scarab', [
+    atStage(stretchTempel, 5)[0],
+    atStage(stretchTempel, 5)[1] + 1.5,
+    atStage(stretchTempel, 5)[2],
+  ]),
+  collectible('eg-scarab-7', 'scarab', [
+    atStage(stretchTempel, 11)[0],
+    atStage(stretchTempel, 11)[1] + 1.5,
+    atStage(stretchTempel, 11)[2],
+  ]),
+  collectible('eg-scarab-8', 'scarab', [
+    atStage(stretchTempel, 17)[0],
+    atStage(stretchTempel, 17)[1] + 1.5,
+    atStage(stretchTempel, 17)[2],
+  ]),
+  collectible('eg-ladder-coin', 'coin', [8, 9.2, 12.5], 8),
+  collectible('eg-secret-coin-1', 'coin', [
+    14.4,
+    atStage(stretchTempel, 10)[1] + 1.2,
+    atStage(stretchTempel, 10)[2],
+  ], 5),
 
   ...coinLine('eg-coin-a', [-6, 1.6, -18], [6, 1.6, -18], 5),
   ...coinLine('eg-coin-b', [0, 2.1, -12], [0, 2.8, -5], 4),
@@ -196,7 +309,12 @@ export const EGYPT_WORLD: WorldDefinition = {
   },
   props,
   collectibles,
-  checkpoints: [{ id: 'cp-egypt-1', position: [0, 3.1, 9], label: 'Fakkelvlag' }],
+  checkpoints: [
+    { id: 'cp-egypt-1', position: [0, 3.1, 9], label: 'Fakkelvlag' },
+    stageCheckpoint('cp-egypt-tempel-1', stretchTempel, 5, 'Tempel, eerste zaal'),
+    stageCheckpoint('cp-egypt-tempel-2', stretchTempel, 10, 'Tempel, halverwege'),
+    stageCheckpoint('cp-egypt-tempel-3', stretchTempel, 15, 'Tempel, laatste zaal'),
+  ],
   gates: [
     {
       id: 'gate-egypt-quiz',
@@ -205,11 +323,14 @@ export const EGYPT_WORLD: WorldDefinition = {
       requirement: { type: 'quiz', quizId: 'quiz-egypt-1' },
       color: '#8f6a2e',
     },
+    // Onderweg door de tempel staat bij elk checkpoint een eigen vraag.
+    stageGate('gate-eg-tempel-1', stretchTempel, 5, 'Poort: het oude Egypte', 'quiz-egypt-2', GOLD),
+    stageGate('gate-eg-tempel-2', stretchTempel, 10, 'Poort: rekenen', 'quiz-rekenen-egypt', '#5c6470'),
     {
       id: 'gate-egypt-finish',
-      position: [8, 11.5, 85],
+      position: [8, finishTop + 0.5, liftPos.z + 14],
       label: 'Schatkamer',
-      requirement: { type: 'collect', kind: 'scarab', amount: 5 },
+      requirement: { type: 'collect', kind: 'scarab', amount: 8 },
       isFinish: true,
       color: GOLD,
     },

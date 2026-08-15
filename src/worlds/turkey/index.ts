@@ -4,11 +4,13 @@ import {
   bridge,
   coinLine,
   collectible,
+  ladder,
   lasersFor,
   lift,
   movingPlatform,
   obbyStretch,
   secretWall,
+  spinningDisc,
   studsFor,
   prop,
   rotatingBar,
@@ -96,20 +98,40 @@ const p13 = { y: cappaEndY + 0.46, z: cappaEndZ + 6 };
 const p14 = { y: p13.y + 0.6, z: p13.z + 7 };
 const finish = { y: p14.y + 3.6, z: p14.z + 7 };
 
-const platforms: PlatformDef[] = [
-  // --- Antalya: van het strand de rotsen op -------------------------
+/** De opening: meteen afwisseling en kleur, niet pas verderop. */
+const intro: PlatformDef[] = [
   staticPlatform('tr-step', [0, 0.2, 21], [8, 0.4, 3], ROCK, ROCK_ACCENT),
-  staticPlatform('tr-p1', [0, 0.5, 26], [8, 1, 8], ROCK, ROCK_ACCENT),
-  staticPlatform('tr-p2', [0, 1.1, 33], [4.5, 1, 4], ROCK, ROCK_ACCENT),
+  staticPlatform('tr-p1', [0, 0.5, 26], [8, 1, 8], RED, ROCK_ACCENT),
+
+  // Afbrokkelende kalkrand met rode rand eromheen.
+  vanishingTile('tr-p1b', [0, 0.9, 31], [2.6, 0.6, 2.6], CHALK_ACCENT, 0.7, 2.5),
+
+  staticPlatform('tr-p2', [0, 1.1, 35], [4.5, 1, 4], '#f2c14e', ROCK_ACCENT),
 
   // Houten vlot in de baai waar de Duden-waterval in zee stort.
-  movingPlatform('tr-p3', [-3.5, 1.7, 38], [3.5, 1.7, 38], [3.5, 0.8, 3.5], '#8f5c34', 5),
+  movingPlatform('tr-p3', [-3.5, 1.7, 40], [3.5, 1.7, 40], [3.5, 0.8, 3.5], '#8f5c34', 5),
+
+  // Draaiend rad boven het water.
+  spinningDisc('tr-p3b', [0, 2.1, 45], [4.6, 0.7, 4.6], POOL, 0.5),
 
   // --- Checkpoint op de rotspunt ------------------------------------
-  staticPlatform('tr-p4', [0, 2.3, 43], [4.5, 1, 4], ROCK, ROCK_ACCENT),
+  staticPlatform('tr-p4', [0, 2.3, 49.5], [4.5, 1, 4], ROCK, ROCK_ACCENT),
 
   // --- Pamukkale: smalle rand langs het thermaalbad -----------------
-  bridge('tr-p5', [0, 2.8, 49], [1.6, 0.4, 8], CHALK_ACCENT),
+  // De rand eindigt vlak vóór het lange stuk (dat op z=58 begint).
+  bridge('tr-p5', [0, 2.7, 54], [1.6, 0.4, 6], CHALK_ACCENT),
+];
+
+const platforms: PlatformDef[] = [
+  // --- Antalya: van het strand de rotsen op -------------------------
+  ...intro,
+
+  // Lasers, noppen en een ladder al in de opening.
+  ...lasersFor(intro, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...studsFor(intro),
+  staticPlatform('tr-intro-ladder-foot', [5.6, 0.5, 26], [3.6, 0.8, 3.6], ROCK, ROCK_ACCENT),
+  ...ladder('tr-intro-ladder', [5.6, 0.9, 26], 5, '#8f5c34'),
+  staticPlatform('tr-intro-ledge', [5.6, 6.2, 26], [3.2, 0.6, 3.2], ROCK, GOLD),
 
   // De lange klim over de witte kalkterrassen.
   ...stretchPamukkale,
@@ -170,12 +192,7 @@ const platforms: PlatformDef[] = [
 
 /** De bedoelde volgorde van de obby (gebruikt door de leveltest). */
 const route = [
-  'tr-step',
-  'tr-p1',
-  'tr-p2',
-  'tr-p3',
-  'tr-p4',
-  'tr-p5',
+  ...intro.map((p) => p.id),
   ...stretchPamukkale.map((p) => p.id),
   'tr-p6',
   'tr-p6b',
@@ -358,7 +375,7 @@ export const TURKEY_WORLD: WorldDefinition = {
   props,
   collectibles,
   checkpoints: [
-    { id: 'cp-turkey-1', position: [0, 2.8, 43], label: 'Rotsvlag' },
+    { id: 'cp-turkey-1', position: [0, 2.8, 49.5], label: 'Rotsvlag' },
     stageCheckpoint('cp-turkey-terras-1', stretchPamukkale, 5, 'Terras, eerste bekken'),
     stageCheckpoint('cp-turkey-terras-2', stretchPamukkale, 10, 'Terras, halverwege'),
     stageCheckpoint('cp-turkey-terras-3', stretchPamukkale, 15, 'Terras, bovenste bekken'),
