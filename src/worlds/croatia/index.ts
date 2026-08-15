@@ -127,7 +127,7 @@ const platforms: PlatformDef[] = [
   ...intro,
 
   // Lasers, noppen en een ladder al in de opening.
-  ...lasersFor(intro, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...lasersFor(intro, { every: 2, color: '#ff2d55' }),
   ...studsFor(intro),
   staticPlatform('hr-intro-ladder-foot', [5.6, 0.5, 26], [3.6, 0.8, 3.6], STONE, STONE_ACCENT),
   ...ladder('hr-intro-ladder', [5.6, 0.9, 26], 5, WOOD),

@@ -29,11 +29,23 @@ function useClouds(world: WorldDefinition) {
     const zs = world.platforms.map((p) => p.position[2]);
     const zFrom = Math.min(...zs) - 40;
     const zTo = Math.max(...zs) + 40;
-    const ys = world.platforms.map((p) => p.position[1]);
-    // Laag genoeg om ze echt te zien terwijl je speelt. Stonden ze eerst
-    // op +18, dan hingen ze zo hoog dat je ze alleen zag als je de camera
-    // helemaal omhoog draaide.
-    const yBase = Math.max(...ys) + 6;
+    /**
+     * Hoogte van het landschap rond een bepaalde z.
+     *
+     * Eerder rekenden we met het hoogste platform van de HELE wereld. In
+     * Cyprus is dat de finish op 25 hoog, dus aan de start hingen de wolken
+     * dertig eenheden boven de speler en verdwenen ze in de mist. Nu volgen
+     * ze het landschap: overal even hoog boven je hoofd.
+     */
+    const hoogteBij = (z: number) => {
+      let hoogste = 0;
+      for (const p of world.platforms) {
+        if (Math.abs(p.position[2] - z) > 30) continue;
+        const top = p.position[1] + p.size[1] / 2;
+        if (top > hoogste) hoogste = top;
+      }
+      return hoogste;
+    };
 
     let seed = 7919 + world.id.length * 31;
     const rand = () => {
@@ -44,9 +56,10 @@ function useClouds(world: WorldDefinition) {
     const clusters: { key: string; parts: [number, number, number, number, number][] }[] = [];
     const count = Math.max(18, Math.round((zTo - zFrom) / 22));
     for (let i = 0; i < count; i += 1) {
-      const cx = (rand() - 0.5) * 90;
-      const cy = yBase + rand() * 14;
-      const cz = zFrom + ((zTo - zFrom) * i) / count + rand() * 20;
+      // Dicht genoeg bij het pad om binnen de mistgrens te blijven.
+      const cx = (rand() - 0.5) * 70;
+      const cz = zFrom + ((zTo - zFrom) * i) / count + rand() * 16;
+      const cy = hoogteBij(cz) + 9 + rand() * 8;
       const scale = 0.8 + rand() * 1.6;
       const parts: [number, number, number, number, number][] = [
         [cx, cy, cz, 10 * scale, 3.2 * scale],

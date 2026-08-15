@@ -350,25 +350,49 @@ export function laser(
  */
 export function lasersFor(
   stretch: readonly PlatformDef[],
-  opts: { readonly every?: number; readonly drop?: number; readonly color?: string } = {},
+  opts: { readonly every?: number; readonly rise?: number; readonly color?: string } = {},
 ): PlatformDef[] {
-  const { every = 2, drop = 1.0, color = '#ff2d55' } = opts;
+  const { every = 2, rise = 0.35, color = '#ff2d55' } = opts;
   const out: PlatformDef[] = [];
   for (let i = 0; i < stretch.length - 1; i += 1) {
     if (i % every !== every - 1) continue;
-    const a = stretch[i].position;
-    const b = stretch[i + 1].position;
-    const mz = (a[2] + b[2]) / 2;
-    const my = Math.min(a[1], b[1]) - drop;
+    const a = stretch[i];
+    const b = stretch[i + 1];
 
-    // Dwarsstraal in het gat: die zie je vanaf de rand liggen, en hij
-    // raakt je zodra je te kort springt.
-    out.push(laser(`${stretch[i].id}-laser`, [(a[0] + b[0]) / 2, my, mz], [9, 0.22, 0.22], color));
+    /*
+     * Alleen een laser als er een ECHT gat tussen de twee platformen zit.
+     *
+     * Overlappen ze elkaar (dat gebeurt bij brede platformen die dicht bij
+     * elkaar staan), dan zou de straal bovenop de vloer komen te liggen en
+     * loop je er dwars in terwijl je gewoon over de route wandelt.
+     */
+    const eindA = a.position[2] + a.size[2] / 2;
+    const startB = b.position[2] - b.size[2] / 2;
+    if (startB - eindA < 0.8) continue;
 
-    // Twee rechtopstaande straalpalen naast het pad. Puur om te zien: ze
-    // maken meteen duidelijk dat hier iets gevaarlijks hangt.
-    out.push(laser(`${stretch[i].id}-laser-l`, [-4.6, my + 1.4, mz], [0.22, 3, 0.22], color));
-    out.push(laser(`${stretch[i].id}-laser-r`, [4.6, my + 1.4, mz], [0.22, 3, 0.22], color));
+    const mx = (a.position[0] + b.position[0]) / 2;
+    const mz = (eindA + startB) / 2;
+    // Bovenkant van de laagste van de twee platformen.
+    const vloer = Math.min(
+      a.position[1] + a.size[1] / 2,
+      b.position[1] + b.size[1] / 2,
+    );
+    const my = vloer + rise;
+
+    /*
+     * De straal ligt midden in het gat, net bóven de rand.
+     *
+     * Eerst hing hij een meter ONDER de rand; dan zie je hem alleen als je
+     * al aan het vallen bent en heeft hij geen enkele functie. Nu staat hij
+     * recht voor je neus en moet je er echt overheen springen. De boog van
+     * een sprong gaat er ruim overheen, dus wie springt komt erdoor.
+     */
+    out.push(laser(`${a.id}-laser`, [mx, my, mz], [7, 0.22, 0.22], color));
+
+    // Twee palen die de straal vasthouden, vlak naast de looplijn zodat het
+    // een echte laserpoort wordt om doorheen te springen.
+    out.push(laser(`${a.id}-laser-l`, [mx - 3.2, my + 1.2, mz], [0.22, 2.6, 0.22], color));
+    out.push(laser(`${a.id}-laser-r`, [mx + 3.2, my + 1.2, mz], [0.22, 2.6, 0.22], color));
   }
   return out;
 }

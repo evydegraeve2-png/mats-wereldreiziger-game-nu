@@ -147,19 +147,21 @@ const platforms: PlatformDef[] = [
   staticPlatform('be-rail-l', [-6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 10], BLACK),
   staticPlatform('be-rail-r', [6.2, finish.y + 0.9, finish.z], [0.4, 0.8, 10], BLACK),
 
-  // --- Lasers in de gaten van het eerste stuk ----------------------
-  // Handmatig geplaatst, want dit deel is met de hand gebouwd en heeft
-  // geen regelmatige gaten. Ze hangen net onder de dakrand.
-  laser('be-laser-1', [0, 4.0, 19.7], [9, 0.22, 0.22], '#ff2d55'),
-  laser('be-laser-1l', [-4.6, 5.4, 19.7], [0.22, 3, 0.22], '#ff2d55'),
-  laser('be-laser-1r', [4.6, 5.4, 19.7], [0.22, 3, 0.22], '#ff2d55'),
-  laser('be-laser-2', [0, 5.3, 49.2], [9, 0.22, 0.22], '#ff9f0a'),
-  laser('be-laser-3', [0, 8.9, 59.8], [9, 0.22, 0.22], '#4fd1ff'),
-  laser('be-laser-3l', [-4.6, 10.3, 59.8], [0.22, 3, 0.22], '#4fd1ff'),
-  laser('be-laser-3r', [4.6, 10.3, 59.8], [0.22, 3, 0.22], '#4fd1ff'),
+  // --- Laserpoorten in de gaten van het eerste stuk ----------------
+  // Handmatig geplaatst, want dit deel is met de hand gebouwd. Ze staan
+  // net BOVEN de dakrand, midden in het gat: je springt er dus overheen.
+  laser('be-laser-1', [0, 5.35, 19.7], [7, 0.22, 0.22], '#ff2d55'),
+  laser('be-laser-1l', [-3.2, 6.55, 19.7], [0.22, 2.6, 0.22], '#ff2d55'),
+  laser('be-laser-1r', [3.2, 6.55, 19.7], [0.22, 2.6, 0.22], '#ff2d55'),
+  laser('be-laser-2', [0, 6.65, 49.2], [7, 0.22, 0.22], '#ff9f0a'),
+  laser('be-laser-2l', [-3.2, 7.85, 49.2], [0.22, 2.6, 0.22], '#ff9f0a'),
+  laser('be-laser-2r', [3.2, 7.85, 49.2], [0.22, 2.6, 0.22], '#ff9f0a'),
+  laser('be-laser-3', [0, 10.25, 59.8], [7, 0.22, 0.22], '#4fd1ff'),
+  laser('be-laser-3l', [-3.2, 11.45, 59.8], [0.22, 2.6, 0.22], '#4fd1ff'),
+  laser('be-laser-3r', [3.2, 11.45, 59.8], [0.22, 2.6, 0.22], '#4fd1ff'),
 
   // --- Lasers, noppen, ladder en een geheime muur ------------------
-  ...lasersFor(stretchDaken, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...lasersFor(stretchDaken, { every: 2, color: '#ff2d55' }),
   ...studsFor(stretchDaken),
   staticPlatform('be-ladder-foot', [5.6, 2.45, 15], [3.6, 0.8, 3.6], BRICK, BRICK_ACCENT),
   ...ladder('be-ladder', [5.6, 2.9, 15], 5, BRICK_ACCENT),

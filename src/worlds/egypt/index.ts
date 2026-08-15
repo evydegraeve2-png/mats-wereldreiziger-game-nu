@@ -146,16 +146,20 @@ const platforms: PlatformDef[] = [
   staticPlatform('eg-treasure-wall-b', [8, finishTop + 1.4, liftPos.z + 15.6], [16, 2.8, 0.8], STONE, GOLD),
 
   // --- Lasers, noppen, ladder en een geheime muur ------------------
-  ...lasersFor(stretchTempel, { every: 2, drop: 1.0, color: '#ff2d55' }),
+  ...lasersFor(stretchTempel, { every: 2, color: '#ff2d55' }),
   ...studsFor(stretchTempel),
 
   // Lasers in het eerste stuk, handmatig want dit deel is met de hand
   // gebouwd en heeft geen regelmatige gaten.
-  // In het gat tussen de zandtrede en de zwevende steen (z = -2 .. 0).
-  laser('eg-laser-1', [0, 0.7, -1], [9, 0.22, 0.22], '#ff2d55'),
-  laser('eg-laser-1l', [-4.6, 2.1, -1], [0.22, 3, 0.22], '#ff2d55'),
-  laser('eg-laser-1r', [4.6, 2.1, -1], [0.22, 3, 0.22], '#ff2d55'),
-  laser('eg-laser-2', [8, 2.2, 51.5], [9, 0.22, 0.22], '#ff9f0a'),
+  // In het gat tussen de zandtrede en de zwevende steen (z = -2 .. 0),
+  // net boven de rand zodat je eroverheen moet springen.
+  laser('eg-laser-1', [0, 2.05, -1], [7, 0.22, 0.22], '#ff2d55'),
+  laser('eg-laser-1l', [-3.2, 3.25, -1], [0.22, 2.6, 0.22], '#ff2d55'),
+  laser('eg-laser-1r', [3.2, 3.25, -1], [0.22, 2.6, 0.22], '#ff2d55'),
+  // In het gat tussen het tempelplateau en de doolhofvloer (z = 13 .. 14).
+  laser('eg-laser-2', [0, 3.45, 13.5], [7, 0.22, 0.22], '#ff9f0a'),
+  laser('eg-laser-2l', [-3.2, 4.65, 13.5], [0.22, 2.6, 0.22], '#ff9f0a'),
+  laser('eg-laser-2r', [3.2, 4.65, 13.5], [0.22, 2.6, 0.22], '#ff9f0a'),
 
   // Klimroute naast het tempelplateau.
   staticPlatform('eg-ladder-foot', [8, 2.6, 12.5], [3.6, 0.8, 3.6], STONE, STONE_DARK),
